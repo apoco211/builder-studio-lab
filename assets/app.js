@@ -168,3 +168,172 @@
 
   start();
 })();
+
+/* ── 5. 상담 접수 폼 ─────────────────────────────────────────────
+   제출하면 구글 Apps Script 웹앱(doPost)으로 보내 시트 `상담접수`에 기록하고
+   메일 알림을 보냅니다. 자바스크립트가 없으면 폼은 보이지 않고 숨고 버튼을 씁니다. */
+(function () {
+  "use strict";
+
+  var form = document.getElementById("consultForm");
+  if (!form) return;
+
+  /* Apps Script 웹앱 배포 주소 (…/exec) */
+  var ENDPOINT = "CONSULT_ENDPOINT_PLACEHOLDER";
+
+  var submitBtn = document.getElementById("cf-submit");
+  var statusEl = document.getElementById("consultStatus");
+  var doneEl = document.getElementById("consultDone");
+  var pending = null;
+  var busy = false;
+
+  function setStatus(state, msg) {
+    if (!statusEl) return;
+    statusEl.setAttribute("data-state", state || "");
+    statusEl.textContent = msg || "";
+  }
+
+  function markInvalid(el, bad) {
+    if (!el) return;
+    el.classList.toggle("is-invalid", !!bad);
+    if (bad) el.setAttribute("aria-invalid", "true");
+    else el.removeAttribute("aria-invalid");
+  }
+
+  function looksLikeContact(v) {
+    v = String(v || "").trim();
+    if (!v) return false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
+    var digits = v.replace(/[^0-9]/g, "");
+    return digits.length >= 8 && digits.length <= 15;
+  }
+
+  function newSid() {
+    return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  /* 유입 캠페인: utm_source · utm_medium · utm_campaign(없으면 빈 값) */
+  function qs(name) {
+    try {
+      var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(location.search);
+      if (!m) return "";
+      return decodeURIComponent(m[1].replace(/\+/g, " ")).trim().slice(0, 60);
+    } catch (err) {
+      return "";
+    }
+  }
+  var UTM = {
+    source: qs("utm_source"),
+    medium: qs("utm_medium"),
+    campaign: qs("utm_campaign")
+  };
+
+  function succeed() {
+    if (doneEl) doneEl.hidden = false;
+    form.classList.add("is-sent");
+    setStatus("ok", "접수되었습니다. 남겨 주신 방식으로 담당 매니저가 연락드립니다.");
+    if (submitBtn) submitBtn.disabled = false;
+    busy = false;
+  }
+
+  function fail(msg) {
+    form.classList.remove("is-sent");
+    if (doneEl) doneEl.hidden = true;
+    setStatus("err", msg);
+    if (submitBtn) submitBtn.disabled = false;
+    busy = false;
+  }
+
+  function post(mode, body) {
+    return fetch(ENDPOINT, {
+      method: "POST",
+      mode: mode,
+      redirect: "follow",
+      cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: body
+    });
+  }
+
+  function send(payload) {
+    if (busy) return;
+    busy = true;
+    if (submitBtn) submitBtn.disabled = true;
+    setStatus("sending", "보내는 중입니다…");
+
+    var body = JSON.stringify(payload);
+
+    post("cors", body)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      })
+      .then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (err) { data = null; }
+        if (data && data.ok === false) {
+          fail("접수 저장에 실패했습니다. 잠시 후 다시 시도하시거나 숨고 1:1 상담을 이용해 주세요.");
+          return;
+        }
+        succeed();
+      })
+      .catch(function () {
+        /* 응답을 읽지 못한 경우(CORS·네트워크). 요청은 도달했을 수 있으므로
+           같은 접수 ID로 한 번만 더 보냅니다. 서버가 중복 접수를 걸러 냅니다. */
+        post("no-cors", body).then(succeed).catch(function () {
+          fail("전송에 실패했습니다. 잠시 후 다시 시도하시거나 숨고 1:1 상담을 이용해 주세요.");
+        });
+      });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+
+    var nameEl = form.elements.name;
+    var contactEl = form.elements.contact;
+    var ideaEl = form.elements.idea;
+    var agreeEl = form.elements.agree;
+    var bad = false;
+
+    if (!nameEl.value.trim()) { markInvalid(nameEl, true); bad = true; } else markInvalid(nameEl, false);
+    if (!looksLikeContact(contactEl.value)) { markInvalid(contactEl, true); bad = true; } else markInvalid(contactEl, false);
+    if (!ideaEl.value.trim()) { markInvalid(ideaEl, true); bad = true; } else markInvalid(ideaEl, false);
+    if (!agreeEl.checked) bad = true;
+
+    if (bad) {
+      setStatus("err", "성함·연락처·내용을 확인해 주시고, 개인정보 동의에 체크해 주세요.");
+      return;
+    }
+
+    var payload = {
+      sid: "",
+      name: nameEl.value.trim().slice(0, 40),
+      contact: contactEl.value.trim().slice(0, 80),
+      channel: (form.elements.channel && form.elements.channel.value) || "전화 상담",
+      product: (form.elements.product && form.elements.product.value) || "잘 모르겠음",
+      idea: ideaEl.value.trim().slice(0, 120),
+      website: (form.elements.website && form.elements.website.value) || "",
+      utm_source: UTM.source,
+      utm_medium: UTM.medium,
+      utm_campaign: UTM.campaign,
+      page: location.origin + location.pathname,
+      referrer: document.referrer || ""
+    };
+
+    var key = [payload.name, payload.contact, payload.idea].join("|");
+    if (pending && pending.key === key) payload.sid = pending.sid;
+    else payload.sid = newSid();
+    pending = { key: key, sid: payload.sid };
+
+    if (ENDPOINT.indexOf("http") !== 0) {
+      fail("지금은 폼 접수가 잠시 닫혀 있습니다. 위의 숨고 1:1 상담을 이용해 주세요.");
+      return;
+    }
+
+    send(payload);
+  });
+
+  /* 같은 세션에서 이미 접수한 경우 새로고침 없이도 완료 화면을 보여 줍니다. */
+  if (pending && doneEl) doneEl.hidden = true;
+})();
