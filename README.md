@@ -19,6 +19,7 @@ portfolio.json                 포트폴리오 카드 데이터 (이 파일만 �
 scripts/make_images.py         공유 이미지·아이콘 다시 만들기 (PIL)
 .github/workflows/ai-worker.yml 무료 AI 워커 (이슈 댓글 답변 · 코드 수정 PR)
 .github/scripts/free_ai.py     무료 AI 5중 폴백 모듈 (Gemini → Groq → OpenRouter → Cloudflare → Pollinations)
+.github/scripts/worker_answer.py @worker: 이슈에 답변 댓글을 다는 스크립트
 .github/scripts/worker_pr.py   @worker-pr: 이슈 내용대로 코드를 고쳐 PR을 만드는 스크립트
 ```
 
