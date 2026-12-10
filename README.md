@@ -1,2 +1,59 @@
-# builder-studio-lab
-빌더스튜디오랩 — 모바일 웹앱·MVP·자동화 제작 스튜디오
+# 빌더스튜디오랩 (Builder Studio Lab)
+
+모바일 웹앱 · MVP · 업무 자동화 제작 스튜디오의 1페이지 홈페이지입니다.
+빌드 도구 없이 **정적 파일 그대로** GitHub Pages에서 열립니다.
+
+- 사이트: <https://apoco211.github.io/builder-studio-lab/>
+- 저장소: <https://github.com/apoco211/builder-studio-lab>
+
+## 폴더 구조
+
+```
+index.html                     홈페이지 본문 (모든 섹션)
+assets/styles.css              디자인
+assets/app.js                  모바일 메뉴 · 스크롤 등장 · 포트폴리오 자동 채우기
+assets/og-image.png            카카오톡·숨고 등에 공유될 때 보이는 이미지 (1200×630)
+assets/favicon.svg             파비콘
+assets/apple-touch-icon.png    아이폰 홈화면 아이콘
+portfolio.json                 포트폴리오 카드 데이터 (이 파일만 고치면 카드가 바뀝니다)
+scripts/make_images.py         공유 이미지·아이콘 다시 만들기 (PIL)
+.github/workflows/ai-worker.yml 무료 AI 워커 (이슈 댓글 답변 · 코드 수정 PR)
+.github/scripts/free_ai.py     무료 AI 5중 폴백 모듈 (Gemini → Groq → OpenRouter → Cloudflare → Pollinations)
+.github/scripts/worker_pr.py   @worker-pr: 이슈 내용대로 코드를 고쳐 PR을 만드는 스크립트
+```
+
+## 고칠 때
+
+- **문구·가격 바꾸기** → `index.html`에서 해당 섹션을 고칩니다. 가격표는 `<section id="products">` 안에 있습니다.
+- **포트폴리오 바꾸기** → `portfolio.json`의 `items` 배열을 고칩니다. 고객사 작업물은 **공개에 동의한 건만** 넣습니다.
+- **구글 시트와 연결하기** → `assets/app.js`의 `SHEET_CSV_URL`에 「📦 수주·포트폴리오 마스터 시트」의 `포트폴리오` 탭 CSV 주소를 넣습니다.
+  시트를 「링크가 있는 모든 사용자 — 뷰어」로 공개해야 동작합니다.
+  - 열 순서: `ID · 프로젝트명 · 채널 · 상품 · 완료일 · 핵심기능요약 · 시연링크 · 비고`
+  - `프로젝트명`이 비었거나, `비고`에 `비공개`가 들어간 줄은 자동으로 빠집니다.
+- **상담 버튼 주소** → `index.html`의 `#contact` 섹션. 지금은 숨고 프로필로 연결되어 있고,
+  크몽 프로필 주소가 생기면 `<!-- CONNECT-2 -->` 자리에 같은 모양의 버튼을 추가하면 됩니다.
+- **공유 이미지 다시 만들기** → `python3 scripts/make_images.py`
+
+## 지키는 선
+
+- 이 사이트에는 **직업·근무 형태·개인 일정 등 개인정보를 적지 않습니다.** 스튜디오의 상품과 작업 방식만 다룹니다.
+- 실제로 하지 않은 작업을 포트폴리오로 올리지 않습니다. 예시는 `예시 구성`으로 표시합니다.
+- “유지비 0원”은 **무료 호스팅 한도 기준**이며, 한도를 넘으면 비용이 발생할 수 있다는 문장을 항상 함께 둡니다.
+
+## 무료 AI 워커
+
+이슈를 열거나 댓글에 아래처럼 적으면 GitHub Actions가 무료 AI로 처리합니다. **API 키가 없어도** 마지막 단계(Pollinations 익명 무료)로 동작합니다.
+
+| 적는 말 | 하는 일 |
+|---|---|
+| `@worker 이 가격표 문구 더 짧게 다듬어줘` | 이슈에 답변 댓글을 답니다 |
+| `@worker-pr 히어로 문구를 '아이디어를, 앱으로.'로 바꿔줘` | `worker-pr/issue-N` 브랜치를 만들어 **PR**을 올립니다 (main 직접 푸시 없음, 병합은 대표가 직접) |
+
+- `@worker-pr`이 고칠 수 있는 파일: `index.html`, `assets/styles.css`, `assets/app.js`, `portfolio.json`, `README.md`
+- 더 빠르고 안정적으로 쓰려면 저장소 `Settings → Secrets and variables → Actions`에 `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`를 넣어 두면 됩니다. (없는 키는 자동으로 건너뜁니다.)
+- 워커는 `main`에 직접 커밋하지 않습니다. 결과물은 항상 PR로 오고, 승인 버튼은 대표가 누릅니다.
+
+## GitHub Pages
+
+`main` 브랜치 루트를 그대로 올립니다. `Settings → Pages → Build and deployment → Source: Deploy from a branch → main / (root)`.
+`.nojekyll` 파일이 있어 Jekyll 처리를 건너뜁니다.
