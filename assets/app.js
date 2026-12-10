@@ -179,7 +179,7 @@
   if (!form) return;
 
   /* Apps Script 웹앱 배포 주소 (…/exec) */
-  var ENDPOINT = "CONSULT_ENDPOINT_PLACEHOLDER";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwgVc_1su78VtToJaSlklBRM04ZcsIUftq6K_cLYjlFWM8D8hI0Isw4N9wCqSqu_ls5Gg/exec";
 
   var submitBtn = document.getElementById("cf-submit");
   var statusEl = document.getElementById("consultStatus");

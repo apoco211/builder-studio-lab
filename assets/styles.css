@@ -299,6 +299,12 @@ strong { font-weight: 700; color: var(--ink); }
 .section__lead { margin-top: 14px; color: var(--muted); font-size: 16px; }
 .section__lead strong { color: var(--ink); }
 .fine { margin-top: 22px; font-size: 13px; line-height: 1.75; color: #7b8399; }
+.fine--as {
+  margin-top: 16px; padding: 11px 14px; border-radius: 12px;
+  background: rgba(109, 94, 252, .07); border: 1px solid rgba(109, 94, 252, .16);
+  color: #414a63;
+}
+.fine--as strong { color: var(--brand-ink); }
 
 /* promises */
 .promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
