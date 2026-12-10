@@ -36,6 +36,9 @@ scripts/make_images.py         공유 이미지·아이콘 다시 만들기 (PIL
   - `프로젝트명`이 비었거나, `비고`에 `비공개`가 들어간 줄은 자동으로 빠집니다.
 - **상담 버튼 주소** → `index.html`의 `#contact` 섹션. 지금은 숨고 프로필로 연결되어 있고,
   크몽 프로필 주소가 생기면 `<!-- CONNECT-2 -->` 자리에 같은 모양의 버튼을 추가하면 됩니다.
+- **상담 접수 폼** → `#contact` 오른쪽 카드. `assets/app.js`의 `ENDPOINT` 변수가 구글 Apps Script 웹앱 주소(`…/exec`)입니다.
+  전송하면 「📦 수주·포트폴리오 마스터 시트」의 `상담접수` 탭에 한 줄이 쌓이고, 같은 계정으로 알림 메일이 갑니다.
+  링크에 `?utm_source=…&utm_medium=…&utm_campaign=…`를 붙이면 그 값이 함께 기록됩니다.
 - **공유 이미지 다시 만들기** → `python3 scripts/make_images.py`
 
 ## 지키는 선
