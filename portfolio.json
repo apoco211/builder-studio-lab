@@ -8,7 +8,11 @@
       "monogram": "a4u",
       "tone": "builder",
       "summary": "폰 한 대로 웹앱을 만들고 GitHub Pages에 바로 배포하는 앱 빌더. 단일 파일 PWA로, 이 스튜디오의 제작 도구입니다.",
-      "tags": ["PWA", "앱 빌더", "GitHub Pages"],
+      "tags": [
+        "PWA",
+        "앱 빌더",
+        "GitHub Pages"
+      ],
       "link": "https://github.com/apoco211/builder-a4u",
       "linkLabel": "저장소 보기"
     },
@@ -18,25 +22,34 @@
       "monogram": "✓",
       "tone": "check",
       "summary": "할 일 목록·진행률·담당 표시. 홈화면에 설치해 매일 쓰는 도구로, 저장은 브라우저 또는 구글 시트에.",
-      "tags": ["P1 STANDARD", "오픈 1+1 선택지"],
+      "tags": [
+        "P1 STANDARD",
+        "오픈 1+1 선택지"
+      ],
       "meta": "화면 1개 · 기능 1개 · 납기 3일"
     },
     {
       "title": "신청 관리자 목록",
       "label": "예시 구성",
-      "monogram": "▤",
+      "monogram": "CSV",
       "tone": "admin",
       "summary": "접수된 신청을 목록·상세로 보고 상태를 바꾸는 관리자 화면. 필요하면 CSV로 내려받습니다.",
-      "tags": ["P2 STANDARD", "구글 시트 연동"],
+      "tags": [
+        "P2 STANDARD",
+        "구글 시트 연동"
+      ],
       "meta": "로그인 · DB · 관리자 · 납기 10일"
     },
     {
       "title": "QR 안내판",
       "label": "예시 구성",
-      "monogram": "▣",
+      "monogram": "QR",
       "tone": "qr",
       "summary": "매장·현장에 붙이는 QR 한 장으로 열리는 안내 페이지. 메뉴·이용 안내·연락처를 폰에서 바로 보여줍니다.",
-      "tags": ["P1 STANDARD", "오픈 1+1 선택지"],
+      "tags": [
+        "P1 STANDARD",
+        "오픈 1+1 선택지"
+      ],
       "meta": "화면 1개 · 반응형 · 납기 3일"
     }
   ]
