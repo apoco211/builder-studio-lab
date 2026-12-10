@@ -13,7 +13,10 @@ index.html                     홈페이지 본문 (모든 섹션)
 assets/styles.css              디자인
 assets/app.js                  모바일 메뉴 · 스크롤 등장 · 포트폴리오 자동 채우기
 assets/og-image.png            카카오톡·숨고 등에 공유될 때 보이는 이미지 (1200×630)
-assets/favicon.svg             파비콘
+assets/logo-mark.png           로고(다크 타일) 512px 원본 — 아래 아이콘들의 바탕
+assets/logo-mark-128.webp/.png 헤더 로고(128px)
+assets/logo-symbol.png         투명 배경 로고 심볼(공유 이미지용)
+assets/favicon.ico / favicon-32.png / favicon-64.png  파비콘
 assets/apple-touch-icon.png    아이폰 홈화면 아이콘
 portfolio.json                 포트폴리오 카드 데이터 (이 파일만 고치면 카드가 바뀝니다)
 scripts/make_images.py         공유 이미지·아이콘 다시 만들기 (PIL)
