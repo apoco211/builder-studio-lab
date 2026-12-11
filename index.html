@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="빌더스튜디오랩">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=11">
+<link rel="stylesheet" href="assets/styles.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,22 +119,109 @@
         <div class="phone">
           <div class="phone__notch"></div>
           <div class="phone__screen">
-            <div class="app__head">
-              <span class="app__title">매장 체크리스트</span>
-              <span class="app__date">오늘</span>
+            <div class="app__status">
+              <span>9:41</span>
+              <span class="app__status-ic">
+                <svg viewBox="0 0 18 12" width="9" height="6"><path d="M1 11V8M5 11V6M9 11V3.5M13 11V1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg viewBox="0 0 16 12" width="9" height="7"><path d="M8 10.6 1.2 4.2a9.6 9.6 0 0 1 13.6 0L8 10.6Z" fill="currentColor"/></svg>
+                <svg viewBox="0 0 24 12" width="13" height="6"><rect x="1" y="1.5" width="18" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3.5" width="13" height="5" rx="1.4" fill="currentColor"/><path d="M21 4.4v3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
             </div>
-            <div class="app__progress"><span style="width:67%"></span></div>
-            <p class="app__caption">9개 중 6개 완료</p>
-            <ul class="app__list">
-              <li class="is-done"><span class="app__check"></span>오픈 준비 · 조명 점검</li>
-              <li class="is-done"><span class="app__check"></span>재고 채우기</li>
-              <li class="is-done"><span class="app__check"></span>포스 시재 확인</li>
-              <li><span class="app__check"></span>매장 청소 점검</li>
-              <li><span class="app__check"></span>발주서 전송</li>
-              <li><span class="app__check"></span>마감 정산</li>
-            </ul>
+
+            <div class="app__head">
+              <span class="app__mark">
+                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M5 16.5V9l7-4.5L19 9v7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 19v-5h5v5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="app__brand">
+                <span class="app__title">오더·예약 허브</span>
+                <span class="app__live"><i></i>LIVE</span>
+              </span>
+              <span class="app__bell">
+                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 3.4.7 4.8 1.5 5.8H5c.8-1 1.5-2.4 1.5-5.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 18a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <b>2</b>
+              </span>
+            </div>
+
+            <div class="app__kpis">
+              <div class="kpi kpi--mint">
+                <span class="kpi__label">오늘 예약</span>
+                <strong class="kpi__value">18<span>건</span></strong>
+                <span class="kpi__delta"><svg viewBox="0 0 10 10" width="100%" height="100%"><path d="M5 8V2M2 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>32%</span>
+              </div>
+              <div class="kpi kpi--blue">
+                <span class="kpi__label">이번 주 매출</span>
+                <strong class="kpi__value">284<span>만</span></strong>
+                <span class="kpi__delta"><svg viewBox="0 0 10 10" width="100%" height="100%"><path d="M5 8V2M2 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>12%</span>
+              </div>
+            </div>
+
+            <div class="app__chart">
+              <div class="app__chart-head">
+                <span>최근 7일 예약</span>
+                <em>124건</em>
+              </div>
+              <div class="app__bars">
+                <div class="bar"><i style="--h:40%"></i><b>월</b></div>
+                <div class="bar"><i style="--h:55%"></i><b>화</b></div>
+                <div class="bar"><i style="--h:46%"></i><b>수</b></div>
+                <div class="bar"><i style="--h:70%"></i><b>목</b></div>
+                <div class="bar"><i style="--h:58%"></i><b>금</b></div>
+                <div class="bar"><i style="--h:84%"></i><b>토</b></div>
+                <div class="bar is-today"><i style="--h:100%"></i><b>오늘</b></div>
+              </div>
+            </div>
+
+            <div class="app__section">
+              <span>실시간 처리</span>
+              <em>자동 동기화</em>
+            </div>
+
+            <div class="app__rows">
+              <div class="app-row">
+                <span class="app-row__thumb app-row__thumb--user">김</span>
+                <span class="app-row__body">
+                  <strong>김서연 · 14:00 방문 예약</strong>
+                  <em>네이버 예약 · 2인</em>
+                </span>
+                <span class="badge badge--ok">확정됨</span>
+              </div>
+              <div class="app-row">
+                <span class="app-row__thumb app-row__thumb--form">
+                  <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h5M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span class="app-row__body">
+                  <strong>신규 상담 폼 접수</strong>
+                  <em>시트 자동 저장 · 알림 발송</em>
+                </span>
+                <span class="badge badge--new">NEW</span>
+              </div>
+            </div>
+
+            <div class="app__goal">
+              <div class="app__goal-head">
+                <span>이번 달 매출 목표</span>
+                <b>68%</b>
+              </div>
+              <div class="app__goal-bar"><span></span></div>
+            </div>
+
             <div class="app__tabbar">
-              <span class="is-on">체크</span><span>기록</span><span>설정</span>
+              <span class="tab is-on">
+                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <b>홈</b>
+              </span>
+              <span class="tab">
+                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M3.5 10h17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <b>예약</b>
+              </span>
+              <span class="tab">
+                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M4 19V5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 15v-4M12.5 15V7M17 15v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <b>정산</b>
+              </span>
+              <span class="tab">
+                <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <b>설정</b>
+              </span>
             </div>
           </div>
         </div>
