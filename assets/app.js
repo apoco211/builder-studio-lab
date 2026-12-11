@@ -401,8 +401,11 @@
 })();
 
 /* ── 6. 무료 전자책 리드 마그넷 ────────────────────────────────────
-   이메일만 받아 (1) PDF를 바로 내려받게 하고 (2) 상담 Apps Script로 리드를 보냅니다.
-   저장에 실패해도 PDF는 내려받을 수 있게, 다운로드를 먼저 시작합니다. */
+   이메일을 제출해야만 완료 카드(#ebookDone)의 열기/저장 버튼이 열립니다(아카데미 사이트와 같은 흐름).
+   예전처럼 제출과 동시에 현재 탭을 PDF로 덮어쓰지 않고, 완료 카드에서
+   (1) 새 창 열기(target=_blank) (2) 파일로 저장(download)을 나눠 보여 주며,
+   ‘다른 이메일로 다시 받기’로 폼에 돌아오는 동선을 둡니다.
+   리드 저장은 기존과 같은 Apps Script·같은 필드로 보내 상담접수 시트 기록을 그대로 유지합니다. */
 (function () {
   "use strict";
 
@@ -410,13 +413,17 @@
   if (!form) return;
 
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwgVc_1su78VtToJaSlklBRM04ZcsIUftq6K_cLYjlFWM8D8hI0Isw4N9wCqSqu_ls5Gg/exec";
-  var PDF = "assets/ebook-client-checklist.pdf";
-  var PDF_NAME = "빌더스튜디오랩-견적-체크리스트.pdf";
+  var KEY_DONE = "bsl_ebook_form_done";
+  var KEY_PENDING = "bsl_ebook_form_pending";
+  var NOTE_DEFAULT = "PDF 6쪽을 새 창에서 열거나 파일로 저장하실 수 있습니다.";
+  var NOTE_LATE = "기록이 조금 늦어질 수 있어요. 전자책은 바로 받으실 수 있고, 남겨 주신 이메일은 다음 방문 때 다시 보내 드립니다.";
 
   var emailEl = document.getElementById("ef-email");
   var submitBtn = document.getElementById("ef-submit");
   var statusEl = document.getElementById("ebookStatus");
-  var sent = false;
+  var doneEl = document.getElementById("ebookDone");
+  var doneNote = document.getElementById("ebookDoneNote");
+  var againBtn = document.getElementById("ebookAgain");
   var busy = false;
 
   function setStatus(state, msg) {
@@ -443,17 +450,37 @@
     }
   }
 
-  function download() {
-    try {
-      var a = document.createElement("a");
-      a.href = PDF;
-      a.download = PDF_NAME;
-      a.rel = "noopener";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch (err) {
-      window.open(PDF, "_blank");
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (err) { /* 저장 불가 시 무시 */ }
+  }
+
+  function unstore(key) {
+    try { localStorage.removeItem(key); } catch (err) {}
+  }
+
+  /* 완료 카드를 열고 폼을 숨깁니다. silent면 스크롤·상태 문구 없이 조용히 보여 줍니다. */
+  function reveal(note, silent) {
+    form.hidden = true;
+    if (doneEl) doneEl.hidden = false;
+    if (doneNote) doneNote.textContent = note || NOTE_DEFAULT;
+    setStatus("", "");
+    store(KEY_DONE, "1");
+    if (!silent && doneEl && doneEl.scrollIntoView) {
+      doneEl.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+
+  function again() {
+    unstore(KEY_DONE);
+    if (doneEl) doneEl.hidden = true;
+    form.hidden = false;
+    setStatus("", "");
+    if (emailEl) {
+      emailEl.value = "";
+      emailEl.classList.remove("is-invalid");
+      emailEl.removeAttribute("aria-invalid");
+      try { emailEl.focus({ preventScroll: true }); } catch (err) { emailEl.focus(); }
+      if (emailEl.scrollIntoView) emailEl.scrollIntoView({ block: "center", behavior: "smooth" });
     }
   }
 
@@ -468,26 +495,8 @@
     });
   }
 
-  function send(email, sid) {
-    var payload = {
-      sid: sid,
-      name: "무료 전자책 신청",
-      contact: email,
-      channel: "이메일",
-      product: "무료 전자책 · 견적 체크리스트",
-      idea: "《앱·웹 외주 맡기기 전, 견적 손해 안 보는 7가지 실전 체크리스트》 PDF 다운로드",
-      inquiryType: "무료 전자책",
-      ebook: "1",
-      website: (form.elements.website && form.elements.website.value) || "",
-      utm_source: qs("utm_source"),
-      utm_medium: qs("utm_medium"),
-      utm_campaign: qs("utm_campaign"),
-      page: location.origin + location.pathname,
-      referrer: document.referrer || ""
-    };
-    var body = JSON.stringify(payload);
-
-    post("cors", body)
+  function send(body) {
+    return post("cors", body)
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.text();
@@ -495,37 +504,23 @@
       .then(function (text) {
         var data = null;
         try { data = JSON.parse(text); } catch (err) { data = null; }
-        if (data && data.ok === false) {
-          fail("PDF는 내려받으셨습니다. 이메일 저장만 실패했으니 잠시 후 다시 시도해 주세요.");
-          return;
-        }
-        succeed();
+        if (data && data.ok === false) throw new Error("save failed");
+        unstore(KEY_PENDING);
+        return true;
       })
       .catch(function () {
-        /* CORS·네트워크로 응답을 읽지 못한 경우. 같은 접수 ID로 한 번만 더 보냅니다. */
-        post("no-cors", body)
-          .then(succeed)
+        /* CORS·네트워크로 응답을 읽지 못하는 경우. 같은 본문으로 한 번 더 보내고,
+           그래도 안 되면 기기에 남겨 다음 방문 때 다시 보냅니다. */
+        return post("no-cors", body)
+          .then(function () { unstore(KEY_PENDING); return true; })
           .catch(function () {
-            fail("PDF는 내려받으셨습니다. 이메일 저장만 실패했으니 잠시 후 다시 시도해 주세요.");
+            store(KEY_PENDING, JSON.stringify({ at: Date.now(), body: body }));
+            return false;
           });
       });
   }
 
-  function succeed() {
-    sent = true;
-    busy = false;
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "PDF 다시 받기";
-    }
-    setStatus("ok", "내려받기가 시작되었습니다. 무료 기획 진단 소식은 남겨 주신 이메일로만 보내드립니다.");
-  }
-
-  function fail(msg) {
-    busy = false;
-    if (submitBtn) submitBtn.disabled = false;
-    setStatus("err", msg);
-  }
+  if (againBtn) againBtn.addEventListener("click", again);
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -547,22 +542,58 @@
       emailEl.removeAttribute("aria-invalid");
     }
 
-    /* 이미 한 번 받은 경우: 저장을 다시 하지 않고 PDF만 다시 내려받습니다. */
-    if (sent) {
-      download();
-      setStatus("ok", "체크리스트를 다시 내려받았습니다.");
-      return;
-    }
+    var payload = {
+      sid: newSid(),
+      name: "무료 전자책 신청",
+      contact: email,
+      channel: "이메일",
+      product: "무료 전자책 · 견적 체크리스트",
+      idea: "《앱·웹 외주 맡기기 전, 견적 손해 안 보는 7가지 실전 체크리스트》 PDF 다운로드",
+      inquiryType: "무료 전자책",
+      ebook: "1",
+      website: (form.elements.website && form.elements.website.value) || "",
+      utm_source: qs("utm_source"),
+      utm_medium: qs("utm_medium"),
+      utm_campaign: qs("utm_campaign"),
+      page: location.origin + location.pathname,
+      referrer: document.referrer || ""
+    };
+    var body = JSON.stringify(payload);
 
-    download();
     busy = true;
     if (submitBtn) submitBtn.disabled = true;
-    setStatus("sending", "이메일을 저장하는 중입니다…");
+    setStatus("sending", "전자책을 준비하고 있습니다…");
 
-    if (ENDPOINT.indexOf("http") !== 0) {
-      succeed();
-      return;
+    var settled = false;
+    function finish(saved) {
+      if (settled) return;
+      settled = true;
+      busy = false;
+      if (submitBtn) submitBtn.disabled = false;
+      reveal(saved ? "" : NOTE_LATE);
     }
-    send(email, newSid());
+
+    /* 저장이 오래 걸려도 전자책은 막히지 않도록 6초 뒤 완료 카드를 엽니다. */
+    var guard = setTimeout(function () { finish(false); }, 6000);
+    send(body).then(function (saved) {
+      clearTimeout(guard);
+      finish(saved);
+    });
   });
+
+  /* 이전에 보내지 못한 리드가 있으면 조용히 다시 보냅니다. */
+  try {
+    var pendingRaw = localStorage.getItem(KEY_PENDING);
+    if (pendingRaw) {
+      var pendingData = JSON.parse(pendingRaw);
+      if (pendingData && pendingData.body && (Date.now() - (pendingData.at || 0)) < 7 * 864e5) {
+        post("no-cors", pendingData.body).then(function () { unstore(KEY_PENDING); }).catch(function () {});
+      }
+    }
+  } catch (err) {}
+
+  /* 이미 받은 적이 있으면 다시 방문했을 때 완료 카드를 바로 보여 줍니다. */
+  try {
+    if (localStorage.getItem(KEY_DONE) === "1") reveal("", true);
+  } catch (err) {}
 })();
