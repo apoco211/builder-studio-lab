@@ -1198,3 +1198,12 @@ strong { font-weight: 700; color: var(--ink); }
   .ebook-form .btn { width: 100%; }
   .pain__answer h3 { font-size: 16.5px; }
 }
+
+/* ── 1920 검수 보정: 히어로 문단과 '선 시연' 플로팅 카드가 겹치지 않게 ── */
+.hero__lead { max-width: 30em; }
+.float-card--a { left: -14px; }
+
+/* 페인포인트 카드: 인용문 길이가 달라도 해답 시작선이 맞도록 */
+@media (min-width: 961px) {
+  .pain__said { min-height: 104px; display: flex; flex-direction: column; justify-content: flex-end; }
+}
