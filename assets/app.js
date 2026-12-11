@@ -63,6 +63,68 @@
 
   var TONES = ["builder", "check", "admin", "qr"];
 
+  /* 카드 썸네일에 넣는 미니 UI 목업 — 흔한 이미지·폰트 없이 HTML/CSS(.mk~)만으로 그립니다.
+     index.html의 기본 카드와 같은 마크업을 씁니다. */
+  var MOCKS = {
+    builder:
+      '<div class="mk mk--builder" aria-hidden="true">' +
+        '<div class="mk-top">' +
+          '<span class="mk-dots"><i></i><i></i><i></i></span>' +
+          '<span class="mk-badge mk-badge--live">v9.6.3 · LIVE</span>' +
+        '</div>' +
+        '<div class="mk-ai"><span class="mk-pulse"></span>무료 AI 4명 가동중<em>대기 0</em></div>' +
+        '<ul class="mk-log">' +
+          '<li><b>✓</b>PR 생성 · worker-1<span>12s</span></li>' +
+          '<li><b>✓</b>빌드·검증 통과<span>34s</span></li>' +
+          '<li><b>✓</b>Pages 반영 완료<span>8s</span></li>' +
+        '</ul>' +
+        '<div class="mk-btn">원클릭 배포<span>↗</span></div>' +
+      '</div>',
+    check:
+      '<div class="mk mk--check" aria-hidden="true">' +
+        '<div class="mk-ph__bar"><span>09:02</span>' +
+          '<span class="mk-signal"><i></i><i></i><i></i></span></div>' +
+        '<div class="mk-chkhead">' +
+          '<span class="mk-chkdate">12월 11일 금요일</span>' +
+          '<b>오늘 오픈 점검</b>' +
+          '<span class="mk-pct">84<em>%</em></span>' +
+        '</div>' +
+        '<div class="mk-bar"><i style="width:84%"></i></div>' +
+        '<ul class="mk-list">' +
+          '<li><span class="mk-check">✓</span><b>에스프레소 머신 예열</b><em>김매니저</em></li>' +
+          '<li><span class="mk-check">✓</span><b>쇼케이스 온도 3.2°C</b><em>정상</em></li>' +
+          '<li><span class="mk-check mk-check--off"></span><b>포스 마감 정산</b><em>대기</em></li>' +
+        '</ul>' +
+        '<div class="mk-sync">시트 동기화됨 · 방금</div>' +
+      '</div>',
+    admin:
+      '<div class="mk mk--admin" aria-hidden="true">' +
+        '<div class="mk-head"><b>신청 관리</b><span class="mk-mini-btn">CSV 내보내기</span></div>' +
+        '<div class="mk-chips"><span class="is-on">전체 24</span><span>대기 3</span></div>' +
+        '<div class="mk-table">' +
+          '<div class="mk-tr is-head"><span>성함</span><span>신청일</span><span>상태</span></div>' +
+          '<div class="mk-tr"><b>김서연</b><span>12.09</span><em class="mk-tag mk-tag--ok">확인완료</em></div>' +
+          '<div class="mk-tr"><b>이도현</b><span>12.10</span><em class="mk-tag mk-tag--wait">답변대기</em></div>' +
+          '<div class="mk-tr"><b>박지후</b><span>12.10</span><em class="mk-tag mk-tag--ok">확인완료</em></div>' +
+        '</div>' +
+        '<div class="mk-foot">자동 저장 · 구글 시트 연동</div>' +
+      '</div>',
+    qr:
+      '<div class="mk mk--qr" aria-hidden="true">' +
+        '<div class="mk-store">' +
+          '<span class="mk-avatar">온</span>' +
+          '<div><b>카페 온기</b><em>성수점 · 매장 안내</em></div>' +
+          '<span class="mk-open">영업중</span>' +
+        '</div>' +
+        '<ul class="mk-info">' +
+          '<li>영업시간<b>매일 08:00 – 21:00</b></li>' +
+          '<li>와이파이<b>cafe_onggi</b></li>' +
+        '</ul>' +
+        '<div class="mk-cta">예약 · 문의하기<span>→</span></div>' +
+        '<div class="mk-qrline"><img src="assets/mock-qr.svg" alt="" width="22" height="22">매장 QR 한 장으로 바로 열림</div>' +
+      '</div>'
+  };
+
   function esc(text) {
     return String(text == null ? "" : text)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -102,7 +164,7 @@
       '<article class="card">' +
         '<div class="card__thumb card__thumb--' + esc(tone) + '">' +
           '<span class="card__label">' + esc(item.label || "포트폴리오") + "</span>" +
-          '<span class="card__monogram">' + esc(item.monogram || "◆") + "</span>" +
+          (MOCKS[tone] || '<span class="card__monogram">' + esc(item.monogram || "◆") + "</span>") +
         "</div>" +
         '<div class="card__body">' +
           "<h3>" + esc(item.title) + "</h3>" +
