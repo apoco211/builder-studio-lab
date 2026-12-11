@@ -626,8 +626,8 @@ strong { font-weight: 700; color: var(--ink); }
   background: linear-gradient(100deg, #2e2a22 0%, #4a3f2c 100%);
   box-shadow: 0 6px 14px rgba(52, 42, 22, .22);
 }
-.mk-qrline { margin-top: 7px; display: flex; align-items: center; gap: 6px; font-size: 7.6px; font-weight: 700; color: #9c9384; }
-.mk-qrline img { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 4px; background: #fff; padding: 1px; box-shadow: 0 1px 4px rgba(52, 42, 22, .16); }
+.mk-qrline { margin-top: 7px; display: flex; align-items: center; gap: 7px; font-size: 7.8px; font-weight: 700; color: #9c9384; }
+.mk-qrline img { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 5px; background: #fff; padding: 2px; box-shadow: 0 1px 4px rgba(52, 42, 22, .18), 0 0 0 1px rgba(52, 42, 22, .08); }
 .card__body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card__body h3 { font-size: 16.5px; font-weight: 800; letter-spacing: -.025em; }
 .card__body p { font-size: 13.5px; line-height: 1.65; color: var(--muted); }

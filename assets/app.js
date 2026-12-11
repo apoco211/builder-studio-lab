@@ -121,7 +121,7 @@
           '<li>와이파이<b>cafe_onggi</b></li>' +
         '</ul>' +
         '<div class="mk-cta">예약 · 문의하기<span>→</span></div>' +
-        '<div class="mk-qrline"><img src="assets/mock-qr.svg" alt="" width="22" height="22">매장 QR 한 장으로 바로 열림</div>' +
+        '<div class="mk-qrline"><img src="assets/mock-qr.svg" alt="" width="26" height="26">매장 QR 한 장으로 바로 열림</div>' +
       '</div>'
   };
 
