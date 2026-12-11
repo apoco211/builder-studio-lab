@@ -1,0 +1,26 @@
+{
+  "name": "빌더스튜디오랩",
+  "short_name": "빌더스튜디오랩",
+  "description": "모바일 웹앱·MVP·업무 자동화를 폰에서 바로 쓰는 앱으로 만드는 스튜디오. 상담 → 작업계획서·선 시연 → 결제.",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
