@@ -284,6 +284,7 @@ strong { font-weight: 700; color: var(--ink); }
 
 /* ── sections ───────────────────────────────────────────────────────── */
 .section { padding: clamp(56px, 8vw, 104px) 0; }
+#promise, #about, #products, #process, #portfolio, #faq, #contact { scroll-margin-top: 84px; }
 .section--alt { background: var(--paper-alt); }
 .section__head { max-width: 720px; margin-bottom: clamp(30px, 4vw, 48px); }
 .section__head--row {
