@@ -1201,8 +1201,8 @@ strong { font-weight: 700; color: var(--ink); }
 }
 
 /* ── 1920 검수 보정: 히어로 문단과 '선 시연' 플로팅 카드가 겹치지 않게 ── */
-.hero__lead { max-width: 30em; }
-.float-card--a { left: -14px; }
+.hero__lead { max-width: 27em; }
+.float-card--a { left: -58px; }
 
 /* 페인포인트 카드: 인용문 길이가 달라도 해답 시작선이 맞도록 */
 @media (min-width: 961px) {
