@@ -1068,3 +1068,133 @@ strong { font-weight: 700; color: var(--ink); }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ── 사장님 3대 페인포인트 (#pain) ─────────────────────────────────── */
+.section--pain { background: linear-gradient(180deg, #ffffff 0%, #f7f7fe 100%); }
+#pain, #ebook { scroll-margin-top: 84px; }
+
+.pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pain {
+  display: flex; flex-direction: column;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: clamp(18px, 2vw, 22px); box-shadow: var(--shadow-sm);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.pain:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #d5d9ea; }
+.pain__said { background: #f3f4fa; border-radius: 14px; padding: 15px 14px 16px; }
+.pain__no {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 18px; padding: 0 6px; border-radius: 6px;
+  background: #e4e7f4; color: #4b5578; font-size: 10.5px; font-weight: 900; letter-spacing: .04em;
+}
+.pain__said p { margin-top: 9px; font-size: 14.5px; font-weight: 800; line-height: 1.5; color: #59617a; letter-spacing: -.02em; }
+.pain__arrow {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%; margin: -17px auto 4px;
+  background: #fff; border: 1px solid var(--line); color: var(--brand-ink);
+  box-shadow: 0 6px 16px rgba(11, 16, 32, .08); position: relative; z-index: 1;
+}
+.pain__answer { flex: 1; display: flex; flex-direction: column; padding-top: 2px; }
+.pain__tag {
+  display: inline-block; align-self: flex-start;
+  font-size: 11.5px; font-weight: 900; letter-spacing: .02em;
+  color: #0b8a55; background: rgba(11, 138, 85, .1);
+  padding: 3px 10px; border-radius: 999px;
+}
+.pain__answer h3 { margin-top: 10px; font-size: 17px; font-weight: 800; letter-spacing: -.025em; }
+.pain__answer p { margin-top: 9px; font-size: 14px; line-height: 1.75; color: var(--muted); }
+.pain__answer p strong { color: var(--ink); }
+.pain__link { margin-top: auto; padding-top: 16px; font-size: 13.5px; font-weight: 800; color: var(--brand-ink); }
+.pain__link:hover { text-decoration: underline; }
+.pain__close { margin-top: 26px; text-align: center; font-size: 14px; color: var(--muted); }
+.pain__close a { color: var(--brand-ink); font-weight: 800; }
+.pain__close a:hover { text-decoration: underline; }
+
+/* ── 무료 전자책 리드 마그넷 (#ebook) ─────────────────────────────── */
+.ebook { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(26px, 4vw, 54px); align-items: center; }
+.ebook h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.03em; }
+.ebook .section__lead { max-width: 34em; }
+.ebook__points { margin-top: 18px; display: grid; gap: 9px; }
+.ebook__points li { position: relative; padding-left: 26px; font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.6; }
+.ebook__points li::before {
+  content: "✓"; position: absolute; left: 0; top: -1px;
+  color: #0b8a55; font-weight: 900; font-size: 14px;
+}
+
+.ebook-form { margin-top: 22px; max-width: 540px; }
+.ebook-form__label { display: block; margin-bottom: 7px; font-size: 12.5px; font-weight: 800; color: #3a425c; }
+.ebook-form__row { display: flex; gap: 10px; }
+.ebook-form input[type="email"] {
+  flex: 1 1 auto; min-width: 0; font: inherit; font-size: 15px; color: var(--ink); line-height: 1.5;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.ebook-form input[type="email"]::placeholder { color: #a3aabf; }
+.ebook-form input[type="email"]:focus {
+  outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(109, 94, 252, .14);
+}
+.ebook-form input[type="email"].is-invalid {
+  border-color: #e0426a; background: #fff7f9; box-shadow: 0 0 0 4px rgba(224, 66, 106, .12);
+}
+.ebook-form .btn { white-space: nowrap; padding: 13px 22px; font-size: 15px; }
+.ebook-form .btn[disabled] { opacity: .62; cursor: progress; transform: none; }
+.ebook-form__hint { margin-top: 10px; font-size: 12px; line-height: 1.6; color: #8b93aa; }
+.ebook-form__status { margin-top: 8px; min-height: 1.2em; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.ebook-form__status[data-state="ok"] { color: #0b8a55; }
+.ebook-form__status[data-state="err"] { color: #c2324b; }
+.ebook__fallback {
+  display: inline-block; margin-top: 12px; font-size: 12.5px; font-weight: 700;
+  color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px;
+}
+
+.ebook__visual { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.ebook__book {
+  width: min(300px, 84%); aspect-ratio: 210 / 297; position: relative;
+  display: flex; flex-direction: column; padding: 24px 22px 20px;
+  border-radius: 14px; color: #fff; transform: rotate(-3.5deg);
+  background:
+    radial-gradient(120% 90% at 100% 0%, #26306b 0%, transparent 58%),
+    linear-gradient(155deg, #131a3c 0%, #0b1020 55%, #0d2a3d 100%);
+  box-shadow: 0 30px 60px rgba(11, 16, 32, .34), 0 0 0 1px rgba(255, 255, 255, .08) inset;
+}
+.ebook__book::before {
+  content: ""; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .22), transparent);
+}
+.ebook__book-top {
+  display: flex; justify-content: space-between;
+  font-size: 9.5px; font-weight: 900; letter-spacing: .12em; color: #9fe8f5;
+}
+.ebook__book-title { margin: auto 0; font-size: clamp(17px, 2vw, 21px); font-weight: 800; line-height: 1.38; letter-spacing: -.02em; }
+.ebook__book-title em {
+  font-style: normal;
+  background: linear-gradient(100deg, #a99dff 0%, #34e0f2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ebook__book-foot {
+  display: flex; align-items: center; gap: 8px; padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  font-size: 10px; font-weight: 700; color: #a8b0c8;
+}
+.ebook__book-mark { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #6d5efc, #22d3ee); }
+.ebook__caption { font-size: 12.5px; font-weight: 600; color: #8b93aa; }
+
+@media (max-width: 1240px) {
+  .nav { gap: 20px; }
+  .nav a { font-size: 14px; }
+}
+@media (max-width: 1060px) {
+  .nav { gap: 14px; }
+  .nav a { font-size: 13.4px; }
+}
+@media (max-width: 960px) {
+  .pains { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .ebook { grid-template-columns: minmax(0, 1fr); }
+  .ebook__visual { order: -1; }
+  .ebook__book { width: min(240px, 62%); transform: rotate(-2.5deg); }
+}
+@media (max-width: 640px) {
+  .ebook-form__row { flex-direction: column; }
+  .ebook-form .btn { width: 100%; }
+  .pain__answer h3 { font-size: 16.5px; }
+}
