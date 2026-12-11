@@ -223,6 +223,10 @@ strong { font-weight: 700; color: var(--ink); }
   --u: 2.8px;                      /* 1% of the 280px screen width (fallback) */
 }
 @supports (width: 1cqw) { .phone__screen { --u: 1cqw; } }
+@supports not (width: 1cqw) {
+  /* cqw를 지원하지 않는 구형 브라우저: 좁은 화면에서 글자가 넘치지 않게 고정 비율로 축소 */
+  @media (max-width: 860px) { .phone__screen { --u: 2.2px; } }
+}
 .phone__screen::before {
   content: ""; position: absolute; top: -22%; right: -34%; width: 90%; height: 60%;
   background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, .22), transparent 68%);
