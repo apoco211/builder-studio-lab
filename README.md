@@ -48,10 +48,14 @@ scripts/make_ebook.py          무료 전자책 PDF 다시 만들기 (reportlab 
   결과는 `assets/ebook-client-checklist.pdf`(A4 6쪽). 문구는 스크립트 안 페이지 함수
   (`page_cover`·`page_why`·`page_contract`·`page_process`·`page_redflags`·`page_final`)에서 고칩니다.
   한글 폰트는 Pretendard 가변 폰트(`~/.fonts/PretendardVariable.ttf`)를 잘라 쓰고, 없으면 `--font`로 지정합니다.
-- **무료 전자책 리드 폼** → `index.html`의 `<section id="ebook">`. 이메일만 받아
-  (1) `assets/ebook-client-checklist.pdf`를 바로 내려받게 하고 (2) 상담 Apps Script(`ENDPOINT`)로
-  한 줄을 보냅니다. 시트 `상담접수` 탭에서 `상품`이 `무료 전자책 · 견적 체크리스트`인 줄이 리드입니다.
-  저장에 실패해도 PDF는 내려받아지고, “이메일 없이 바로 내려받기” 링크가 항상 남아 있습니다.
+- **무료 전자책 리드 폼** → `index.html`의 `<section id="ebook">`. 이메일을 **제출해야만** 완료 카드
+  `#ebookDone`이 열리고, 그 안에서 (1) `PDF 새 창에서 열기`(`target="_blank" rel="noopener"`)와
+  (2) `파일로 저장`(`download`) 두 버튼을 나눠 보여 줍니다. 아이폰 사파리·인앱 브라우저에서
+  PDF가 현재 탭을 덮어 페이지를 잃는 일이 없도록, 제출과 동시에 자동 다운로드를 걸지 않습니다.
+  `다른 이메일로 다시 받기`를 누르면 폼으로 돌아옵니다. 리드는 이메일을 받는 즉시 상담 Apps Script
+  (`ENDPOINT`)로 보내고, 시트 `상담접수` 탭에서 `상품`이 `무료 전자책 · 견적 체크리스트`인 줄이 리드입니다.
+  저장이 늦거나 실패해도 PDF 버튼은 열리고, 못 보낸 리드는 브라우저에 남겨 다음 방문 때 다시 보냅니다.
+  **리드 폼 바로 아래에 ‘이메일 없이 바로 내려받기’ 우회 링크를 다시 넣지 마세요** (이메일 수집이 무의미해집니다).
 - **사장님 3대 페인포인트** → `index.html`의 `<section id="pain">`(히어로 바로 아래).
   견적·수정·사후관리 세 가지 불만과 1:1 해답을 카드 3장으로 보여 줍니다.
 
