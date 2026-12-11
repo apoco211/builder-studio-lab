@@ -13,13 +13,14 @@ index.html                     홈페이지 본문 (모든 섹션)
 assets/styles.css              디자인
 assets/app.js                  모바일 메뉴 · 스크롤 등장 · 포트폴리오 자동 채우기
 assets/og-image.png            카카오톡·숨고 등에 공유될 때 보이는 이미지 (1200×630)
+assets/ebook-client-checklist.pdf  사장님용 무료 전자책 (6쪽, 리드 마그넷)
 assets/logo-mark.png           로고(다크 타일) 512px 원본 — 아래 아이콘들의 바탕
 assets/logo-mark-128.webp/.png 헤더 로고(128px)
 assets/logo-symbol.png         투명 배경 로고 심볼(공유 이미지용)
 assets/favicon.ico / favicon-32.png / favicon-64.png  파비콘
 assets/apple-touch-icon.png    아이폰 홈화면 아이콘
 portfolio.json                 포트폴리오 카드 데이터 (이 파일만 고치면 카드가 바뀝니다)
-scripts/make_images.py         공유 이미지·아이콘 다시 만들기 (PIL)
+scripts/make_ebook.py          무료 전자책 PDF 다시 만들기 (reportlab + Pretendard)
 .github/workflows/ai-worker.yml 무료 AI 워커 (이슈 댓글 답변 · 코드 수정 PR)
 .github/scripts/free_ai.py     무료 AI 5중 폴백 모듈 (Gemini → Groq → OpenRouter → Cloudflare → Pollinations)
 .github/scripts/worker_answer.py @worker: 이슈에 답변 댓글을 다는 스크립트
@@ -43,6 +44,16 @@ scripts/make_images.py         공유 이미지·아이콘 다시 만들기 (PIL
   전송하면 「📦 수주·포트폴리오 마스터 시트」의 `상담접수` 탭에 한 줄이 쌓이고, 같은 계정으로 알림 메일이 갑니다.
   링크에 `?utm_source=…&utm_medium=…&utm_campaign=…`를 붙이면 그 값이 함께 기록됩니다.
 - **공유 이미지 다시 만들기** → `python3 scripts/make_images.py`
+- **무료 전자책 PDF 다시 만들기** → `python3 scripts/make_ebook.py`
+  결과는 `assets/ebook-client-checklist.pdf`(A4 6쪽). 문구는 스크립트 안 페이지 함수
+  (`page_cover`·`page_why`·`page_contract`·`page_process`·`page_redflags`·`page_final`)에서 고칩니다.
+  한글 폰트는 Pretendard 가변 폰트(`~/.fonts/PretendardVariable.ttf`)를 잘라 쓰고, 없으면 `--font`로 지정합니다.
+- **무료 전자책 리드 폼** → `index.html`의 `<section id="ebook">`. 이메일만 받아
+  (1) `assets/ebook-client-checklist.pdf`를 바로 내려받게 하고 (2) 상담 Apps Script(`ENDPOINT`)로
+  한 줄을 보냅니다. 시트 `상담접수` 탭에서 `상품`이 `무료 전자책 · 견적 체크리스트`인 줄이 리드입니다.
+  저장에 실패해도 PDF는 내려받아지고, “이메일 없이 바로 내려받기” 링크가 항상 남아 있습니다.
+- **사장님 3대 페인포인트** → `index.html`의 `<section id="pain">`(히어로 바로 아래).
+  견적·수정·사후관리 세 가지 불만과 1:1 해답을 카드 3장으로 보여 줍니다.
 
 ## 지키는 선
 
