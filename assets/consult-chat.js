@@ -423,6 +423,7 @@
         chipsEl.appendChild(b);
       })(items[i]);
     }
+    scrollLog();
   }
 
   function clearCards() {
@@ -837,6 +838,7 @@
       f.btn.setAttribute("hidden", "");
       setStatus(f.status, "ok", "✓ 접수되었습니다. 담당 매니저가 확인하고 연락드립니다.");
       onOk();
+      window.setTimeout(scrollLog, 80); /* 칩이 바뀐 뒤 마지막 말풍선이 가려지지 않게 */
     });
   }
 
