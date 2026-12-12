@@ -1,0 +1,398 @@
+/* ==========================================================================
+   consult-chat.css — 공통 상담 채팅 + 전화 요청 위젯 v1.0.0
+   consult-chat.js 가 스스로 불러옵니다(스크립트 옆 같은 이름의 .css).
+   모든 클래스는 ccw- 접두사로 사이트 CSS와 충돌하지 않습니다.
+   색은 --ccw-accent / --ccw-ink 두 개만 바꾸면 사이트 톤에 맞습니다.
+   ========================================================================== */
+
+.ccw,
+.ccw *,
+.ccw *::before,
+.ccw *::after { box-sizing: border-box; }
+
+.ccw {
+  --ccw-accent: #6d5efc;
+  --ccw-accent-ink: #ffffff;
+  --ccw-ink: #0b1020;
+  --ccw-panel: #ffffff;
+  --ccw-line: #e5e8f2;
+  --ccw-muted: #5c6479;
+  --ccw-soft: #f5f6fb;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147482000;
+  font-family: var(--font, "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--ccw-ink);
+  text-align: left;
+}
+
+.ccw button { font: inherit; cursor: pointer; }
+.ccw a { color: var(--ccw-accent); }
+
+/* ── 실행 버튼(런처) ─────────────────────────────────────────────── */
+.ccw-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 18px 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ccw-accent);
+  color: var(--ccw-accent-ink);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 14px 30px rgba(11, 16, 32, .22), 0 2px 6px rgba(11, 16, 32, .12);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.ccw-launcher:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(11, 16, 32, .26); }
+.ccw-launcher:active { transform: translateY(0); }
+.ccw-launcher:focus-visible,
+.ccw-close:focus-visible,
+.ccw-chip:focus-visible,
+.ccw-slot:focus-visible,
+.ccw-send:focus-visible,
+.ccw-card-submit:focus-visible { outline: 3px solid rgba(109, 94, 252, .45); outline-offset: 2px; }
+.ccw-launcher-icon { display: inline-flex; }
+.ccw [hidden] { display: none !important; }
+
+/* ── 패널 ────────────────────────────────────────────────────────── */
+.ccw-panel {
+  position: absolute;
+  right: 0;
+  bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  width: 378px;
+  max-width: calc(100vw - 32px);
+  height: 620px;
+  max-height: calc(100vh - 120px);
+  overflow: hidden;
+  background: var(--ccw-panel);
+  border: 1px solid var(--ccw-line);
+  border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(11, 16, 32, .26), 0 4px 14px rgba(11, 16, 32, .10);
+  animation: ccw-rise .18s ease-out;
+}
+@keyframes ccw-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.ccw-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  background: var(--ccw-ink);
+  color: #fff;
+  flex: 0 0 auto;
+}
+.ccw-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ccw-accent);
+  color: var(--ccw-accent-ink);
+  flex: 0 0 auto;
+}
+.ccw-head-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.ccw-brand { font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.ccw-sub { font-size: 11.5px; font-weight: 500; color: rgba(255, 255, 255, .72); }
+.ccw-close {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.ccw-close:hover { background: rgba(255, 255, 255, .22); }
+
+/* ── 대화 ────────────────────────────────────────────────────────── */
+.ccw-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px 6px;
+  background: var(--ccw-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ccw-msg { display: flex; }
+.ccw-msg--bot { justify-content: flex-start; }
+.ccw-msg--user { justify-content: flex-end; }
+.ccw-bubble {
+  max-width: 86%;
+  padding: 9px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  border: 1px solid var(--ccw-line);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  animation: ccw-fade .16s ease-out;
+}
+.ccw-msg--user .ccw-bubble {
+  border-radius: 14px 14px 4px 14px;
+  background: var(--ccw-accent);
+  border-color: transparent;
+  color: var(--ccw-accent-ink);
+}
+.ccw-bubble a { text-decoration: underline; }
+.ccw-msg--user .ccw-bubble a { color: var(--ccw-accent-ink); }
+@keyframes ccw-fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+.ccw-meta {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  color: var(--ccw-muted);
+  text-align: center;
+}
+
+.ccw-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 11px 14px;
+  width: 52px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  border: 1px solid var(--ccw-line);
+}
+.ccw-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ccw-muted);
+  opacity: .5;
+  animation: ccw-blink 1s infinite;
+}
+.ccw-dot:nth-child(2) { animation-delay: .15s; }
+.ccw-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes ccw-blink { 0%, 60%, 100% { opacity: .25; } 30% { opacity: .9; } }
+
+/* ── 빠른 질문 칩 ────────────────────────────────────────────────── */
+.ccw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px 4px;
+  background: var(--ccw-soft);
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: 244px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ccw-chip {
+  padding: 7px 11px;
+  border: 1px solid var(--ccw-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ccw-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  transition: border-color .14s ease, background .14s ease, color .14s ease;
+}
+.ccw-chip:hover { border-color: var(--ccw-accent); color: var(--ccw-accent); }
+.ccw-chip--primary { background: var(--ccw-accent); border-color: var(--ccw-accent); color: var(--ccw-accent-ink); }
+.ccw-chip--primary:hover { color: var(--ccw-accent-ink); filter: brightness(1.06); }
+.ccw-chip--call { border-color: var(--ccw-accent); color: var(--ccw-accent); }
+
+/* ── 입력줄 ──────────────────────────────────────────────────────── */
+.ccw-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px 10px;
+  background: var(--ccw-panel);
+  border-top: 1px solid var(--ccw-line);
+  flex: 0 0 auto;
+}
+.ccw-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ccw-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ccw-ink);
+  font-size: 16px; /* iOS 자동 확대 방지 */
+  font-family: inherit;
+}
+.ccw-input:focus { outline: none; border-color: var(--ccw-accent); box-shadow: 0 0 0 3px rgba(109, 94, 252, .14); }
+.ccw-send {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ccw-accent);
+  color: var(--ccw-accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.ccw-foot {
+  margin: 0;
+  padding: 0 14px 10px;
+  background: var(--ccw-panel);
+  font-size: 11.5px;
+  color: var(--ccw-muted);
+  flex: 0 0 auto;
+}
+.ccw-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ── 접수 카드 ───────────────────────────────────────────────────── */
+.ccw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 2px 0 6px;
+  padding: 13px;
+  border: 1px solid var(--ccw-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(11, 16, 32, .06);
+  animation: ccw-fade .16s ease-out;
+}
+.ccw-card.is-sending { opacity: .85; }
+.ccw-card.is-done { background: #f7fbf8; border-color: #bfe3cb; }
+.ccw-field { display: flex; flex-direction: column; gap: 4px; }
+.ccw-label { font-size: 12px; font-weight: 700; color: var(--ccw-ink); }
+.ccw-hint { font-weight: 500; color: var(--ccw-muted); }
+.ccw-input-field {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--ccw-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ccw-ink);
+  font: inherit;
+  font-size: 16px; /* iOS 자동 확대 방지 */
+  line-height: 1.4;
+  resize: vertical;
+}
+.ccw-input-field:focus { outline: none; border-color: var(--ccw-accent); box-shadow: 0 0 0 3px rgba(109, 94, 252, .14); }
+.ccw-input-field.is-invalid { border-color: #e0567a; background: #fff7f9; }
+.ccw-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px; height: 1px;
+  opacity: 0;
+}
+.ccw-consent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ccw-muted);
+}
+.ccw-consent-box { margin: 2px 0 0; width: 15px; height: 15px; flex: 0 0 auto; accent-color: var(--ccw-accent); }
+.ccw-card-submit {
+  height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--ccw-accent);
+  color: var(--ccw-accent-ink);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.ccw-card-submit:disabled { opacity: .6; cursor: default; }
+.ccw-card-status { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ccw-muted); }
+.ccw-card-status[data-state="err"] { color: #c02a52; font-weight: 600; }
+.ccw-card-status[data-state="ok"] { color: #0f7a4a; font-weight: 700; }
+.ccw-fallback { margin-top: 2px; font-size: 13px; font-weight: 600; }
+.ccw-fallback a { text-decoration: underline; }
+
+/* 전화 요청 시간대 */
+.ccw-slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.ccw-slots .ccw-label { width: 100%; margin-bottom: 2px; }
+.ccw-slot {
+  padding: 8px 11px;
+  border: 1px solid var(--ccw-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ccw-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ccw-slot[aria-pressed="true"] {
+  background: var(--ccw-accent);
+  border-color: var(--ccw-accent);
+  color: var(--ccw-accent-ink);
+}
+.ccw-slots.is-invalid .ccw-slot { border-color: #e0567a; }
+.ccw-slot-note { margin: 0; font-size: 11.5px; color: var(--ccw-muted); }
+
+/* ── 본문 안 '채팅으로 묻기' 링크(선택) ───────────────────────────── */
+.ccw-open-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── 모바일: 아래에서 올라오는 시트 ───────────────────────────────── */
+@media (max-width: 560px) {
+  .ccw { right: 12px; bottom: 12px; }
+  .ccw-launcher { height: 48px; padding: 0 15px 0 12px; font-size: 14px; }
+  .ccw[data-open="true"] .ccw-launcher { display: none; } /* 시트가 전체 폭을 덮으므로 실행 버튼은 숨김 */
+  .ccw-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 78vh;
+    max-height: 78vh;
+    border-radius: 18px 18px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    animation: ccw-sheet .2s ease-out;
+  }
+  @keyframes ccw-sheet { from { transform: translateY(14px); opacity: .6; } to { transform: none; opacity: 1; } }
+  .ccw-chips { max-height: none; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .ccw-chip { flex: 0 0 auto; white-space: nowrap; }
+  .ccw-bubble { max-width: 90%; }
+  .ccw-slots { gap: 5px; }
+  .ccw-slot { padding: 8px 10px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccw-panel, .ccw-bubble, .ccw-card { animation: none; }
+  .ccw-dot { animation: none; opacity: .5; }
+  .ccw-launcher { transition: none; }
+}
+
+@media print { .ccw { display: none !important; } }
