@@ -1232,3 +1232,6 @@ strong { font-weight: 700; color: var(--ink); }
 @media (min-width: 961px) {
   .pain__said { min-height: 104px; display: flex; flex-direction: column; justify-content: flex-end; }
 }
+
+.ebook-form__consent { display: flex; gap: 8px; align-items: flex-start; text-align: left; font-size: 13.5px; line-height: 1.5; cursor: pointer; padding: 11px 0; min-height: 44px; box-sizing: border-box; }
+.ebook-form__consent input { flex: 0 0 auto; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--brand); }

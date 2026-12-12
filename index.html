@@ -36,7 +36,7 @@
 <meta name="apple-mobile-web-app-title" content="빌더스튜디오랩">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=18">
+<link rel="stylesheet" href="assets/styles.css?v=19">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -444,7 +444,8 @@
               <button type="submit" class="btn btn--primary" id="ef-submit">무료 PDF 받기</button>
             </div>
             <input type="text" class="cform__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="ebook-form__hint">광고성 메일은 보내지 않습니다. 무료 기획 진단과 새 자료 안내에만 사용합니다.</p>
+            <label class="ebook-form__consent" for="ef-consent"><input type="checkbox" id="ef-consent" name="marketingConsent"><span>(선택) 새 자료와 무료 기획 진단·서비스 안내 메일을 받겠습니다.</span></label>
+            <p class="ebook-form__hint">남겨 주신 이메일은 전자책과, 동의하신 경우 새 자료·특강 안내에만 씁니다. 언제든 그만 받으실 수 있습니다.</p>
             <p class="ebook-form__status" id="ebookStatus" role="status" aria-live="polite"></p>
           </form>
 
@@ -964,7 +965,7 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=9" defer></script>
+<script src="assets/app.js?v=10" defer></script>
 
 <!-- 상담 채팅 + 전화 요청 위젯: 문구·질문은 assets/consult-chat.config.js 에서 고칩니다 -->
 <script src="assets/consult-chat.config.js?v=1"></script>

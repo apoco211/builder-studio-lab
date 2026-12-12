@@ -471,6 +471,8 @@
   }
 
   function again() {
+    var consentEl = document.getElementById("ef-consent");
+    if (consentEl) consentEl.checked = false;
     unstore(KEY_DONE);
     if (doneEl) doneEl.hidden = true;
     form.hidden = false;
@@ -556,7 +558,8 @@
       utm_medium: qs("utm_medium"),
       utm_campaign: qs("utm_campaign"),
       page: location.origin + location.pathname,
-      referrer: document.referrer || ""
+      referrer: document.referrer || "",
+      marketingConsent: !!(document.getElementById("ef-consent") && document.getElementById("ef-consent").checked)
     };
     var body = JSON.stringify(payload);
 
