@@ -58,6 +58,11 @@ scripts/make_ebook.py          무료 전자책 PDF 다시 만들기 (reportlab 
   **리드 폼 바로 아래에 ‘이메일 없이 바로 내려받기’ 우회 링크를 다시 넣지 마세요** (이메일 수집이 무의미해집니다).
 - **사장님 3대 페인포인트** → `index.html`의 `<section id="pain">`(히어로 바로 아래).
   견적·수정·사후관리 세 가지 불만과 1:1 해답을 카드 3장으로 보여 줍니다.
+- **상담 채팅·전화 요청 위젯** → `assets/consult-chat.js`(엔진) + `assets/consult-chat.css`(스타일) + `assets/consult-chat.config.js`(문구·질문·색). 사이트마다 다른 것은 **설정 파일 하나**뿐이라, 다른 사이트(예: 어반에스비)에도 같은 엔진을 `<script>` 태그로 붙입니다.
+  - 흐름: ① 빠른 질문 자동 응답 → ② 채팅 문의(이름·연락처) → ③ 전화 상담 요청(번호·희망 시간대)
+  - 전송: 기존 상담 Apps Script(`ENDPOINT`)로 보내면 `상담접수` 시트의 **희망 연락 방식** 칸에 `채팅 문의` / `전화요청`, **내용** 칸에 대화 내용이 들어가고 알림 메일이 갑니다(새 서버·새 스프레드시트 없음).
+  - 문구 바꾸기: `consult-chat.config.js`의 `greeting`·`faq`·`keywords`·`callback`만 고칩니다. 색은 `theme.accent`.
+  - 본문의 `채팅으로 바로 묻기` 버튼은 `data-consult-chat-open` 속성만 붙이면 어디든 동작합니다.
 
 ## 지키는 선
 
