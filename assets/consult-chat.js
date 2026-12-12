@@ -329,6 +329,7 @@
 
   function setOpen(open) {
     state.open = !!open;
+    if (root) root.setAttribute("data-open", open ? "true" : "false");
     if (open) {
       panel.removeAttribute("hidden");
       launcherEl.setAttribute("aria-expanded", "true");

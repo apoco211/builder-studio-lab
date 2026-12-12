@@ -101,7 +101,7 @@
   flex: 0 0 auto;
 }
 .ccw-head-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
-.ccw-brand { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+.ccw-brand { font-size: 15px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
 .ccw-sub { font-size: 11.5px; font-weight: 500; color: rgba(255, 255, 255, .72); }
 .ccw-close {
   margin-left: auto;
@@ -120,6 +120,7 @@
 /* ── 대화 ────────────────────────────────────────────────────────── */
 .ccw-log {
   flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 14px 14px 6px;
@@ -190,6 +191,7 @@
   padding: 8px 14px 4px;
   background: var(--ccw-soft);
   flex: 0 0 auto;
+  min-height: 0;
   max-height: 132px;
   overflow-y: auto;
 }
@@ -361,6 +363,7 @@
 @media (max-width: 560px) {
   .ccw { right: 12px; bottom: 12px; }
   .ccw-launcher { height: 48px; padding: 0 15px 0 12px; font-size: 14px; }
+  .ccw[data-open="true"] .ccw-launcher { display: none; } /* 시트가 전체 폭을 덮으므로 실행 버튼은 숨김 */
   .ccw-panel {
     position: fixed;
     left: 0;
@@ -378,7 +381,8 @@
     animation: ccw-sheet .2s ease-out;
   }
   @keyframes ccw-sheet { from { transform: translateY(14px); opacity: .6; } to { transform: none; opacity: 1; } }
-  .ccw-chips { max-height: 118px; }
+  .ccw-chips { max-height: none; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .ccw-chip { flex: 0 0 auto; white-space: nowrap; }
   .ccw-bubble { max-width: 90%; }
   .ccw-slots { gap: 5px; }
   .ccw-slot { padding: 8px 10px; font-size: 12px; }
