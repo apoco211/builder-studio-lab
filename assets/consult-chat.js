@@ -621,9 +621,9 @@
 
   function openContactCard(prefillContact) {
     setChips([]);
+    addBot("이름과 연락처만 남겨 주세요. 남긴 내용과 함께 담당 매니저에게 바로 전달됩니다.");
     var card = wrapCard();
     card.setAttribute("data-kind", "contact");
-    botSay("이름과 연락처만 남겨 주세요. 남긴 내용과 함께 담당 매니저에게 바로 전달됩니다.");
 
     var name = field(card, "ccw-name", "성함", { placeholder: "홍길동", autocomplete: "name", maxLength: 40 });
     var contact = field(card, "ccw-contact", "연락처", {
@@ -684,9 +684,9 @@
   function openCallbackCard() {
     if (state.busy) return;
     setChips([]);
+    addBot(cfg.callback.intro);
     var card = wrapCard();
     card.setAttribute("data-kind", "callback");
-    addBot(cfg.callback.intro);
 
     var phone = field(card, "ccw-phone", "전화번호", {
       hint: "필수",
