@@ -47,7 +47,7 @@
     consentText: "입력하신 정보는 상담 응대에만 사용하고, 상담이 끝나면 파기하는 데 동의합니다.",
     footerNote: "",
     noMatch: "남겨 주신 내용은 담당자가 확인하고 답변드릴게요. 연락처를 남겨 주시면 더 정확하고 빠르게 안내드릴 수 있어요.",
-    contactPrompt: "아래에서 연락처를 남겨 주시면 담당 매니저가 이어서 답변드려요.",
+    contactPrompt: "아래에서 연락처를 남겨 주시면 상담 매니저(AI)가 이어서 답변드려요.",
     openLabel: "상담하기",
     fallback: null,
     faq: [],
@@ -622,7 +622,7 @@
 
   function openContactCard(prefillContact) {
     setChips([]);
-    addBot("이름과 연락처만 남겨 주세요. 남긴 내용과 함께 담당 매니저에게 바로 전달됩니다.");
+    addBot("이름과 연락처만 남겨 주세요. 남긴 내용과 함께 상담 매니저(AI)에게 바로 전달됩니다.");
     var card = wrapCard();
     card.setAttribute("data-kind", "contact");
 
@@ -669,7 +669,7 @@
         website: hp.value
       });
       sendCard(card, f, payload, function () {
-        addBot("접수되었습니다. 남겨 주신 연락처로 담당 매니저가 이어서 답변드릴게요.");
+        addBot("접수되었습니다. 남겨 주신 연락처로 상담 매니저(AI)가 이어서 답변드릴게요.");
         setChips([
           { label: "📞 전화 상담 요청", act: "callback", tone: "call" },
           { label: "닫기", act: "close" }
@@ -836,7 +836,7 @@
       var slots = card.getElementsByTagName("button");
       for (var k = 0; k < slots.length; k++) slots[k].disabled = true;
       f.btn.setAttribute("hidden", "");
-      setStatus(f.status, "ok", "✓ 접수되었습니다. 담당 매니저가 확인하고 연락드립니다.");
+      setStatus(f.status, "ok", "✓ 접수되었습니다. 상담 매니저(AI)가 확인하고 연락드립니다.");
       onOk();
       window.setTimeout(scrollLog, 80); /* 칩이 바뀐 뒤 마지막 말풍선이 가려지지 않게 */
     });
