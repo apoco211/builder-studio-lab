@@ -293,7 +293,7 @@
   function succeed() {
     if (doneEl) doneEl.hidden = false;
     form.classList.add("is-sent");
-    setStatus("ok", "접수되었습니다. 남겨 주신 방식으로 담당 매니저가 연락드립니다.");
+    setStatus("ok", "접수되었습니다. 남겨 주신 방식으로 상담 매니저(AI)가 연락드립니다.");
     if (submitBtn) submitBtn.disabled = false;
     busy = false;
   }
