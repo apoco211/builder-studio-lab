@@ -194,7 +194,25 @@ strong { font-weight: 700; color: var(--ink); }
 .btn--ghost:hover { background: rgba(255, 255, 255, .13); }
 .btn--lg { padding: 17px 30px; font-size: 16.5px; }
 
-.hero__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.hero__preview {
+  margin-top: 22px; max-width: 33em; padding: 16px 18px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: var(--radius-sm);
+}
+.hero__preview-title { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+.hero__preview-body { margin-top: 6px; font-size: 13.5px; line-height: 1.65; color: #c3cbe4; }
+.hero__themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hero__themes li {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12.5px; font-weight: 700; color: #e7ebf8;
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12);
+}
+.hero__theme-dot {
+  width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--dot); border: 2px solid var(--dot-ring, rgba(255, 255, 255, .4));
+}
+.hero__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .hero__chips li {
   font-size: 13px; font-weight: 600; color: #c8d0e8;
   padding: 6px 12px; border-radius: 999px;
@@ -494,6 +512,8 @@ strong { font-weight: 700; color: var(--ink); }
 .stats dt { font-size: 12.5px; font-weight: 600; color: #9ea7c4; }
 .stats dd { margin-top: 6px; font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
 .stats dd em { color: #9fe8f5; }
+/* 좁은 카드에서 «평균 1시간 내» «3가지 테마»가 어절 중간에서 끊기지 않게 */
+.stats dd em { white-space: nowrap; }
 
 /* ── sections ───────────────────────────────────────────────────────── */
 .section { padding: clamp(56px, 8vw, 104px) 0; }
@@ -626,6 +646,8 @@ strong { font-weight: 700; color: var(--ink); }
 .tier__meta { font-size: 12.5px; font-weight: 700; color: var(--brand-ink); }
 .prod[data-accent="amber"] .tier__meta { color: #a8700a; }
 .tier__inc { font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.tier--special .tier__name { color: var(--brand-ink); }
+.tier--special .tier__price { font-size: 22px; color: var(--brand-ink); }
 .prod__note {
   font-size: 12.5px; line-height: 1.6; color: #4b5470;
   background: #f2f0ff; border-radius: 10px; padding: 10px 12px;
@@ -645,6 +667,8 @@ strong { font-weight: 700; color: var(--ink); }
   font-size: 14px; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--line);
 }
 .options li strong { font-size: 14.5px; color: var(--ink); white-space: nowrap; }
+.options__aux { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+.options__aux strong { color: var(--ink); }
 
 /* steps */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
