@@ -13,6 +13,8 @@
    - 빌드 도구·외부 라이브러리 없이 이 파일 하나로 동작합니다.
    - 납품 레포에 그대로 복사한 뒤, 아래 <script> 맨 위 CONFIG 값만 고치면 됩니다.
    - 수정 항목은 [+ 수정 항목 추가]로 2개, 3개… 늘려 한 번에 보낼 수 있습니다.
+   - 항목마다 📷 로 캡처 사진 1장을 붙일 수 있습니다. 고른 사진은 이 브라우저에서
+     긴 변 1200px · JPEG 0.75 로 줄여(한 장 200KB 안팎) payload 의 items[].imageDataUrl 로 보냅니다.
    - 테마: data-theme="blue|dark|mint" (URL ?theme=mint 로도 전환)
    ========================================================================= */
 
@@ -455,6 +457,123 @@ a:focus-visible {
   outline-offset: 1px;
 }
 
+/* 캡처 사진 첨부 */
+.shot {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.shot__row {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+
+.shot__pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.shot__pick:hover { border-color: var(--accent); color: var(--accent); }
+
+.shot__pick input[type="file"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.shot__pick:focus-within {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.shot__state {
+  flex: 1 1 140px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.shot__state[data-tone="warn"] { color: var(--warn); font-weight: 700; }
+.shot__state[data-tone="err"] { color: var(--danger); font-weight: 700; }
+
+.shot__preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.shot__preview[hidden] { display: none; }
+
+.shot__thumb {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.shot__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.shot__name {
+  display: block;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shot__size { color: var(--muted); }
+
+.shot__x {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shot__x:hover { border-color: var(--danger); color: var(--danger); }
+
 /* 동의·제출 */
 .consent {
   display: flex;
@@ -597,6 +716,7 @@ a:focus-visible {
 
     <section class="sec" aria-labelledby="itemsTitle">
       <h2 class="sec-title" id="itemsTitle">수정 항목 <small>화면/위치와 내용을 한 쌍으로 적어 주세요</small></h2>
+      <p class="hint" id="itemsHint" style="margin:0 0 10px">화면을 캡처해 두셨다면 항목마다 <strong>📷 캡처 사진 첨부</strong>로 한 장씩 붙여 주세요. 고른 사진은 자동으로 긴 변 1200px 이내 · JPEG로 줄여 <strong>한 장 200KB 안팎</strong>으로 보내니, 용량 걱정 없이 올리셔도 됩니다. (사진은 선택 사항입니다)</p>
       <div class="items" id="items"></div>
       <button type="button" class="add" id="addItem">+ 수정 항목 추가</button>
     </section>
@@ -688,6 +808,24 @@ a:focus-visible {
         </label>
       </div>
     </fieldset>
+
+    <div class="shot" data-f="shot">
+      <div class="shot__row">
+        <label class="shot__pick">
+          <input type="file" accept="image/*" data-k="image">
+          <span>📷 캡처 사진 첨부 (선택)</span>
+        </label>
+        <span class="shot__state" data-shot-state></span>
+      </div>
+      <div class="shot__preview" data-shot-preview hidden>
+        <img class="shot__thumb" alt="첨부한 캡처 미리보기" data-shot-thumb>
+        <span class="shot__meta">
+          <span class="shot__name" data-shot-name></span>
+          <span class="shot__size" data-shot-size></span>
+        </span>
+        <button type="button" class="shot__x" data-shot-remove aria-label="첨부한 사진 빼기">✕</button>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -740,7 +878,12 @@ var CONFIG = Object.assign({
   hours: "평일 09:00~21:00",
 
   /* 한 번에 보낼 수 있는 최대 항목 수 */
-  maxItems: 8
+  maxItems: 8,
+
+  /* 항목별 캡처 사진 — 고른 이미지를 브라우저에서 줄여 보냅니다 */
+  imgMax: 1200,      /* 긴 변 최대 px */
+  imgQuality: 0.75,  /* JPEG 압축 품질 */
+  imgTargetKB: 200   /* 한 장 목표 용량(KB). 넘으면 화질·크기를 한 번 더 낮춥니다 */
 }, (typeof window !== "undefined" && window.REQUEST_CONFIG) || {});
 
 (function () {
@@ -763,6 +906,7 @@ var CONFIG = Object.assign({
   var busy = false;
   var lastSubmitAt = 0;
   var uid = 0;
+  var pendingShots = 0;   /* 지금 압축 중인 사진 수 — 0 이 아니면 제출을 잠시 막습니다 */
 
   /* ── 날짜: 로컬 타임존 자정 기준 일수 계산 ─────────────────────────── */
   /* "YYYY-MM-DD" 를 로컬 자정 Date 로 읽고, UTC 달력 일수로 바꿔 빼면
@@ -882,6 +1026,92 @@ var CONFIG = Object.assign({
     statusEl.textContent = message || "";
   }
 
+  /* ── 캡처 사진: 브라우저에서 줄이기 (긴 변 1200px · JPEG) ────────── */
+  /* 항목마다 사진 1장. 고른 파일을 <canvas> 에 그려 긴 변을 imgMax 까지 줄이고
+     JPEG 로 압축합니다. 결과가 imgTargetKB 를 넘으면 화질·크기를 낮춰 한 번 더
+     줄입니다. 서버로는 data:image/jpeg;base64,… 한 덩어리로 나갑니다. */
+  var IMG_MAX = Math.max(240, parseInt(CONFIG.imgMax, 10) || 1200);
+  var IMG_QUALITY = Math.min(0.95, Math.max(0.4, parseFloat(CONFIG.imgQuality) || 0.75));
+  var IMG_TARGET = Math.max(40, parseInt(CONFIG.imgTargetKB, 10) || 200) * 1024;
+
+  function sizeText(bytes) {
+    var n = Math.max(0, bytes || 0);
+    return n >= 1024 * 1024 ? (n / (1024 * 1024)).toFixed(1) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB";
+  }
+
+  /* data URL 의 실제 바이트 수 (base64 길이에서 패딩을 뺌) */
+  function dataUrlBytes(url) {
+    var s = String(url || "");
+    var at = s.indexOf(",");
+    if (at < 0) return 0;
+    var b64 = s.slice(at + 1);
+    var pad = b64.slice(-2) === "==" ? 2 : b64.slice(-1) === "=" ? 1 : 0;
+    return Math.max(0, Math.floor(b64.length * 3 / 4) - pad);
+  }
+
+  function readAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.onerror = function () { reject(new Error("read")); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error("decode")); };
+      img.src = src;
+    });
+  }
+
+  function drawJpeg(img, maxSide, quality) {
+    var w = img.naturalWidth || img.width || 0;
+    var h = img.naturalHeight || img.height || 0;
+    if (!w || !h) throw new Error("decode");
+    var scale = Math.min(1, maxSide / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement("canvas");
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas");
+    ctx.fillStyle = "#ffffff";          /* 투명 PNG 가 검게 나오지 않도록 흰 배경 */
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return { url: canvas.toDataURL("image/jpeg", quality), width: cw, height: ch };
+  }
+
+  function compressImage(file) {
+    return readAsDataUrl(file).then(function (src) {
+      return loadImage(src).then(function (img) {
+        var out = drawJpeg(img, IMG_MAX, IMG_QUALITY);
+        var quality = IMG_QUALITY;
+        var maxSide = IMG_MAX;
+        var tries = 0;
+        /* 200KB 넘으면 화질 0.1씩, 크기 15%씩 줄여 다시 시도 (최대 3회) */
+        while (dataUrlBytes(out.url) > IMG_TARGET && tries < 3) {
+          tries += 1;
+          quality = Math.max(0.45, quality - 0.1);
+          maxSide = Math.max(480, Math.round(maxSide * 0.85));
+          out = drawJpeg(img, maxSide, quality);
+        }
+        var bytes = dataUrlBytes(out.url);
+        return {
+          name: String(file.name || "capture.jpg").slice(0, 120),
+          dataUrl: out.url,
+          bytes: bytes,
+          width: out.width,
+          height: out.height,
+          over: bytes > IMG_TARGET
+        };
+      });
+    });
+  }
+
   /* ── 수정 항목 추가 / 삭제 / 번호 매기기 ───────────────────────────── */
   function itemNodes() {
     return Array.prototype.slice.call(itemList.querySelectorAll("[data-item]"));
@@ -921,6 +1151,83 @@ var CONFIG = Object.assign({
       node.querySelector('[data-f="screen"]').classList.remove("is-invalid");
     });
 
+    /* ── 항목별 캡처 사진 (상태는 이 항목 노드에만 붙습니다) ────────── */
+    var fileInput = node.querySelector('[data-k="image"]');
+    var shotState = node.querySelector("[data-shot-state]");
+    var shotPreview = node.querySelector("[data-shot-preview]");
+    var shotThumb = node.querySelector("[data-shot-thumb]");
+    var shotName = node.querySelector("[data-shot-name]");
+    var shotSize = node.querySelector("[data-shot-size]");
+    var shotToken = 0;   /* 사진을 빨리 두 번 고를 때 먼저 끝난 결과를 버립니다 */
+    node._shot = null;
+
+    function setShotState(text, tone) {
+      shotState.textContent = text || "";
+      if (tone) shotState.setAttribute("data-tone", tone);
+      else shotState.removeAttribute("data-tone");
+    }
+
+    function clearShot() {
+      shotToken += 1;
+      node._shot = null;
+      shotPreview.hidden = true;
+      shotThumb.removeAttribute("src");
+      shotName.textContent = "";
+      shotSize.textContent = "";
+      try { fileInput.value = ""; } catch (e) {}
+      setShotState("", "");
+    }
+
+    /* 잘못된 파일은 거절하되, 이미 붙어 있는 사진은 지우지 않습니다. */
+    function rejectFile(message) {
+      try { fileInput.value = ""; } catch (e) {}
+      setShotState(node._shot ? message + " (올린 사진은 그대로 둡니다)" : message, "err");
+    }
+
+    fileInput.addEventListener("change", function () {
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      if (!/^image\//i.test(String(file.type || ""))) {
+        rejectFile("이미지 파일만 붙일 수 있습니다 (JPG · PNG · WEBP).");
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        rejectFile("사진이 너무 큽니다(25MB 이하). 캡처로 다시 올려 주세요.");
+        return;
+      }
+
+      shotToken += 1;
+      var token = shotToken;
+      pendingShots += 1;
+      setShotState("사진을 줄이는 중…", "");
+
+      compressImage(file).then(function (res) {
+        if (token !== shotToken) return;
+        node._shot = res;
+        shotThumb.src = res.dataUrl;
+        shotThumb.alt = res.name + " 미리보기";
+        shotPreview.hidden = false;
+        shotName.textContent = res.name;
+        shotSize.textContent = " · " + sizeText(res.bytes) + " · " + res.width + "×" + res.height;
+        if (res.over) {
+          setShotState("한 장 목표(200KB)를 넘습니다 — 잘라서 다시 올리면 더 가벼워집니다.", "warn");
+        } else {
+          setShotState("자동 압축 완료 · 빼려면 ✕", "");
+        }
+      }).catch(function () {
+        if (token !== shotToken) return;
+        rejectFile("사진을 줄이지 못했습니다. JPG·PNG로 저장해 다시 올려 주세요.");
+      }).then(function () {
+        pendingShots = Math.max(0, pendingShots - 1);
+      });
+    });
+
+    node.querySelector("[data-shot-remove]").addEventListener("click", function () {
+      clearShot();
+      setStatus("", "");
+    });
+
     node.querySelector("[data-remove]").addEventListener("click", function () {
       if (itemNodes().length <= 1) return;
       node.parentNode.removeChild(node);
@@ -938,10 +1245,13 @@ var CONFIG = Object.assign({
 
   function readItem(node) {
     var urg = node.querySelector('input[type="radio"]:checked');
+    var shot = node._shot || null;
     return {
       screen: node.querySelector('[data-k="screen"]').value.trim(),
       detail: node.querySelector('[data-k="detail"]').value.trim(),
-      urgency: urg ? urg.value : "일반"
+      urgency: urg ? urg.value : "일반",
+      imageName: shot ? shot.name : "",
+      imageDataUrl: shot ? shot.dataUrl : ""
     };
   }
 
@@ -1018,13 +1328,16 @@ var CONFIG = Object.assign({
      항목 수·긴급도·화면 위치·케어 상태가 이 칸에 남습니다. */
   function buildIdea(rows, care, name) {
     var head = "[" + CONFIG.sheetType + "] " + CONFIG.projectName + " · " + rows.length + "건";
+    var shots = rows.filter(function (r) { return !!r.imageName; }).length;
     var meta = "\n요청자: " + name + " / 확인 방법: " + channel() + " / " + urgencyName(rows) +
+               (shots ? " / 사진 " + shots + "장" : "") +
                "\n케어 상태: " + care.sheet;
 
     function assemble(limit) {
       var body = rows.map(function (row, i) {
+        var att = row.imageName ? " [첨부: " + row.imageName + "]" : "";
         return "\n" + (i + 1) + ". [" + row.urgency + "] " + row.screen +
-               "\n   → " + row.detail.slice(0, limit);
+               "\n   → " + row.detail.slice(0, limit) + att;
       }).join("");
       return head + meta + body;
     }
@@ -1055,6 +1368,18 @@ var CONFIG = Object.assign({
       utm_campaign: String(CONFIG.projectName || "").slice(0, 60),    /* 프로젝트명 */
       page: location.origin + location.pathname,                     /* 유입 페이지 */
       referrer: document.referrer || "",
+      /* ── 항목별 상세 + 캡처 사진 (Base64 data URL) ──
+         Apps Script 에서 payload.items[].imageDataUrl 을 드라이브에 저장하고
+         그 링크를 시트·알림 메일에 넣습니다. 사진이 없는 항목은 빈 문자열입니다. */
+      items: rows.map(function (row) {
+        return {
+          location: row.screen,
+          detail: row.detail,
+          urgency: row.urgency,
+          imageName: row.imageName || "",
+          imageDataUrl: row.imageDataUrl || ""
+        };
+      }),
       /* ── 위젯이 함께 보내는 보조 필드 (시트에 없는 칸은 무시됩니다) ── */
       kind: "request",
       inquiryType: CONFIG.sheetType,
@@ -1118,6 +1443,11 @@ var CONFIG = Object.assign({
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (busy) return;
+
+    if (pendingShots > 0) {
+      setStatus("err", "사진을 줄이는 중입니다. 1~2초 뒤 다시 눌러 주세요.");
+      return;
+    }
 
     var now = Date.now();
     if (lastSubmitAt && now - lastSubmitAt < 8000) {
