@@ -147,7 +147,7 @@
   }
   .progress-fill {
     height: 100%;
-    width: 33.333%;
+    width: 25%;
     border-radius: 999px;
     background: #1d6fe0;
     transition: width 0.25s ease;
@@ -215,7 +215,8 @@
     font-weight: 700;
     margin-bottom: 7px;
   }
-  .field input {
+  .field input,
+  .field textarea {
     width: 100%;
     min-height: 52px;
     padding: 13px 14px;
@@ -227,9 +228,56 @@
     border-radius: 12px;
     outline: none;
   }
-  .field input:focus {
+  .field input:focus,
+  .field textarea:focus {
     border-color: #1d6fe0;
     box-shadow: 0 0 0 3px rgba(29, 111, 224, 0.15);
+  }
+  .field textarea {
+    display: block;
+    min-height: 78px; /* 짧은 두 줄 입력 */
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .field .field-hint {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: #71809c;
+    word-break: keep-all;
+  }
+  .field .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    word-break: keep-all;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    min-height: 42px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #14213d;
+    background: #ffffff;
+    border: 1.5px solid #ccd8ec;
+    border-radius: 999px;
+    cursor: pointer;
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:active {
+    transform: scale(0.99);
+  }
+  .chip.selected {
+    border-color: #1d6fe0;
+    background: #eaf2fe;
+    color: #155bb8;
   }
   .hp {
     position: absolute;
@@ -250,6 +298,10 @@
   }
   .summary strong {
     color: #14213d;
+  }
+  .summary .summary-line {
+    display: block;
+    margin-top: 2px;
   }
   .error {
     display: none;
@@ -604,7 +656,7 @@
           <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
           </div>
-          <div class="progress-label" id="progressLabel">1/3</div>
+          <div class="progress-label" id="progressLabel">1/4</div>
         </div>
 
         <div class="step active" id="step1">
@@ -629,6 +681,38 @@
         </div>
 
         <div class="step" id="step3">
+          <h2 class="question">원하는 화면을 조금만 더 알려주세요</h2>
+          <p class="question-sub">
+            세 가지 모두 선택 입력입니다. 비워 두셔도 신청하실 수 있습니다.
+          </p>
+          <div class="field">
+            <label for="bizInput">업종 · 가게/서비스 이름 (선택)</label>
+            <input id="bizInput" type="text" maxlength="40" autocomplete="organization"
+              placeholder="예) 강남 네일샵 / 1인 세무사무소 / 동네 카페">
+          </div>
+          <div class="field">
+            <span class="field-label" id="actionLabel">
+              고객이 화면에서 꼭 할 행동 (선택)
+            </span>
+            <div class="chips" id="actionChips" role="group"
+              aria-labelledby="actionLabel"></div>
+            <p class="field-hint">여러 개 골라도 되고, 하나도 안 골라도 됩니다.</p>
+          </div>
+          <div class="field">
+            <label for="featureInput">꼭 넣고 싶은 기능이나 분위기 한 줄 (선택)</label>
+            <textarea id="featureInput" rows="2" maxlength="200"
+              placeholder="예) 깔끔한 화이트톤, 첫 화면에 예약 버튼이랑 시술 가격표가 바로 보였으면 해요"></textarea>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="back3">이전</button>
+            <button type="button" class="btn btn-primary" id="next3">다음</button>
+          </div>
+          <p class="micro">
+            모두 선택 입력입니다. 화면부터 보고 정하셔도 됩니다.
+          </p>
+        </div>
+
+        <div class="step" id="step4">
           <h2 class="question">선시안 링크를 어디로 보내드릴까요?</h2>
           <p class="question-sub">연락처 또는 이메일 중 하나만 남기셔도 됩니다.</p>
           <div class="summary" id="summary"></div>
@@ -646,7 +730,7 @@
             autocomplete="off" aria-hidden="true">
           <p class="error" id="errorText" role="alert"></p>
           <div class="actions">
-            <button type="button" class="btn btn-ghost" id="back3">이전</button>
+            <button type="button" class="btn btn-ghost" id="back4">이전</button>
             <button type="button" class="btn btn-primary" id="submitBtn">
               무료 선시안 1화면 먼저 받아보기
             </button>
@@ -805,7 +889,18 @@
     "일단 화면부터 보고 싶어요"
   ];
 
-  var state = { step: 1, appType: "", pain: "", busy: false };
+  /* ── 3단계 유도 질문: 고객이 화면에서 꼭 할 행동(선택 입력) ────── */
+  var ACTIONS = [
+    "예약 신청",
+    "견적 요청",
+    "메뉴/가격 확인",
+    "단골 적립/쿠폰",
+    "문의 남기기"
+  ];
+
+  var state = { step: 1, appType: "", pain: "", acts: [], busy: false };
+  var BIZ_MAX = 40;
+  var FEATURE_MAX = 200;
   var pending = null;
 
   var fill = document.getElementById("progressFill");
@@ -814,7 +909,57 @@
   var errorText = document.getElementById("errorText");
   var nameInput = document.getElementById("nameInput");
   var contactInput = document.getElementById("contactInput");
+  var bizInput = document.getElementById("bizInput");
+  var featureInput = document.getElementById("featureInput");
   var submitBtn = document.getElementById("submitBtn");
+
+  /* 여러 줄로 적어도 시트 한 줄에 들어가도록 공백·줄바꿈을 한 칸으로
+     정리합니다. 빈칸은 빈 문자열. */
+  function clean(text, max) {
+    return String(text || "").replace(/\s+/g, " ").trim().slice(0, max);
+  }
+
+  function bizText() {
+    return bizInput ? clean(bizInput.value, BIZ_MAX) : "";
+  }
+
+  function featureText() {
+    return featureInput ? clean(featureInput.value, FEATURE_MAX) : "";
+  }
+
+  /* 고른 행동을 보기의 원래 순서대로 돌려줍니다. */
+  function pickedActions() {
+    return ACTIONS.filter(function (item) {
+      return state.acts.indexOf(item) >= 0;
+    });
+  }
+
+  /* 3단계에서 받은 답을 종류별로 한 줄씩. 답하지 않은 항목은 아예 빠져서
+     빈 줄·빈 항목이 생기지 않습니다. */
+  function detailLines() {
+    var lines = [];
+    var biz = bizText();
+    if (biz) { lines.push("업종·상호: " + biz); }
+    var acts = pickedActions();
+    if (acts.length) { lines.push("고객 행동: " + acts.join(", ")); }
+    var feature = featureText();
+    if (feature) { lines.push("기능·분위기: " + feature); }
+    return lines;
+  }
+
+  function fillSummary(box, prefix, picked) {
+    box.textContent = "";
+    var strong = document.createElement("strong");
+    strong.textContent = prefix;
+    box.appendChild(strong);
+    box.appendChild(document.createTextNode(picked));
+    detailLines().forEach(function (line) {
+      var span = document.createElement("span");
+      span.className = "summary-line";
+      span.textContent = line;
+      box.appendChild(span);
+    });
+  }
 
   /* ── 유입 캠페인: utm_source · utm_medium · utm_campaign · utm_content ── */
   function qs(name) {
@@ -852,6 +997,31 @@
     });
   }
 
+  function renderChips() {
+    var box = document.getElementById("actionChips");
+    ACTIONS.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = item;
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", function () {
+        var i = state.acts.indexOf(item);
+        if (i >= 0) {
+          state.acts.splice(i, 1);
+          btn.classList.remove("selected");
+          btn.setAttribute("aria-pressed", "false");
+        } else {
+          state.acts.push(item);
+          btn.classList.add("selected");
+          btn.setAttribute("aria-pressed", "true");
+        }
+        updateSummary();
+      });
+      box.appendChild(btn);
+    });
+  }
+
   /* 모바일에서는 질문 카드가 헤드라인 아래에 있어, 화면 맨 위로 올리면
      질문이 안 보입니다. 그래서 단계가 바뀌면 카드를 화면 위쪽에 맞춥니다.
      PC 2단 화면에서는 카드가 이미 제자리에 있으므로 움직이지 않습니다. */
@@ -869,24 +1039,18 @@
 
   function showStep(n) {
     state.step = n;
-    [1, 2, 3].forEach(function (i) {
+    [1, 2, 3, 4].forEach(function (i) {
       document.getElementById("step" + i)
         .classList.toggle("active", i === n);
     });
-    fill.style.width = (n / 3 * 100) + "%";
-    label.textContent = n + "/3";
-    if (n === 3) { updateSummary(); }
+    fill.style.width = (n / 4 * 100) + "%";
+    label.textContent = n + "/4";
+    if (n === 4) { updateSummary(); }
     bringIntoView(document.getElementById("step" + n));
   }
 
   function updateSummary() {
-    summary.textContent = "";
-    var strong = document.createElement("strong");
-    strong.textContent = "선택하신 내용  ";
-    summary.appendChild(strong);
-    summary.appendChild(document.createTextNode(
-      state.appType + " / " + state.pain
-    ));
+    fillSummary(summary, "선택하신 내용  ", state.appType + " / " + state.pain);
   }
 
   function isValidContact(value) {
@@ -917,9 +1081,12 @@
   /* index.html 상담 폼과 같은 필드 이름으로 보냅니다.
      · channel: 받으실 방법(연락처면 전화 상담, 이메일이면 이메일)
      · product: 시트에서 퍼널 신청 줄을 알아볼 수 있게 `무료 선시안`
-     · idea: `[퍼널신청]` 말머리 + 고른 업종 / 고민 */
+     · idea: `[퍼널신청] 업종 / 고민` 뒤에 3단계 답을 종류별로 붙입니다.
+       예) `[퍼널신청] 매장 안내 / 화면이 어떻게 나올지 불안해요 · 업종·상호: 강남 네일샵 · 고객 행동: 예약 신청, 단골 적립/쿠폰 · 기능·분위기: 화이트톤`
+       답하지 않은 항목은 붙지 않아 기존 형식 그대로입니다. */
   function buildPayload(name, contact) {
     var idea = "[퍼널신청] " + state.appType + " / " + state.pain;
+    detailLines().forEach(function (line) { idea += " · " + line; });
     if (UTM.content) { idea += " (소재 " + UTM.content + ")"; }
     return {
       sid: "",
@@ -962,13 +1129,7 @@
       nameInput.value.trim() + "님, 선시안 링크를 상담 당일 평균 1시간 내 " +
       contact + " 쪽으로 보내드리겠습니다.";
     var ts = document.getElementById("thanksSummary");
-    ts.textContent = "";
-    var strong = document.createElement("strong");
-    strong.textContent = "신청 내용  ";
-    ts.appendChild(strong);
-    ts.appendChild(document.createTextNode(
-      state.appType + " / " + state.pain
-    ));
+    fillSummary(ts, "신청 내용  ", state.appType + " / " + state.pain);
     bringIntoView(thanks);
   }
 
@@ -1037,6 +1198,7 @@
 
   renderOptions("options1", APP_TYPES, "appType", "next1");
   renderOptions("options2", PAINS, "pain", "next2");
+  renderChips();
 
   document.getElementById("next1").addEventListener("click", function () {
     if (state.appType) { showStep(2); }
@@ -1044,11 +1206,17 @@
   document.getElementById("next2").addEventListener("click", function () {
     if (state.pain) { showStep(3); }
   });
+  document.getElementById("next3").addEventListener("click", function () {
+    showStep(4);
+  });
   document.getElementById("back2").addEventListener("click", function () {
     showStep(1);
   });
   document.getElementById("back3").addEventListener("click", function () {
     showStep(2);
+  });
+  document.getElementById("back4").addEventListener("click", function () {
+    showStep(3);
   });
   submitBtn.addEventListener("click", submit);
   contactInput.addEventListener("keydown", function (e) {
