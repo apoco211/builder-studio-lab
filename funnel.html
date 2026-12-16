@@ -429,6 +429,115 @@
     font-size: 12.5px;
     margin-top: 2px;
   }
+  /* ── 선시안 이후 혜택 흐름 ─────────────────────────────────── */
+  .flow {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .flow li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #14213d;
+    background: #f2fbf6;
+    border: 1px solid #cdecd9;
+    border-radius: 12px;
+    padding: 11px 13px;
+    word-break: keep-all;
+  }
+  .flow .num {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0b8a55;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .flow small {
+    display: block;
+    font-weight: 500;
+    color: #4a6b57;
+    font-size: 12.5px;
+    margin-top: 3px;
+  }
+  /* ── 카카오톡 채널 안내(신청 완료 화면) ──────────────────── */
+  .kakao {
+    background: #fffbe6;
+    border: 1px solid #f3e6a6;
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    margin-bottom: 18px;
+  }
+  .kakao__lead {
+    margin-bottom: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.55;
+    color: #3c2f12 !important;
+  }
+  .kakao__lead strong { color: #14213d; }
+  .kakao__lead em {
+    font-style: normal;
+    background: #fff3b0;
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+  .kakao__sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #7a6a3a;
+  }
+  .kakao .btn { margin-bottom: 0; }
+  .kakao__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    background: #fee500;
+    color: #3c1e1e;
+    border-color: #fee500;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .kakao__btn:hover { background: #ffef4d; }
+  .kakao__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .kakao .btn.kakao__copy {
+    min-height: 0;
+    width: auto;
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #ffffff;
+    color: #3c2f12;
+    border-color: #e0d8b8;
+  }
+  .kakao__home {
+    flex: 0 0 auto;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #6b5c2c;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .price-line {
     font-size: 13px;
     color: #43506b;
@@ -622,6 +731,12 @@
             <small>「앱·웹 외주 맡기기 전, 견적 손해 안 보는 7가지 체크리스트」</small>
           </span>
         </li>
+        <li>
+          <span class="check">✓</span>
+          <span>시안 확인 후 48시간 안에 확정하면 오픈 특별가 + 혜택
+            <small>실속 49만·성장 79만 · 무상 수정 2배(14일) 또는 QR 안내 포스터 무료</small>
+          </span>
+        </li>
       </ul>
     </section>
 
@@ -723,6 +838,40 @@
         <div class="done-mark">✓</div>
         <h2>신청이 접수됐습니다.</h2>
         <p id="thanksText"></p>
+
+        <div class="kakao" id="kakaoBlock">
+          <p class="kakao__lead">
+            💬 카카오톡 채널(<strong>빌더스튜디오랩</strong>)로
+            <em id="kakaoMsg">신청했어요</em> 톡 주시면 더 빨리 보내 드립니다
+            <span class="kakao__sub">(톡 주시지 않으면 남겨 주신 이메일로 발송)
+            </span>
+          </p>
+          <a class="btn kakao__btn" id="kakaoChatBtn"
+            href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 4.2c-4.4 0-8 2.9-8 6.4 0 2.2 1.3 4.1 3.3 5.3-.2.7-.7 2-.8 2.3-.1.4.2.5.5.3.4-.2 2-1.3 2.4-1.6.8.2 1.7.3 2.6.3 4.4 0 8-2.9 8-6.4s-3.6-6.6-8-6.6Z" fill="currentColor"/></svg>
+            카카오톡 1:1 채팅으로 보내기
+          </a>
+          <div class="kakao__row">
+            <button type="button" class="btn kakao__copy" id="kakaoCopyBtn">톡 문구 복사</button>
+            <a class="kakao__home" href="https://pf.kakao.com/_NuxbDX" target="_blank" rel="noopener">채널 홈 보기</a>
+          </div>
+        </div>
+
+        <div class="thanks-block">
+          <h3 class="thanks-h3">선시안 이후, 이렇게 이어집니다</h3>
+          <p class="thanks-lead">세 단계면 끝납니다. 결제는 시안을 보고 마음에 드실 때만 하시면 됩니다.</p>
+          <ol class="flow">
+            <li><span class="num">1</span><span>맞춤 3테마 무료 선시안
+              <small>상담 당일 평균 1시간 내 · 깔끔 블루·프리미엄 다크·산뜻 민트</small>
+            </span></li>
+            <li><span class="num">2</span><span>1회 무료 수정 반영
+              <small>시안을 보시고 고치고 싶은 곳 한 번은 무료로 반영해 드립니다.</small>
+            </span></li>
+            <li><span class="num">3</span><span>48시간 내 확정 시 오픈 특별가(49만·79만) + 혜택
+              <small>무상 수정 기간 2배(14일) 또는 QR 안내 포스터 무료 중 선택</small>
+            </span></li>
+          </ol>
+        </div>
 
         <div class="thanks-block">
           <h3 class="thanks-h3">선시안 · 외주 의뢰 진행 순서</h3>
@@ -925,7 +1074,9 @@
     });
   }
 
-  /* ── 유입 캠페인: utm_source · utm_medium · utm_campaign · utm_content ── */
+  /* ── 유입 캠페인: utm_source · utm_medium · utm_campaign · utm_content ──
+     index.html 히어로의 `funnel.html?src=home_hero` 처럼 짧은 `src` 로 들어와도
+     유입 지점이 남도록 utm_source 가 비어 있으면 src 값을 씁니다. */
   function qs(name) {
     try {
       var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(location.search);
@@ -936,7 +1087,7 @@
     }
   }
   var UTM = {
-    source: qs("utm_source"),
+    source: qs("utm_source") || qs("src"),
     medium: qs("utm_medium"),
     campaign: qs("utm_campaign"),
     content: qs("utm_content")
@@ -1057,6 +1208,21 @@
     });
   }
 
+  /* 카카오톡으로 붙여 넣을 문구.
+     가게·서비스 이름(3단계)이 있으면 ‘○○네일 신청했어요’, 없으면
+     이름·상호(4단계), 둘 다 비어 있으면 ‘무료 선시안 신청했어요’. */
+  function kakaoText() {
+    var biz = bizInput ? clean(bizInput.value, BIZ_MAX) : "";
+    var who = nameInput ? nameInput.value.trim() : "";
+    var label = biz || who;
+    return label ? label + " 신청했어요" : "무료 선시안 신청했어요";
+  }
+
+  function setKakaoMsg() {
+    var el = document.getElementById("kakaoMsg");
+    if (el) { el.textContent = kakaoText(); }
+  }
+
   function succeed() {
     state.busy = false;
     submitBtn.disabled = false;
@@ -1069,6 +1235,7 @@
       contact + " 쪽으로 보내드리겠습니다.";
     var ts = document.getElementById("thanksSummary");
     fillSummary(ts, "신청 내용  ", state.appType + " / " + state.pain);
+    setKakaoMsg();
     bringIntoView(thanks);
   }
 
@@ -1163,6 +1330,46 @@
   document.getElementById("restartBtn").addEventListener("click", function () {
     window.location.reload();
   });
+
+  /* ── 카카오톡 채널: 톡 문구 복사 ─────────────────────── */
+  var kakaoCopy = document.getElementById("kakaoCopyBtn");
+  if (kakaoCopy) {
+    var copyReset = null;
+    function copyLabel(text) {
+      kakaoCopy.textContent = text;
+      if (copyReset) { window.clearTimeout(copyReset); }
+      copyReset = window.setTimeout(function () {
+        kakaoCopy.textContent = "톡 문구 복사";
+      }, 1800);
+    }
+    kakaoCopy.addEventListener("click", function () {
+      var text = kakaoText();
+      function legacyCopy() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          copyLabel("복사됐습니다 ✓");
+        } catch (err) {
+          copyLabel("복사할 수 없습니다");
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyLabel("복사됐습니다 ✓");
+        }, legacyCopy);
+      } else {
+        legacyCopy();
+      }
+    });
+  }
 
   /* ── 무료 체크리스트 모달 ──────────────────────────────────── */
   var modal = document.getElementById("checklistModal");

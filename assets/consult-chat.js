@@ -50,6 +50,7 @@
     contactPrompt: "아래에서 연락처를 남겨 주시면 상담 매니저(AI)가 이어서 답변드려요.",
     openLabel: "상담하기",
     fallback: null,
+    kakao: null,
     faq: [],
     keywords: [],
     callback: {
@@ -196,7 +197,7 @@
   }
 
   /* ── 2. 위젯 본체 ─────────────────────────────────────────────── */
-  var cfg, root, panel, logEl, chipsEl, inputEl, launcherEl, closeEl, footEl;
+  var cfg, root, panel, logEl, chipsEl, inputEl, launcherEl, closeEl, footEl, kakaoEl;
   var state = {
     open: false,
     started: false,
@@ -290,9 +291,12 @@
     footEl = h("p", "ccw-foot", cfg.footerNote || "");
     if (!cfg.footerNote) footEl.setAttribute("hidden", "");
 
+    kakaoEl = buildKakao();
+
     panel.appendChild(head);
     panel.appendChild(logEl);
     panel.appendChild(chipsEl);
+    if (kakaoEl) panel.appendChild(kakaoEl);
     panel.appendChild(form);
     panel.appendChild(footEl);
     panel.setAttribute("hidden", "");
@@ -304,6 +308,37 @@
 
   function chatIcon() {
     return "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><path d='M4.6 12.3c0-3.9 3.3-7 7.4-7s7.4 3.1 7.4 7-3.3 7-7.4 7c-.9 0-1.8-.1-2.6-.4l-3.5 1.3 1-3c-.1.0-2.3-1.9-2.3-4.9z' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/><circle cx='9.3' cy='12.2' r='1' fill='currentColor'/><circle cx='12' cy='12.2' r='1' fill='currentColor'/><circle cx='14.7' cy='12.2' r='1' fill='currentColor'/></svg>";
+  }
+
+  function kakaoIcon() {
+    return "<svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true'><path d='M12 4.2c-4.4 0-8 2.9-8 6.4 0 2.2 1.3 4.1 3.3 5.3-.2.7-.7 2-.8 2.3-.1.4.2.5.5.3.4-.2 2-1.3 2.4-1.6.8.2 1.7.3 2.6.3 4.4 0 8-2.9 8-6.4s-3.6-6.6-8-6.6Z' fill='currentColor'/></svg>";
+  }
+
+  /* 카카오톡 채널 연결부: 설정(cfg.kakao)이 있을 때만 그립니다. */
+  function buildKakao() {
+    if (!cfg.kakao || (!cfg.kakao.chat && !cfg.kakao.home)) return null;
+    var box = h("div", "ccw-kakao");
+    if (cfg.kakao.chat) {
+      var a = document.createElement("a");
+      a.className = "ccw-kakao-btn";
+      a.href = cfg.kakao.chat;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = kakaoIcon();
+      a.appendChild(h("span", "ccw-kakao-label", cfg.kakao.label || "카카오톡 1:1 채팅"));
+      if (cfg.kakao.brand) a.setAttribute("aria-label", cfg.kakao.brand + " " + (cfg.kakao.label || "카카오톡 1:1 채팅"));
+      box.appendChild(a);
+    }
+    if (cfg.kakao.home) {
+      var home = document.createElement("a");
+      home.className = "ccw-kakao-home";
+      home.href = cfg.kakao.home;
+      home.target = "_blank";
+      home.rel = "noopener";
+      home.textContent = cfg.kakao.homeLabel || "채널 홈";
+      box.appendChild(home);
+    }
+    return box;
   }
 
   function bind() {

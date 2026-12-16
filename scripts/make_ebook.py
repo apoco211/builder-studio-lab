@@ -696,7 +696,7 @@ def page_final(c, page, total):
     c.drawString(M, y - 30, SITE + "/#contact")
     c.setFillColor(SUB)
     c.setFont("PT400", 8.6)
-    c.drawString(M, y - 45, "숨고 고수 1:1 상담 · 상담과 선 시연까지 비용은 없습니다.")
+    c.drawString(M, y - 45, "카카오톡 채널 1:1 상담 · 상담과 선시안까지 비용은 없습니다.")
     c.setFillColor(MUTED)
     c.setFont("PT400", 7.6)
     c.drawString(M, 58, "© 2026 빌더스튜디오랩. 이 자료의 금액·비율은 이해를 돕기 위한 예시이며, 실제 견적은 범위에 따라 달라집니다.")
