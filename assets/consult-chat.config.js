@@ -1,5 +1,5 @@
 /*!
- * consult-chat.config.js — 빌더스튜디오랩(외주) 설정 v1.0.0
+ * consult-chat.config.js — 빌더스튜디오랩(외주) 설정 v1.1.0
  * 위젯 엔진(consult-chat.js)은 그대로 두고 이 파일만 고치면 문구·질문이 바뀝니다.
  */
 window.CONSULT_CHAT = {
@@ -24,10 +24,20 @@ window.CONSULT_CHAT = {
     "아직 정리되지 않은 질문이에요. 남겨 주신 내용은 상담 매니저(AI)가 확인하고 답변드릴게요. 연락처를 남겨 주시면 더 정확하고 빠르게 안내드립니다.",
   contactPrompt: "아래 버튼에서 연락처를 남겨 주시면 상담 매니저(AI)가 이어서 답변드려요.",
 
-  /* 자동 접수가 막혔을 때 보여 줄 대체 연락처 */
+  /* 카카오톡 채널 `빌더스튜디오랩` — 위젯 하단에 상시 노출되는 채널 연결부.
+     chat 은 1:1 채팅 직통 URL, home 은 채널 홈 URL 입니다. */
+  kakao: {
+    brand: "빌더스튜디오랩",
+    label: "카카오톡 1:1 채팅",
+    chat: "https://pf.kakao.com/_NuxbDX/chat",
+    home: "https://pf.kakao.com/_NuxbDX",
+    homeLabel: "채널 홈"
+  },
+
+  /* 자동 접수가 막혔을 때 보여 줄 대체 연락처(같은 카카오톡 채널 1:1 채팅) */
   fallback: {
-    label: "숨고 1:1 상담으로 바로 문의하기",
-    href: "https://soomgo.com/profile/users/7551907"
+    label: "카카오톡 채널로 바로 문의하기",
+    href: "https://pf.kakao.com/_NuxbDX/chat"
   },
 
   theme: {

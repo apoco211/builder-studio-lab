@@ -12,7 +12,7 @@
 index.html                     홈페이지 본문 (모든 섹션)
 assets/styles.css              디자인
 assets/app.js                  모바일 메뉴 · 스크롤 등장 · 포트폴리오 자동 채우기
-assets/og-image.png            카카오톡·숨고 등에 공유될 때 보이는 이미지 (1200×630)
+assets/og-image.png            카카오톡·메신저 등에 공유될 때 보이는 이미지 (1200×630)
 assets/ebook-client-checklist.pdf  사장님용 무료 전자책 (6쪽, 리드 마그넷)
 assets/logo-mark.png           로고(다크 타일) 512px 원본 — 아래 아이콘들의 바탕
 assets/logo-mark-128.webp/.png 헤더 로고(128px)
@@ -37,8 +37,12 @@ scripts/make_ebook.py          무료 전자책 PDF 다시 만들기 (reportlab 
   시트를 「링크가 있는 모든 사용자 — 뷰어」로 공개해야 동작합니다.
   - 열 순서: `ID · 프로젝트명 · 채널 · 상품 · 완료일 · 핵심기능요약 · 시연링크 · 비고`
   - `프로젝트명`이 비었거나, `비고`에 `비공개`가 들어간 줄은 자동으로 빠집니다.
-- **상담 버튼 주소** → `index.html`의 `#contact` 섹션. 지금은 숨고 프로필로 연결되어 있고,
-  크몽 프로필 주소가 생기면 `<!-- CONNECT-2 -->` 자리에 같은 모양의 버튼을 추가하면 됩니다.
+- **상담 버튼·카카오톡 채널 주소** → `index.html`의 `#contact` 섹션과 `assets/consult-chat.config.js`.
+  상담 창·히어로 CTA는 카카오톡 채널 `빌더스튜디오랩`으로 연결되며, 주소는 `kakao.chat`(1:1 채팅
+  `https://pf.kakao.com/_NuxbDX/chat`)과 `kakao.home`(채널 홈 `https://pf.kakao.com/_NuxbDX`) 두 곳에 있습니다.
+  채널 주소가 바뀌면 이 두 값과 `index.html`의 같은 주소를 함께 고칩니다.
+- **퍼널(무료 선시안) 유입** → 히어로의 `무료 선시안 받기` 버튼은 `funnel.html?src=home_hero`로 갑니다.
+  `src` 값은 `funnel.html` 안에서 `utm_source`가 비었을 때 대신 쓰여 시트에 `home_hero`로 남습니다.
 - **히어로 폰 목업** → `index.html`의 `.hero__visual` 안 `.phone__screen`(운영 대시보드 UI). 숫자·이름은 모두 예시값이고,
   크기는 화면 폭에 비례해 자동으로 줄어들므로(단위 `--u`) 폰 폭만 정해 두면 모바일에서도 잘리지 않습니다.
 - **상담 접수 폼** → `#contact` 오른쪽 카드. `assets/app.js`의 `ENDPOINT` 변수가 구글 Apps Script 웹앱 주소(`…/exec`)입니다.

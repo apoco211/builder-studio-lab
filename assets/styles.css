@@ -171,6 +171,8 @@ strong { font-weight: 700; color: var(--ink); }
 }
 .hero__lead strong { color: #fff; font-weight: 700; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero__actions-note { margin-top: 12px; font-size: 12.5px; color: #9ea7c4; }
+.hero__actions-note a { color: #9fe8f5; text-decoration: underline; text-underline-offset: 3px; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -925,12 +927,14 @@ strong { font-weight: 700; color: var(--ink); }
 .cta__ask li { font-size: 13px; color: #d5dcf0; padding: 3px 0; }
 .cta__note { font-size: 12.5px; color: #9ea7c4; }
 .cta__trust { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 22px; }
-.cta__soomgo { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
-.cta__soomgo .soomgo-mark {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 2px 7px; border-radius: 6px; background: #fff; color: #0e7cff;
-  font-size: 11.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.5;
+.cta__kakao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  color: #3c1e1e; background: #fee500; border-color: #fee500;
+  box-shadow: 0 14px 34px rgba(254, 229, 0, .28);
 }
+.cta__kakao:hover { background: #ffef4d; box-shadow: 0 18px 42px rgba(254, 229, 0, .38); }
+.cta__note-link { color: #9fe8f5; text-decoration: underline; text-underline-offset: 3px; }
+.cta__note strong { color: #e7ebf8; font-weight: 700; }
 
 /* 직접 상담 접수 폼 */
 .cta__card { position: relative; }
@@ -1075,7 +1079,7 @@ strong { font-weight: 700; color: var(--ink); }
   .cta__actions .btn { width: 100%; }
   .cta__inner { grid-template-columns: minmax(0, 1fr); }
   .cta__trust { margin-top: 18px; }
-  .cta__soomgo { width: 100%; }
+  .cta__kakao { width: 100%; white-space: normal; text-align: center; }
   .founder { padding: 20px 18px; }
   .founder__name { font-size: 23px; }
   .founder__points li { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }

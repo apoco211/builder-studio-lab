@@ -213,6 +213,42 @@
 .ccw-chip--primary:hover { color: var(--ccw-accent-ink); filter: brightness(1.06); }
 .ccw-chip--call { border-color: var(--ccw-accent); color: var(--ccw-accent); }
 
+/* ── 카카오톡 채널 연결부 (설정에 kakao 가 있을 때만 그립니다) ─────── */
+.ccw-kakao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 8px;
+  background: var(--ccw-soft);
+  flex: 0 0 auto;
+}
+.ccw-kakao-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: #fee500;
+  color: #3c1e1e;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter .14s ease;
+}
+.ccw-kakao-btn:hover { filter: brightness(1.04); }
+.ccw-kakao-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ccw-kakao-home {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ccw-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ── 입력줄 ──────────────────────────────────────────────────────── */
 .ccw-composer {
   display: flex;
