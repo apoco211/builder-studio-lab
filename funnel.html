@@ -130,6 +130,7 @@
     border-radius: 20px;
     box-shadow: 0 12px 32px rgba(20, 33, 61, 0.08);
     padding: 22px 20px 20px;
+    scroll-margin-top: 14px;
   }
   .progress-row {
     display: flex;
@@ -159,6 +160,7 @@
   }
   .step {
     display: none;
+    scroll-margin-top: 14px;
   }
   .step.active {
     display: block;
@@ -310,6 +312,7 @@
   }
   .thanks {
     display: none;
+    scroll-margin-top: 14px;
   }
   .thanks.active {
     display: block;
@@ -411,6 +414,9 @@
   }
   .price-line strong {
     color: #14213d;
+  }
+  .price-line span {
+    white-space: nowrap; /* '79만 원'이 '79만 / 원'으로 끊기지 않게 */
   }
   .thanks .btn {
     width: 100%;
@@ -692,9 +698,9 @@
             상품·가격을 확인하고 바로 의뢰하실 수 있습니다.
           </p>
           <p class="price-line">
-            <strong>실속 스타트형 49만 원</strong>(첫 오픈 한정 특별가) ·
-            <strong>성장 패키지형 79만 원</strong> ·
-            <strong>대형·맞춤형 129만 원~</strong>
+            <span><strong>실속 스타트형 49만 원</strong>(첫 오픈 한정 특별가)</span> ·
+            <span><strong>성장 패키지형 79만 원</strong></span> ·
+            <span><strong>대형·맞춤형 129만 원~</strong></span>
           </p>
           <a class="btn btn-primary" id="orderBtn" href="index.html#products">
             외주 제작 바로 의뢰하기
@@ -846,6 +852,21 @@
     });
   }
 
+  /* 모바일에서는 질문 카드가 헤드라인 아래에 있어, 화면 맨 위로 올리면
+     질문이 안 보입니다. 그래서 단계가 바뀌면 카드를 화면 위쪽에 맞춥니다.
+     PC 2단 화면에서는 카드가 이미 제자리에 있으므로 움직이지 않습니다. */
+  function bringIntoView(el) {
+    if (!el || !el.getBoundingClientRect) return;
+    if (window.matchMedia && window.matchMedia("(min-width: 900px)").matches) return;
+    var top = el.getBoundingClientRect().top;
+    if (top >= 0 && top <= 16) return;
+    try {
+      el.scrollIntoView({ block: "start", behavior: "smooth" });
+    } catch (err) {
+      el.scrollIntoView();
+    }
+  }
+
   function showStep(n) {
     state.step = n;
     [1, 2, 3].forEach(function (i) {
@@ -855,7 +876,7 @@
     fill.style.width = (n / 3 * 100) + "%";
     label.textContent = n + "/3";
     if (n === 3) { updateSummary(); }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    bringIntoView(document.getElementById("step" + n));
   }
 
   function updateSummary() {
@@ -948,7 +969,7 @@
     ts.appendChild(document.createTextNode(
       state.appType + " / " + state.pain
     ));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    bringIntoView(thanks);
   }
 
   function fail() {
