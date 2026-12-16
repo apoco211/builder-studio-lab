@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무료 선시안 신청 | 빌더스튜디오랩</title>
-<meta name="description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 3번의 선택으로 무료 선시안 1화면을 신청하면, 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원.">
+<meta name="description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 초간단 신청 — 몇 번의 선택으로 무료 선시안 1화면을 신청하면, 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원.">
 <style>
   * {
     box-sizing: border-box;
@@ -214,6 +214,8 @@
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 7px;
+    word-break: keep-all;
+    overflow-wrap: anywhere; /* 긴 라벨도 카드 밖으로 넘치지 않게 */
   }
   .field input,
   .field textarea {
@@ -239,45 +241,14 @@
     line-height: 1.5;
     resize: vertical;
   }
-  .field .field-hint {
-    margin-top: 6px;
-    font-size: 12.5px;
+  .field label .opt {
+    font-weight: 600;
     color: #71809c;
-    word-break: keep-all;
   }
-  .field .field-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 7px;
-    word-break: keep-all;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .chip {
-    min-height: 42px;
-    padding: 9px 14px;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    color: #14213d;
-    background: #ffffff;
-    border: 1.5px solid #ccd8ec;
-    border-radius: 999px;
-    cursor: pointer;
-    word-break: keep-all;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .chip:active {
-    transform: scale(0.99);
-  }
-  .chip.selected {
-    border-color: #1d6fe0;
-    background: #eaf2fe;
-    color: #155bb8;
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #9aa7bf;
+    overflow-wrap: anywhere;
   }
   .hp {
     position: absolute;
@@ -687,25 +658,28 @@
         <div class="step" id="step3">
           <h2 class="question">원하는 화면을 조금만 더 알려주세요</h2>
           <p class="question-sub">
-            세 가지 모두 선택 입력입니다. 비워 두셔도 신청하실 수 있습니다.
+            네 가지 모두 선택 입력입니다. 한 칸도 비워 두시고 바로 ‘다음’을
+            누르셔도 됩니다.
           </p>
           <div class="field">
-            <label for="bizInput">업종 · 가게/서비스 이름 (선택)</label>
+            <label for="bizInput">가게·서비스 이름 (브랜드명) <span class="opt">(선택)</span></label>
             <input id="bizInput" type="text" maxlength="40" autocomplete="organization"
-              placeholder="예) 강남 네일샵 / 1인 세무사무소 / 동네 카페">
+              placeholder="예) ○○네일 / ○○인테리어 / 1인 세무">
           </div>
           <div class="field">
-            <span class="field-label" id="actionLabel">
-              고객이 화면에서 꼭 할 행동 (선택)
-            </span>
-            <div class="chips" id="actionChips" role="group"
-              aria-labelledby="actionLabel"></div>
-            <p class="field-hint">여러 개 골라도 되고, 하나도 안 골라도 됩니다.</p>
+            <label for="whoInput">누가, 어떤 상황에서 쓰나요? <span class="opt">(선택)</span></label>
+            <input id="whoInput" type="text" maxlength="60" autocomplete="off"
+              placeholder="예) 손님이 폰으로 바로 예약 / 직원이 현장에서 체크">
           </div>
           <div class="field">
-            <label for="featureInput">꼭 넣고 싶은 기능이나 분위기 한 줄 (선택)</label>
-            <textarea id="featureInput" rows="2" maxlength="200"
-              placeholder="예) 깔끔한 화이트톤, 첫 화면에 예약 버튼이랑 시술 가격표가 바로 보였으면 해요"></textarea>
+            <label for="screenInput">가장 먼저 눈앞에서 보고 싶은 첫 화면·핵심 기능 <span class="opt">(선택)</span></label>
+            <textarea id="screenInput" rows="2" maxlength="200"
+              placeholder="예) 첫 화면에 시술 메뉴표랑 날짜 고르는 달력이 바로 보였으면 좋겠어요"></textarea>
+          </div>
+          <div class="field">
+            <label for="refInput">참고하고 싶은 사이트·앱이나 분위기 <span class="opt">(선택)</span></label>
+            <input id="refInput" type="text" maxlength="60" autocomplete="off"
+              placeholder="예) 깔끔한 화이트톤 / ○○ 사이트처럼 단순한 느낌">
           </div>
           <div class="actions">
             <button type="button" class="btn btn-ghost" id="back3">이전</button>
@@ -893,18 +867,15 @@
     "일단 화면부터 보고 싶어요"
   ];
 
-  /* ── 3단계 유도 질문: 고객이 화면에서 꼭 할 행동(선택 입력) ────── */
-  var ACTIONS = [
-    "예약 신청",
-    "견적 요청",
-    "메뉴/가격 확인",
-    "단골 적립/쿠폰",
-    "문의 남기기"
-  ];
-
-  var state = { step: 1, appType: "", pain: "", acts: [], busy: false };
+  /* ── 3단계 4문항: 모두 선택 입력 ──
+     · 업종·가게 이름 / 누가·어떤 상황 / 첫 화면·핵심 기능 / 참고·분위기 */
+  var state = { step: 1, appType: "", pain: "", busy: false };
   var BIZ_MAX = 40;
-  var FEATURE_MAX = 200;
+  var WHO_MAX = 60;
+  var SCREEN_MAX = 200;
+  var REF_MAX = 60;
+  /* 네 항목을 다 적어도 잘리지 않도록 idea 상한을 넉넉히 (시트 한 칸 기준) */
+  var IDEA_MAX = 600;
   var pending = null;
 
   var fill = document.getElementById("progressFill");
@@ -914,7 +885,9 @@
   var nameInput = document.getElementById("nameInput");
   var contactInput = document.getElementById("contactInput");
   var bizInput = document.getElementById("bizInput");
-  var featureInput = document.getElementById("featureInput");
+  var whoInput = document.getElementById("whoInput");
+  var screenInput = document.getElementById("screenInput");
+  var refInput = document.getElementById("refInput");
   var submitBtn = document.getElementById("submitBtn");
 
   /* 여러 줄로 적어도 시트 한 줄에 들어가도록 공백·줄바꿈을 한 칸으로
@@ -923,31 +896,18 @@
     return String(text || "").replace(/\s+/g, " ").trim().slice(0, max);
   }
 
-  function bizText() {
-    return bizInput ? clean(bizInput.value, BIZ_MAX) : "";
-  }
-
-  function featureText() {
-    return featureInput ? clean(featureInput.value, FEATURE_MAX) : "";
-  }
-
-  /* 고른 행동을 보기의 원래 순서대로 돌려줍니다. */
-  function pickedActions() {
-    return ACTIONS.filter(function (item) {
-      return state.acts.indexOf(item) >= 0;
-    });
-  }
-
-  /* 3단계에서 받은 답을 종류별로 한 줄씩. 답하지 않은 항목은 아예 빠져서
+  /* 3단계에서 적어 주신 답을 종류별로 한 줄씩. 적지 않은 항목은 아예 빠져서
      빈 줄·빈 항목이 생기지 않습니다. */
   function detailLines() {
     var lines = [];
-    var biz = bizText();
-    if (biz) { lines.push("업종·상호: " + biz); }
-    var acts = pickedActions();
-    if (acts.length) { lines.push("고객 행동: " + acts.join(", ")); }
-    var feature = featureText();
-    if (feature) { lines.push("기능·분위기: " + feature); }
+    var biz = bizInput ? clean(bizInput.value, BIZ_MAX) : "";
+    if (biz) { lines.push("가게·서비스 이름: " + biz); }
+    var who = whoInput ? clean(whoInput.value, WHO_MAX) : "";
+    if (who) { lines.push("쓰는 사람·상황: " + who); }
+    var screen = screenInput ? clean(screenInput.value, SCREEN_MAX) : "";
+    if (screen) { lines.push("첫 화면·핵심 기능: " + screen); }
+    var ref = refInput ? clean(refInput.value, REF_MAX) : "";
+    if (ref) { lines.push("참고·분위기: " + ref); }
     return lines;
   }
 
@@ -996,31 +956,6 @@
         all.forEach(function (el) { el.classList.remove("selected"); });
         btn.classList.add("selected");
         nextBtn.disabled = false;
-      });
-      box.appendChild(btn);
-    });
-  }
-
-  function renderChips() {
-    var box = document.getElementById("actionChips");
-    ACTIONS.forEach(function (item) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip";
-      btn.textContent = item;
-      btn.setAttribute("aria-pressed", "false");
-      btn.addEventListener("click", function () {
-        var i = state.acts.indexOf(item);
-        if (i >= 0) {
-          state.acts.splice(i, 1);
-          btn.classList.remove("selected");
-          btn.setAttribute("aria-pressed", "false");
-        } else {
-          state.acts.push(item);
-          btn.classList.add("selected");
-          btn.setAttribute("aria-pressed", "true");
-        }
-        updateSummary();
       });
       box.appendChild(btn);
     });
@@ -1085,9 +1020,9 @@
   /* index.html 상담 폼과 같은 필드 이름으로 보냅니다.
      · channel: 받으실 방법(연락처면 전화 상담, 이메일이면 이메일)
      · product: 시트에서 퍼널 신청 줄을 알아볼 수 있게 `무료 선시안`
-     · idea: `[퍼널신청] 업종 / 고민` 뒤에 3단계 답을 종류별로 붙입니다.
-       예) `[퍼널신청] 매장 안내 / 화면이 어떻게 나올지 불안해요 · 업종·상호: 강남 네일샵 · 고객 행동: 예약 신청, 단골 적립/쿠폰 · 기능·분위기: 화이트톤`
-       답하지 않은 항목은 붙지 않아 기존 형식 그대로입니다. */
+     · idea: `[퍼널신청] 업종 / 고민` 뒤에 3단계에 적어 주신 항목만 붙입니다.
+       예) `[퍼널신청] 매장 안내 / 화면이 어떻게 나올지 불안해요 · 가게·서비스 이름: 동네 1인 네일샵 · 쓰는 사람·상황: 손님이 폰으로 바로 예약 · 첫 화면·핵심 기능: 첫 화면에 메뉴표와 달력 · 참고·분위기: 깔끔한 화이트톤`
+       네 칸이 모두 비어 있으면 기존과 똑같이 `[퍼널신청] 업종 / 고민`만 남습니다. */
   function buildPayload(name, contact) {
     var idea = "[퍼널신청] " + state.appType + " / " + state.pain;
     detailLines().forEach(function (line) { idea += " · " + line; });
@@ -1098,7 +1033,7 @@
       contact: contact.slice(0, 80),
       channel: contact.indexOf("@") > 0 ? "이메일" : "전화 상담",
       product: "무료 선시안",
-      idea: idea.slice(0, 400),
+      idea: idea.slice(0, IDEA_MAX),
       inquiryType: "퍼널신청",
       funnel: "funnel.html",
       website: (document.getElementById("websiteInput") || {}).value || "",
@@ -1202,7 +1137,6 @@
 
   renderOptions("options1", APP_TYPES, "appType", "next1");
   renderOptions("options2", PAINS, "pain", "next2");
-  renderChips();
 
   document.getElementById("next1").addEventListener("click", function () {
     if (state.appType) { showStep(2); }
