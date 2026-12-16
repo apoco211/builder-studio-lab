@@ -295,6 +295,9 @@
     color: #43506b;
     margin-bottom: 16px;
     word-break: keep-all;
+    /* 띄어쓰기 없는 긴 입력(붙여넣은 주소·상호 등)이 카드를 밀어내거나
+       모바일에서 화면이 축소되지 않도록 필요할 때만 강제 줄바꿈 */
+    overflow-wrap: anywhere;
   }
   .summary strong {
     color: #14213d;
@@ -393,6 +396,7 @@
     color: #43506b;
     margin-bottom: 16px;
     word-break: keep-all;
+    overflow-wrap: anywhere; /* 긴 연락처·이메일도 카드 안에서 줄바꿈 */
   }
   .thanks-block {
     border-top: 1px solid #e6edf8;
