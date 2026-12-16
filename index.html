@@ -475,11 +475,11 @@
             </div>
             <input type="text" class="cform__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="ebook-form__consent" for="ef-consent"><input type="checkbox" id="ef-consent" name="marketingConsent"><span>(선택) 새 자료와 무료 기획 진단·서비스 안내 메일을 받겠습니다.</span></label>
-            <p class="ebook-form__hint">남겨 주신 이메일은 전자책과, 동의하신 경우 새 자료·특강 안내에만 씁니다. 언제든 그만 받으실 수 있습니다.</p>
+            <p class="ebook-form__hint">남겨 주신 이메일은 전자책과, 동의하신 경우 새 자료·무료 기획 진단·서비스 안내에만 씁니다. 언제든 그만 받으실 수 있습니다.</p>
             <p class="ebook-form__status" id="ebookStatus" role="status" aria-live="polite"></p>
           </form>
 
-          <!-- 이메일을 제출해야만 열리는 완료 카드 (아카데미 사이트와 같은 흐름) -->
+          <!-- 이메일을 제출해야만 열리는 완료 카드 -->
           <div class="ebook-done" id="ebookDone" hidden>
             <p class="ebook-done__icon" aria-hidden="true">✓</p>
             <h3>전자책이 준비되었습니다</h3>
@@ -981,13 +981,13 @@
 <script src="assets/app.js?v=11" defer></script>
 
 <!-- 상담 채팅 + 전화 요청 위젯: 문구·질문은 assets/consult-chat.config.js 에서 고칩니다 -->
-<script src="assets/consult-chat.config.js?v=3"></script>
+<script src="assets/consult-chat.config.js?v=4"></script>
 <script>
   /* funnel.html 유입 방문자에게는 상담 채팅의 숨고 대체 버튼도 보여 주지 않습니다. */
   if (document.documentElement.classList.contains("is-funnel") && window.CONSULT_CHAT) {
     window.CONSULT_CHAT.fallback = null;
   }
 </script>
-<script src="assets/consult-chat.js?v=2" defer></script>
+<script src="assets/consult-chat.js?v=3" defer></script>
 </body>
 </html>
