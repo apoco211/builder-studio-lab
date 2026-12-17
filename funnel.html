@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무료 선시안 신청 | 빌더스튜디오랩</title>
-<meta name="description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 초간단 신청 — 몇 번의 선택으로 무료 선시안 1화면을 신청하면, 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원.">
+<meta name="description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 초간단 신청 — 몇 번의 선택으로 무료 선시안 1화면을 신청하면, 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원. 성탄·연말연시 특별가(~12/31)로 3일 입문형 14.9만 원(선착순 5곳)·실속 49만·성장 79만.">
 <link rel="canonical" href="https://apoco211.github.io/builder-studio-lab/funnel.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="빌더스튜디오랩">
 <meta property="og:title" content="무료 선시안 신청 | 빌더스튜디오랩">
-<meta property="og:description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 선택으로 무료 선시안 1화면 신청하면 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원.">
+<meta property="og:description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 선택으로 무료 선시안 1화면 신청하면 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원. 성탄·연말연시 특별가(~12/31) 3일 입문형 14.9만 원(선착순 5곳)·실속 49만·성장 79만.">
 <meta property="og:url" content="https://apoco211.github.io/builder-studio-lab/funnel.html">
 <meta property="og:image" content="https://apoco211.github.io/builder-studio-lab/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="무료 선시안 신청 | 빌더스튜디오랩">
-<meta name="twitter:description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 선택으로 무료 선시안 1화면 신청하면 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원.">
+<meta name="twitter:description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 선택으로 무료 선시안 1화면 신청하면 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원. 성탄·연말연시 특별가(~12/31) 3일 입문형 14.9만 원(선착순 5곳)·실속 49만·성장 79만.">
 <meta name="twitter:image" content="https://apoco211.github.io/builder-studio-lab/assets/og-image.png">
 <style>
   * {
@@ -101,6 +101,38 @@
     color: #43506b;
     margin-bottom: 20px;
     word-break: keep-all;
+  }
+  /* ── 성탄·연말연시 특별가 배너 ─────────────────────────────── */
+  .event-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    background: linear-gradient(120deg, #0b1020 0%, #1a2242 58%, #1d6fe0 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .event-strip b {
+    flex: none;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0b1020;
+    background: linear-gradient(135deg, #ffe9b8, #ffd166);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .event-strip span {
+    flex: 1 1 240px;
+    min-width: 0;
+    color: #d7dcf0;
+  }
+  .event-strip strong {
+    color: #ffffff;
   }
   .stack {
     list-style: none;
@@ -565,9 +597,10 @@
   }
   .price-line strong {
     color: #14213d;
+    white-space: nowrap; /* '14.9만 / 원'처럼 금액이 끊기지 않게 */
   }
   .price-line span {
-    white-space: nowrap; /* '79만 원'이 '79만 / 원'으로 끊기지 않게 */
+    white-space: normal; /* 괄호 안내가 길어지면 줄바꿈해서 잘리지 않게 */
   }
   .thanks .btn {
     width: 100%;
@@ -727,6 +760,10 @@
         비용 0원으로 보내드립니다. 디자인 테마 3종을 폰과 PC에서
         눌러보고 고르실 수 있습니다.
       </p>
+      <p class="event-strip">
+        <b>성탄·연말연시 특별가 ~12/31</b>
+        <span><strong>3일 입문형 14.9만 원</strong>(정가 19만 원) · 연말 선착순 5곳 한정 · <strong>실속 49만 · 성장 79만</strong> 원도 같은 특별가로 진행합니다</span>
+      </p>
       <ul class="stack">
         <li>
           <span class="check">✓</span>
@@ -748,8 +785,8 @@
         </li>
         <li>
           <span class="check">✓</span>
-          <span>시안 확인 후 48시간 안에 확정하면 오픈 특별가 + 혜택
-            <small>실속 49만·성장 79만 · 무상 수정 기간 2배(14일) 연장</small>
+          <span>시안 확인 후 48시간 안에 확정하면 성탄·연말연시 특별가(~12/31) + 혜택
+            <small>3일 입문형 14.9만(선착순 5곳)·실속 49만·성장 79만 · 무상 수정 기간 2배(14일) 연장</small>
           </span>
         </li>
       </ul>
@@ -882,8 +919,8 @@
             <li><span class="num">2</span><span>1회 무료 수정 반영
               <small>시안을 보시고 고치고 싶은 곳 한 번은 무료로 반영해 드립니다.</small>
             </span></li>
-            <li><span class="num">3</span><span>48시간 내 확정 시 오픈 특별가(49만·79만) + 혜택
-              <small>무상 수정 기간 2배(14일) 연장</small>
+            <li><span class="num">3</span><span>48시간 내 확정 시 성탄·연말연시 특별가(~12/31) + 혜택
+              <small>3일 입문형 14.9만·실속 49만·성장 79만 · 무상 수정 기간 2배(14일) 연장</small>
             </span></li>
           </ol>
         </div>
@@ -924,7 +961,8 @@
             상품·가격을 확인하고 바로 의뢰하실 수 있습니다.
           </p>
           <p class="price-line">
-            <span><strong>실속 스타트형 49만 원</strong>(기간·수량 한정 오픈 특별가)</span> ·
+            <span><strong>3일 입문형 14.9만 원</strong>(정가 19만 원 · 연말 선착순 5곳)</span> ·
+            <span><strong>실속 스타트형 49만 원</strong>(성탄·연말연시 특별가 ~12/31)</span> ·
             <span><strong>성장 패키지형 79만 원</strong></span> ·
             <span><strong>대형·맞춤형 129만 원~</strong></span>
           </p>

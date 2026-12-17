@@ -1263,3 +1263,87 @@ strong { font-weight: 700; color: var(--ink); }
 
 .ebook-form__consent { display: flex; gap: 8px; align-items: flex-start; text-align: left; font-size: 13.5px; line-height: 1.5; cursor: pointer; padding: 11px 0; min-height: 44px; box-sizing: border-box; }
 .ebook-form__consent input { flex: 0 0 auto; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--brand); }
+
+/* ── 성탄·연말연시 특별 이벤트 (2026-12-31까지) ───────────────────── */
+.eventbar {
+  background: linear-gradient(115deg, #0b1020 0%, #1a2242 62%, #4b3cf0 100%);
+  color: #fff;
+}
+.eventbar__inner {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+  padding-top: 11px; padding-bottom: 11px;
+}
+.eventbar__badge {
+  flex: none; display: inline-flex; align-items: center;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .01em; color: #0b1020;
+  background: linear-gradient(135deg, #ffe9b8, #ffd166);
+  border-radius: 999px; padding: 4px 12px;
+}
+.eventbar__text {
+  flex: 1 1 300px; min-width: 0;
+  font-size: 13.5px; line-height: 1.5; color: #d7dcf0;
+  word-break: keep-all;
+}
+.eventbar__text strong { color: #fff; }
+.eventbar__sep { margin: 0 2px; color: #8f9ac0; }
+.eventbar__link {
+  flex: none; font-size: 13px; font-weight: 800; color: #9fe8f5;
+  border-bottom: 1px solid rgba(159, 232, 245, .45); padding-bottom: 1px;
+}
+.eventbar__link:hover { color: #fff; border-bottom-color: #fff; }
+
+/* 3일 입문형 특별가 카드 */
+.event-offer {
+  display: grid; grid-template-columns: minmax(0, 1fr) 292px;
+  gap: clamp(18px, 2.6vw, 30px); align-items: center;
+  margin-bottom: 20px; padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid rgba(109, 94, 252, .28);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(109, 94, 252, .10) 0%, rgba(109, 94, 252, 0) 58%),
+    linear-gradient(180deg, #fbfaff 0%, #ffffff 46%);
+  box-shadow: 0 16px 40px rgba(76, 60, 240, .10);
+}
+.event-offer__tag {
+  display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em;
+  color: #925f00; background: #fff2d8; border-radius: 7px; padding: 4px 10px;
+}
+.event-offer__head h3 {
+  margin-top: 12px; font-size: clamp(19px, 2.1vw, 23px); font-weight: 800; letter-spacing: -.03em;
+}
+.event-offer__desc { margin-top: 8px; font-size: 14.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+.event-offer__desc strong { color: var(--brand-ink); }
+.event-offer__chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.event-offer__chips li {
+  font-size: 12.5px; font-weight: 700; color: #3b4462;
+  background: #f1eeff; border: 1px solid #e2dcff; border-radius: 999px; padding: 5px 11px;
+}
+.event-offer__price {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 18px 20px; box-shadow: var(--shadow-sm);
+}
+.event-offer__was { font-size: 13px; font-weight: 700; color: #8a92a8; }
+.event-offer__was s { text-decoration-thickness: 1.5px; }
+.event-offer__now {
+  font-size: 32px; font-weight: 800; letter-spacing: -.04em; line-height: 1.15; color: var(--brand-ink);
+}
+.event-offer__now small { font-size: 15px; font-weight: 700; margin-left: 2px; color: var(--muted); }
+.event-offer__limit {
+  font-size: 13px; font-weight: 800; color: #b3400f;
+  background: #fff1e8; border-radius: 8px; padding: 4px 9px;
+}
+.event-offer__price .btn { width: 100%; margin-top: 10px; text-align: center; justify-content: center; }
+.event-offer__fine { font-size: 11.5px; line-height: 1.5; color: var(--muted); margin-top: 8px; word-break: keep-all; }
+
+@media (max-width: 860px) {
+  .event-offer { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .event-offer__price { align-items: stretch; }
+  .event-offer__price .btn { width: 100%; }
+}
+@media (max-width: 560px) {
+  .eventbar__inner { gap: 7px 10px; }
+  .eventbar__text { flex: 1 1 100%; font-size: 13px; }
+  .eventbar__badge { font-size: 12px; }
+  .event-offer__now { font-size: 29px; }
+}
