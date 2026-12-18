@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팬덤링크 | 빌더스튜디오랩</title>
+<meta name="description" content="팬덤링크 — 단골이 손님을 데려오게 만드는 한 장. 잠시 후 팬덤링크 페이지로 이동합니다.">
+<link rel="canonical" href="https://apoco211.github.io/builder-studio-lab/fandomlink.html">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b1020">
+<!-- JS가 꺼져 있어도 이동하도록: 0초 리다이렉트 -->
+<meta http-equiv="refresh" content="0; url=fandomlink.html">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    background:#0b1020;color:#c3cbe4;text-align:center;padding:24px;line-height:1.7;word-break:keep-all}
+  .box{max-width:420px}
+  .mark{font-size:30px;margin-bottom:10px}
+  h1{margin:0 0 8px;font-size:20px;color:#fff;letter-spacing:-.02em}
+  p{margin:0;font-size:14px}
+  a{color:#9fe8f5}
+</style>
+</head>
+<body>
+<main class="box">
+  <p class="mark" aria-hidden="true">💌</p>
+  <h1>팬덤링크로 이동합니다</h1>
+  <p>잠시만 기다려 주세요. 자동으로 넘어가지 않으면 <a href="fandomlink.html">팬덤링크 페이지 열기</a>를 눌러 주세요.</p>
+</main>
+<script>
+  (function () {
+    "use strict";
+    /* 접속 경로가 referral.html?src=... 처럼 파라미터를 달고 와도 그대로 넘깁니다. */
+    var target = "fandomlink.html" + window.location.search + window.location.hash;
+    window.location.replace(target);
+  })();
+</script>
+</body>
+</html>
