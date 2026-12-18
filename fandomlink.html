@@ -250,6 +250,24 @@
   .hero__note code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:2px 6px;color:#e7ebf8}
   .hero__note a{color:#9fe8f5;text-decoration:underline;text-underline-offset:3px}
 
+  /* ── 상호 입력 1초 시안 훅 ─────────────────────────────────────────── */
+  .shop-hook{margin-top:24px;max-width:560px}
+  .shop-hook__label{display:block;margin:0 0 9px;font-size:14.5px;font-weight:700;line-height:1.5;color:#dfe4f4}
+  .shop-hook__label b{color:#fff;font-weight:800}
+  .shop-hook__row{display:flex;align-items:stretch;gap:10px}
+  .shop-hook__input{
+    flex:1 1 auto;min-width:0;height:56px;padding:0 20px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);
+    color:#fff;font-family:inherit;font-size:16px;font-weight:700;outline:none;
+    transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .shop-hook__input::placeholder{color:#8c96b5;font-weight:600}
+  .shop-hook__input:focus{border-color:#9b8dff;background:rgba(255,255,255,.13);box-shadow:0 0 0 3px rgba(109,94,252,.35)}
+  .shop-hook__btn{flex:none}
+  .shop-hook__msg{min-height:22px;margin:8px 0 0 4px;font-size:13px;font-weight:600;line-height:1.5;color:#9ea7c4}
+  .shop-hook__msg.is-help{color:#ffd0a8}
+  .shop-hook__msg.is-ok{color:#9fe8f5}
+
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15.5px;font-weight:700;letter-spacing:-.01em;padding:14px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .2s ease,color .2s ease;white-space:nowrap}
   .btn:hover{transform:translateY(-2px)}
   .btn--primary{color:#fff;background:linear-gradient(135deg,#6d5efc 0%,#7d6dff 40%,#22d3ee 100%);box-shadow:0 14px 34px rgba(109,94,252,.42)}
@@ -509,6 +527,10 @@
     .shot__frame{max-width:288px;margin:0 auto}
     .site-footer__inner{gap:14px}
   }
+  @media (max-width:620px){
+    .shop-hook__row{flex-direction:column;gap:10px}
+    .shop-hook__input,.shop-hook__btn{width:100%}
+  }
   @media (max-width:400px){
     .phone{width:min(288px,86vw)}
     .float--pass,.float--gauge{max-width:148px}
@@ -566,6 +588,14 @@
           손님은 링크 한 장을 받고, 사장님은 <strong>누가 몇 명을 데려왔는지</strong>만 봅니다.
           설치도, 앱스토어 심사도, 직원 타이핑도 없습니다.
         </p>
+        <form class="shop-hook" id="shopHook" novalidate>
+          <label class="shop-hook__label" for="shopName">사장님 <b>가게 상호</b>만 넣어 보세요. 1초 만에 내 가게 이름이 박힌 시안이 바로 뜹니다.</label>
+          <div class="shop-hook__row">
+            <input class="shop-hook__input" id="shopName" name="shop" type="text" autocomplete="organization" maxlength="40" placeholder="예: 성수동로스터스" aria-describedby="shopHookMsg">
+            <button class="btn btn--primary btn--lg shop-hook__btn" id="shopHookBtn" type="submit">내 가게 시안 바로 보기 <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="shop-hook__msg" id="shopHookMsg" role="status" aria-live="polite"></p>
+        </form>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="https://apoco211.github.io/fandomlink-demo/" target="_blank" rel="noopener">맞춤형 데모 체험 <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost btn--lg" href="funnel.html?src=fandomlink" data-funnel="hero_consult">무료 상담·세팅 문의</a>
@@ -1207,6 +1237,33 @@
     var href = "funnel.html?src=" + encodeURIComponent(src);
     if (content) { href += "&utm_content=" + encodeURIComponent(content); }
     links[i].setAttribute("href", href);
+  }
+
+  /* ── 상호 입력 1초 시안 훅: 가게 상호 → simple.html?shop= ── */
+  var SAMPLE_BASE = "https://apoco211.github.io/fandomlink-demo/simple.html";
+  var shopHook = document.getElementById("shopHook");
+  var shopInput = document.getElementById("shopName");
+  var shopMsg = document.getElementById("shopHookMsg");
+  if (shopHook && shopInput && shopMsg) {
+    var setShopMsg = function (text, kind) {
+      shopMsg.textContent = text;
+      shopMsg.className = "shop-hook__msg" + (kind ? " is-" + kind : "");
+    };
+    shopInput.addEventListener("input", function () {
+      setShopMsg("", "");
+    });
+    shopHook.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = shopInput.value.trim().slice(0, 40).trim();
+      if (!name) {
+        setShopMsg("가게 상호를 먼저 입력해 주세요. 예: 성수동로스터스", "help");
+        shopInput.focus();
+        return;
+      }
+      var url = SAMPLE_BASE + "?shop=" + encodeURIComponent(name);
+      setShopMsg("‘" + name + "’ 시안을 새 창에서 열었어요.", "ok");
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
   }
 
   /* ── 모바일 메뉴 ── */
