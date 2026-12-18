@@ -458,114 +458,118 @@
   .mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(9,13,27,.95);border-top:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .mobile-cta .btn{flex:1;padding:12px 10px;font-size:14.5px}
 
-  /* ── 입소문 수익 시뮬레이터 ───────────────────────────────────────────── */
+  /* ── 입소문 수익 시뮬레이터 (라이트 톤) ─────────────────────────────── */
+  .section--sim{background:linear-gradient(180deg,#f8fafc 0%,#eef2f7 100%);color:#0f172a;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+  .section--sim .sec-head h2{color:#0f172a}
+  .section--sim .sec-head p{color:#334155}
+  .section--sim .sec-eyebrow{color:var(--brand-ink)}
   .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:20px;align-items:start;max-width:1060px;margin:0 auto}
-  .sim__panel,.sim__out{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px;min-width:0}
+  .sim__panel,.sim__out{background:#ffffff;border:1px solid #e2e8f0;border-radius:var(--radius);padding:24px;min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.06)}
   .sim__panel{display:grid;gap:18px}
-  .sim__out{display:grid;gap:16px;background:linear-gradient(180deg,rgba(109,94,252,.2) 0%,rgba(255,255,255,.04) 72%);border-color:rgba(139,123,255,.38)}
+  .sim__out{display:grid;gap:16px;background:linear-gradient(180deg,#eef2ff 0%,#ffffff 58%);border-color:#c7d2fe}
   .sim-field{display:grid;gap:7px;min-width:0}
   .sim-field__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .sim-field__label{font-size:14px;font-weight:800;color:#fff;letter-spacing:-.01em}
-  .sim-field__value{font-size:15px;font-weight:800;color:#9fe8f5;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .sim-field__hint{margin:0;font-size:12px;line-height:1.55;color:#8f98b3}
-  .sim-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:6px 0 4px;border-radius:999px;background:linear-gradient(90deg,#7d6dff 0%,#34e0f2 var(--pct,0%),rgba(255,255,255,.16) var(--pct,0%));outline:none;cursor:pointer}
-  .sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #6d5efc;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
-  .sim-range::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid #6d5efc;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+  .sim-field__label{font-size:14px;font-weight:800;color:#0f172a;letter-spacing:-.01em}
+  .sim-field__value{font-size:15px;font-weight:800;color:#0e7490;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sim-field__hint{margin:0;font-size:12px;line-height:1.55;color:#475569}
+  .sim-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:6px 0 4px;border-radius:999px;background:linear-gradient(90deg,#6d5efc 0%,#0e7490 var(--pct,0%),#e2e8f0 var(--pct,0%));outline:none;cursor:pointer}
+  .sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#ffffff;border:4px solid #5b4bf0;box-shadow:0 2px 8px rgba(15,23,42,.28);cursor:pointer}
+  .sim-range::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#ffffff;border:4px solid #5b4bf0;box-shadow:0 2px 8px rgba(15,23,42,.28);cursor:pointer}
   .sim-range::-moz-range-track{background:transparent}
   .sim-chips{display:flex;flex-wrap:wrap;gap:8px}
   .sim-chip{position:relative;display:inline-flex;cursor:pointer}
   .sim-chip input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-  .sim-chip span{display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:13px;font-weight:700;line-height:1.3;color:#cdd3e6;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
-  .sim-chip:hover span{background:rgba(255,255,255,.11);color:#fff}
-  .sim-chip input:checked + span{background:linear-gradient(135deg,#6d5efc 0%,#7d6dff 45%,#22d3ee 100%);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(109,94,252,.36)}
-  .sim-chip input:focus-visible + span{outline:3px solid #8a7bff;outline-offset:2px}
-  .sim-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#cdd3e6;font-size:12.5px;font-weight:700;line-height:1.3;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
-  .sim-btn:hover{background:rgba(255,255,255,.12);color:#fff}
-  .sim-btn.is-active{border-color:#9b8dff;background:rgba(109,94,252,.3);color:#fff}
+  .sim-chip span{display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;font-size:13px;font-weight:700;line-height:1.3;color:#334155;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+  .sim-chip:hover span{background:#eef2ff;border-color:#a5b4fc;color:#1e1b4b}
+  .sim-chip input:checked + span{background:linear-gradient(135deg,#5b4bf0 0%,#6d5efc 45%,#0e7490 100%);border-color:transparent;color:#ffffff;box-shadow:0 6px 16px rgba(91,75,240,.28)}
+  .sim-chip input:focus-visible + span{outline:3px solid #6d5efc;outline-offset:2px}
+  .sim-btn{border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-size:12.5px;font-weight:700;line-height:1.3;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+  .sim-btn:hover{background:#eef2ff;border-color:#a5b4fc;color:#1e1b4b}
+  .sim-btn.is-active{border-color:#4f46e5;background:#4f46e5;color:#ffffff;box-shadow:0 4px 12px rgba(79,70,229,.24)}
   .sim-numrow{display:flex;flex-wrap:wrap;gap:10px}
-  .sim-num{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(9,13,27,.5);min-width:0}
-  .sim-num:focus-within{border-color:#9b8dff;box-shadow:0 0 0 3px rgba(109,94,252,.28)}
-  .sim-num label{font-size:12.5px;font-weight:700;color:#b9c1d8;white-space:nowrap}
-  .sim-num input{width:84px;min-width:0;background:transparent;border:0;outline:none;color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;padding:0}
-  .sim-num em{font-style:normal;font-size:12.5px;font-weight:700;color:#9aa3bd;white-space:nowrap}
+  .sim-num{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;min-width:0}
+  .sim-num:focus-within{border-color:#6d5efc;box-shadow:0 0 0 3px rgba(109,94,252,.18)}
+  .sim-num label{font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
+  .sim-num input{width:84px;min-width:0;background:transparent;border:0;outline:none;color:#0f172a;font-family:inherit;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;padding:0}
+  .sim-num em{font-style:normal;font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
   .sim-custom{display:none}
   .sim-custom.is-open{display:flex}
   .sim-num.sim-custom.is-open{display:inline-flex;justify-self:start}
   .sim-profit{padding:2px 2px 4px}
-  .sim-profit__label{margin:0;font-size:13.5px;font-weight:800;color:#c9c2ff}
-  .sim-profit__num{margin:4px 0 0;font-size:clamp(30px,4.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;background:linear-gradient(100deg,#b4a8ff 0%,#8b7bff 45%,#34e0f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .sim-profit__num.is-neg{background:none;color:#ff9b9b;-webkit-text-fill-color:#ff9b9b}
-  .sim-profit__sub{margin:6px 0 0;font-size:12.5px;color:#a9b1c9}
+  .sim-profit__label{margin:0;font-size:13.5px;font-weight:800;color:#3730a3}
+  .sim-profit__num{margin:4px 0 0;font-size:clamp(30px,4.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;background:linear-gradient(100deg,#4f46e5 0%,#6d28d9 45%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .sim-profit__num.is-neg{background:none;color:#b91c1c;-webkit-text-fill-color:#b91c1c}
+  .sim-profit__sub{margin:6px 0 0;font-size:12.5px;color:#475569}
   .sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .sim-metric{min-width:0;padding:13px 14px;border-radius:14px;background:rgba(9,13,27,.5);border:1px solid rgba(255,255,255,.1)}
-  .sim-metric span{display:block;font-size:12px;font-weight:700;color:#9aa3bd}
-  .sim-metric strong{display:block;margin-top:3px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .sim-metric small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#8f98b3}
-  .sim-gen{padding-top:13px;border-top:1px solid rgba(255,255,255,.12)}
-  .sim-gen__title{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#dfe4f4}
-  .sim-gen__title span:last-child{color:#9aa3bd;font-weight:700;font-size:12px}
+  .sim-metric{min-width:0;padding:13px 14px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0}
+  .sim-metric span{display:block;font-size:12px;font-weight:700;color:#475569}
+  .sim-metric strong{display:block;margin-top:3px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#0f172a;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .sim-metric small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#64748b}
+  .sim-gen{padding-top:13px;border-top:1px solid #e2e8f0}
+  .sim-gen__title{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#0f172a}
+  .sim-gen__title span:last-child{color:#475569;font-weight:700;font-size:12px}
   .sim-gen__row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:9px;font-size:12.5px}
-  .sim-gen__row > span{font-weight:700;color:#b9c1d8;white-space:nowrap}
-  .sim-gen__bar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-  .sim-gen__bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6d5efc 0%,#22d3ee 100%);transition:width .25s ease}
-  .sim-gen__row b{font-weight:800;color:#fff;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .sim__disclaimer{max-width:1060px;margin:18px auto 0;text-align:center;font-size:12.5px;font-weight:700;line-height:1.6;color:#ffd67a}
-  .sim__note{max-width:880px;margin:10px auto 0;text-align:center;font-size:12px;line-height:1.75;color:#8f98b3}
-  .sim__note strong{color:#c3cbe4;font-weight:700}
+  .sim-gen__row > span{font-weight:700;color:#334155;white-space:nowrap}
+  .sim-gen__bar{height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+  .sim-gen__bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5b4bf0 0%,#0e7490 100%);transition:width .25s ease}
+  .sim-gen__row b{font-weight:800;color:#0f172a;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sim__disclaimer{max-width:1060px;margin:18px auto 0;text-align:center;font-size:12.5px;font-weight:700;line-height:1.6;color:#92400e}
+  .sim__note{max-width:880px;margin:10px auto 0;text-align:center;font-size:12px;line-height:1.75;color:#475569}
+  .sim__note strong{color:#1e293b;font-weight:700}
 
   /* ── 단골 전환·월간 반복 매출 + 1대~10대 확장 도표 ── */
-  .sim-field--rep{border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+  .sim-field--rep{border-top:1px solid #e2e8f0;padding-top:16px}
   .sim-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.02em;margin-right:6px;vertical-align:middle;line-height:1.4}
-  .sim-tag--once{color:#dfe4f4;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
-  .sim-tag--rep{color:#08241d;background:#7ce8c4;border:1px solid rgba(124,232,196,.65)}
-  .sim-rep{padding:14px;border-radius:16px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.34)}
+  .sim-tag--once{color:#334155;background:#e2e8f0;border:1px solid #cbd5e1}
+  .sim-tag--rep{color:#065f46;background:#a7f3d0;border:1px solid #6ee7b7}
+  .sim-rep{padding:14px;border-radius:16px;background:linear-gradient(180deg,#ecfeff 0%,#f0f9ff 100%);border:1px solid #a5dce8}
   .sim-rep__head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .sim-rep__title{font-size:13px;font-weight:800;color:#9fe8f5}
+  .sim-rep__title{font-size:13px;font-weight:800;color:#0e7490}
   .sim-rep__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
   .sim-rep__item{min-width:0}
-  .sim-rep__label{display:block;font-size:12px;font-weight:700;color:#b9c1d8}
-  .sim-rep__num{display:block;margin-top:3px;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.25;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .sim-rep__num--profit{background:linear-gradient(100deg,#9ff5d8 0%,#34e0f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sim-rep__item small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#8f98b3}
-  .sim-rep__note{margin-top:10px;font-size:11.5px;line-height:1.55;color:#8f98b3}
-  .sim-scale{max-width:1060px;margin:20px auto 0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px;min-width:0}
+  .sim-rep__label{display:block;font-size:12px;font-weight:700;color:#334155}
+  .sim-rep__num{display:block;margin-top:3px;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.25;color:#0f172a;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .sim-rep__num--profit{background:linear-gradient(100deg,#0f766e 0%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sim-rep__item small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#64748b}
+  .sim-rep__note{margin-top:10px;font-size:11.5px;line-height:1.55;color:#475569}
+  .sim-scale{max-width:1060px;margin:20px auto 0;background:#ffffff;border:1px solid #e2e8f0;border-radius:var(--radius);padding:24px;min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.06)}
   .sim-scale__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
-  .sim-scale__head h3{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.02em}
-  .sim-scale__head p{margin:0;font-size:12.5px;line-height:1.6;color:#9aa3bd}
-  .sim-scale__head p strong{color:#9fe8f5;font-weight:800}
-  .sim-scale__tablebox{border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;background:rgba(9,13,27,.45)}
+  .sim-scale__head h3{font-size:18px;font-weight:800;color:#0f172a;letter-spacing:-.02em}
+  .sim-scale__head p{margin:0;font-size:12.5px;line-height:1.6;color:#475569}
+  .sim-scale__head p strong{color:#0e7490;font-weight:800}
+  .sim-scale__tablebox{border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#ffffff}
   .sim-scale__table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px}
-  .sim-scale__table th,.sim-scale__table td{padding:9px 7px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .sim-scale__table thead th{padding-top:9px;padding-bottom:9px;font-size:11px;font-weight:700;line-height:1.35;color:#9aa3bd;vertical-align:bottom;white-space:normal;word-break:keep-all}
+  .sim-scale__table th,.sim-scale__table td{padding:9px 7px;text-align:right;border-bottom:1px solid #e2e8f0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sim-scale__table thead th{padding-top:9px;padding-bottom:9px;font-size:11px;font-weight:700;line-height:1.35;color:#475569;vertical-align:bottom;white-space:normal;word-break:keep-all}
   .sim-scale__table thead th.sim-scale__stage{vertical-align:middle;text-align:left;font-size:11.5px}
-  .sim-scale__table thead th.sim-scale__grp{vertical-align:middle;text-align:center;padding:8px 6px;font-size:10.5px;font-weight:800;letter-spacing:.02em;border-bottom:1px solid rgba(255,255,255,.1)}
-  .sim-scale__grp--once{color:#c9c2ff;background:rgba(109,94,252,.14)}
-  .sim-scale__grp--rep{color:#9fe8f5;background:rgba(34,211,238,.1)}
-  .sim-scale__table tbody th{font-weight:700;color:#b9c1d8;text-align:left}
-  .sim-scale__table tbody td{color:#dfe4f4;font-weight:700}
-  .sim-scale__table tbody tr.is-in{background:rgba(109,94,252,.13)}
-  .sim-scale__table tbody tr.is-in th,.sim-scale__table tbody tr.is-in td{color:#fff}
-  .sim-scale__table tbody tr.is-now{background:rgba(109,94,252,.28)}
-  .sim-scale__table tbody tr.is-now th{box-shadow:inset 3px 0 0 #34e0f2}
-  .sim-scale__table tbody tr.is-now th::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#34e0f2;margin-right:5px;vertical-align:middle}
+  .sim-scale__table thead th.sim-scale__grp{vertical-align:middle;text-align:center;padding:8px 6px;font-size:10.5px;font-weight:800;letter-spacing:.02em;border-bottom:1px solid #e2e8f0}
+  .sim-scale__table thead th.sim-scale__grp--once{color:#3730a3;background:#eef2ff}
+  .sim-scale__table thead th.sim-scale__grp--rep{color:#0e7490;background:#ecfeff}
+  .sim-scale__table tbody th{font-weight:700;color:#334155;text-align:left}
+  .sim-scale__table tbody td{color:#1e293b;font-weight:700}
+  .sim-scale__table tbody tr.is-in{background:#eef2ff}
+  .sim-scale__table tbody tr.is-in th,.sim-scale__table tbody tr.is-in td{color:#0f172a}
+  .sim-scale__table tbody tr.is-now{background:#e0e7ff}
+  .sim-scale__table tbody tr.is-now th{box-shadow:inset 3px 0 0 #4f46e5}
+  .sim-scale__table tbody tr.is-now th::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4f46e5;margin-right:5px;vertical-align:middle}
   .sim-scale__table tbody tr:last-child th,.sim-scale__table tbody tr:last-child td{border-bottom:0}
   .sim-scale__table td:last-child{font-weight:800}
-  .sim-scale__table tbody td[data-col="mrev"],.sim-scale__table tbody td[data-col="mnet"]{color:#9fe8f5}
-  .sim-scale__table tbody tr.is-in td[data-col="mrev"],.sim-scale__table tbody tr.is-in td[data-col="mnet"]{color:#d6fbff}
-  .sim-scale__legend{margin:10px 2px 0;font-size:11.5px;line-height:1.6;color:#8f98b3}
+  .sim-scale__table tbody td[data-col="mrev"],.sim-scale__table tbody td[data-col="mnet"]{color:#0e7490}
+  .sim-scale__table tbody tr.is-in td[data-col="mrev"],.sim-scale__table tbody tr.is-in td[data-col="mnet"]{color:#155e75}
+  .sim-scale__legend{margin:10px 2px 0;font-size:11.5px;line-height:1.6;color:#475569}
 
   /* ── 사장님 팬 확보 실전 팁 ── */
-  .sim-tips{max-width:1060px;margin:16px auto 0;padding:22px 24px;border-radius:var(--radius);background:linear-gradient(180deg,rgba(201,154,63,.17) 0%,rgba(255,255,255,.04) 100%);border:1px solid rgba(201,154,63,.42);box-shadow:0 18px 44px rgba(0,0,0,.2)}
+  .sim-tips{max-width:1060px;margin:16px auto 0;padding:22px 24px;border-radius:var(--radius);background:linear-gradient(180deg,#fffbeb 0%,#ffffff 100%);border:1px solid #ecd9a8;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.06)}
   .sim-tips__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
-  .sim-tips__eyebrow{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(201,154,63,.22);border:1px solid rgba(201,154,63,.55);color:#ffd67a;font-size:11.5px;font-weight:800;letter-spacing:.02em}
-  .sim-tips h3{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .sim-tips__eyebrow{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#fef3c7;border:1px solid #e5c56b;color:#92400e;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+  .sim-tips h3{font-size:18px;font-weight:800;color:#0f172a;letter-spacing:-.02em}
   .sim-tips__list{display:grid;gap:8px}
   .sim-tips__list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
-  .sim-tips__no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(201,154,63,.24);border:1px solid rgba(201,154,63,.55);color:#ffd67a;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
-  .sim-tips__list p{font-size:14.5px;line-height:1.6;color:#e3e7f5}
-  .sim-tips__list strong{color:#ffd67a;font-weight:800}
-  .sim-tips__acts{margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,154,63,.28);font-size:13px;line-height:1.7;font-weight:700;color:#fff}
-  .sim-tips__acts span{display:inline-block;margin:0 8px 4px 0;padding:2px 8px;border-radius:6px;background:rgba(201,154,63,.24);color:#ffd67a;font-size:11.5px;font-weight:800}
+  .sim-tips__no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fef3c7;border:1px solid #e5c56b;color:#92400e;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+  .sim-tips__list p{font-size:14.5px;line-height:1.6;color:#334155}
+  .sim-tips__list strong{color:#92400e;font-weight:800}
+  .sim-tips__acts{margin-top:14px;padding-top:12px;border-top:1px solid #ecd9a8;font-size:13px;line-height:1.7;font-weight:700;color:#1e293b}
+  .sim-tips__acts span{display:inline-block;margin:0 8px 4px 0;padding:2px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:800}
   @media (max-width:1000px){
     .sim{grid-template-columns:1fr}
   }
@@ -578,16 +582,18 @@
     .sim-scale__tablebox{background:transparent;border:0;border-radius:0;overflow:visible}
     .sim-scale__table,.sim-scale__table tbody{display:block;width:100%}
     .sim-scale__table colgroup,.sim-scale__table thead{display:none}
-    .sim-scale__table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:11px 12px;margin-top:8px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,13,27,.45)}
+    .sim-scale__table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:11px 12px;margin-top:8px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}
     .sim-scale__table tbody tr:first-child{margin-top:0}
-    .sim-scale__table tbody tr.is-in{background:rgba(109,94,252,.16);border-color:rgba(109,94,252,.42)}
-    .sim-scale__table tbody tr.is-now{background:rgba(109,94,252,.28);border-color:rgba(139,123,255,.72)}
+    .sim-scale__table tbody tr.is-in{background:#eef2ff;border-color:#a5b4fc}
+    .sim-scale__table tbody tr.is-now{background:#e0e7ff;border-color:#4f46e5}
     .sim-scale__table tbody tr.is-now th{box-shadow:none}
-    .sim-scale__table tbody th{grid-column:1 / -1;padding:0 0 6px;border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px;text-align:left}
-    .sim-scale__table tbody tr.is-now th{border-bottom-color:rgba(52,224,242,.45);color:#9fe8f5}
+    .sim-scale__table tbody th{grid-column:1 / -1;padding:0 0 6px;border-bottom:1px solid #e2e8f0;font-size:12.5px;text-align:left}
+    .sim-scale__table tbody tr.is-now th{border-bottom-color:#a5b4fc;color:#3730a3}
     .sim-scale__table tbody td,.sim-scale__table tbody tr:last-child td{display:block;min-width:0;padding:0;border-bottom:0;text-align:left;white-space:normal}
-    .sim-scale__table tbody td::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;line-height:1.4;color:#8f98b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .sim-scale__table tbody td span{display:block;margin-top:1px;font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .sim-scale__table tbody td::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;line-height:1.4;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sim-scale__table tbody td span{display:block;margin-top:1px;font-size:12.5px;font-weight:800;color:#0f172a;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .sim-scale__table tbody td[data-col="mrev"] span,.sim-scale__table tbody td[data-col="mnet"] span{color:#0e7490}
+    .sim-scale__table tbody tr.is-in td[data-col="mrev"] span,.sim-scale__table tbody tr.is-in td[data-col="mnet"] span{color:#155e75}
     .sim-tips{padding:18px 16px}
     .sim-tips h3{font-size:16px}
     .sim-tips__list p{font-size:13.5px}
@@ -976,7 +982,7 @@
   </section>
 
   <!-- ══════════ 입소문 매출·수익 시뮬레이터 ══════════ -->
-  <section class="section section--ink" id="simulator" aria-labelledby="sim-title">
+  <section class="section section--sim" id="simulator" aria-labelledby="sim-title">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-eyebrow">SIMULATOR</p>
