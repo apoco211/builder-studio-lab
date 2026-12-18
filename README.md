@@ -20,7 +20,7 @@ assets/logo-symbol.png         투명 배경 로고 심볼(공유 이미지용)
 assets/favicon.ico / favicon-32.png / favicon-64.png  파비콘
 assets/apple-touch-icon.png    아이폰 홈화면 아이콘
 portfolio.json                 포트폴리오 카드 데이터 (이 파일만 고치면 카드가 바뀝니다)
-assets/samples/*.png           무료 선시안 갤러리(#samples)용 블러 처리 이미지 5종 (상호·연락처 등 식별 정보 제거본)
+assets/samples/*.png           무료 선시안 갤러리(#samples)용 블러 처리 이미지 6종 (상호·연락처 등 식별 정보 제거본)
 samples.json                   무료 선시안 갤러리 카드 데이터 (index.html #samples 와 같은 내용)
 scripts/make_ebook.py          무료 전자책 PDF 다시 만들기 (reportlab + Pretendard)
 .github/workflows/ai-worker.yml 무료 AI 워커 (이슈 댓글 답변 · 코드 수정 PR)
