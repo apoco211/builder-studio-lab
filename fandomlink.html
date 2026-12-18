@@ -458,65 +458,149 @@
   .mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(9,13,27,.95);border-top:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .mobile-cta .btn{flex:1;padding:12px 10px;font-size:14.5px}
 
-  /* ── 입소문 수익 시뮬레이터 ───────────────────────────────────────────── */
+  /* ── 입소문 수익 시뮬레이터 (라이트 톤) ─────────────────────────────── */
+  .section--sim{background:linear-gradient(180deg,#f8fafc 0%,#eef2f7 100%);color:#0f172a;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+  .section--sim .sec-head h2{color:#0f172a}
+  .section--sim .sec-head p{color:#334155}
+  .section--sim .sec-eyebrow{color:var(--brand-ink)}
   .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:20px;align-items:start;max-width:1060px;margin:0 auto}
-  .sim__panel,.sim__out{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px;min-width:0}
+  .sim__panel,.sim__out{background:#ffffff;border:1px solid #e2e8f0;border-radius:var(--radius);padding:24px;min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.06)}
   .sim__panel{display:grid;gap:18px}
-  .sim__out{display:grid;gap:16px;background:linear-gradient(180deg,rgba(109,94,252,.2) 0%,rgba(255,255,255,.04) 72%);border-color:rgba(139,123,255,.38)}
+  .sim__out{display:grid;gap:16px;background:linear-gradient(180deg,#eef2ff 0%,#ffffff 58%);border-color:#c7d2fe}
   .sim-field{display:grid;gap:7px;min-width:0}
   .sim-field__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .sim-field__label{font-size:14px;font-weight:800;color:#fff;letter-spacing:-.01em}
-  .sim-field__value{font-size:15px;font-weight:800;color:#9fe8f5;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .sim-field__hint{margin:0;font-size:12px;line-height:1.55;color:#8f98b3}
-  .sim-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:6px 0 4px;border-radius:999px;background:linear-gradient(90deg,#7d6dff 0%,#34e0f2 var(--pct,0%),rgba(255,255,255,.16) var(--pct,0%));outline:none;cursor:pointer}
-  .sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #6d5efc;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
-  .sim-range::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid #6d5efc;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+  .sim-field__label{font-size:14px;font-weight:800;color:#0f172a;letter-spacing:-.01em}
+  .sim-field__value{font-size:15px;font-weight:800;color:#0e7490;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sim-field__hint{margin:0;font-size:12px;line-height:1.55;color:#475569}
+  .sim-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:6px 0 4px;border-radius:999px;background:linear-gradient(90deg,#6d5efc 0%,#0e7490 var(--pct,0%),#e2e8f0 var(--pct,0%));outline:none;cursor:pointer}
+  .sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#ffffff;border:4px solid #5b4bf0;box-shadow:0 2px 8px rgba(15,23,42,.28);cursor:pointer}
+  .sim-range::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#ffffff;border:4px solid #5b4bf0;box-shadow:0 2px 8px rgba(15,23,42,.28);cursor:pointer}
   .sim-range::-moz-range-track{background:transparent}
   .sim-chips{display:flex;flex-wrap:wrap;gap:8px}
   .sim-chip{position:relative;display:inline-flex;cursor:pointer}
   .sim-chip input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-  .sim-chip span{display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:13px;font-weight:700;line-height:1.3;color:#cdd3e6;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
-  .sim-chip:hover span{background:rgba(255,255,255,.11);color:#fff}
-  .sim-chip input:checked + span{background:linear-gradient(135deg,#6d5efc 0%,#7d6dff 45%,#22d3ee 100%);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(109,94,252,.36)}
-  .sim-chip input:focus-visible + span{outline:3px solid #8a7bff;outline-offset:2px}
-  .sim-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#cdd3e6;font-size:12.5px;font-weight:700;line-height:1.3;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
-  .sim-btn:hover{background:rgba(255,255,255,.12);color:#fff}
-  .sim-btn.is-active{border-color:#9b8dff;background:rgba(109,94,252,.3);color:#fff}
+  .sim-chip span{display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;font-size:13px;font-weight:700;line-height:1.3;color:#334155;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+  .sim-chip:hover span{background:#eef2ff;border-color:#a5b4fc;color:#1e1b4b}
+  .sim-chip input:checked + span{background:linear-gradient(135deg,#4f46e5 0%,#5b4bf0 45%,#0e7490 100%);border-color:transparent;color:#ffffff;box-shadow:0 6px 16px rgba(91,75,240,.28)}
+  .sim-chip input:focus-visible + span{outline:3px solid #6d5efc;outline-offset:2px}
+  .sim-btn{border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-size:12.5px;font-weight:700;line-height:1.3;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+  .sim-btn:hover{background:#eef2ff;border-color:#a5b4fc;color:#1e1b4b}
+  .sim-btn.is-active{border-color:#4f46e5;background:#4f46e5;color:#ffffff;box-shadow:0 4px 12px rgba(79,70,229,.24)}
   .sim-numrow{display:flex;flex-wrap:wrap;gap:10px}
-  .sim-num{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(9,13,27,.5);min-width:0}
-  .sim-num:focus-within{border-color:#9b8dff;box-shadow:0 0 0 3px rgba(109,94,252,.28)}
-  .sim-num label{font-size:12.5px;font-weight:700;color:#b9c1d8;white-space:nowrap}
-  .sim-num input{width:84px;min-width:0;background:transparent;border:0;outline:none;color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;padding:0}
-  .sim-num em{font-style:normal;font-size:12.5px;font-weight:700;color:#9aa3bd;white-space:nowrap}
+  .sim-num{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;min-width:0}
+  .sim-num:focus-within{border-color:#6d5efc;box-shadow:0 0 0 3px rgba(109,94,252,.18)}
+  .sim-num label{font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
+  .sim-num input{width:84px;min-width:0;background:transparent;border:0;outline:none;color:#0f172a;font-family:inherit;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;padding:0}
+  .sim-num em{font-style:normal;font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
   .sim-custom{display:none}
   .sim-custom.is-open{display:flex}
   .sim-num.sim-custom.is-open{display:inline-flex;justify-self:start}
   .sim-profit{padding:2px 2px 4px}
-  .sim-profit__label{margin:0;font-size:13.5px;font-weight:800;color:#c9c2ff}
-  .sim-profit__num{margin:4px 0 0;font-size:clamp(30px,4.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;background:linear-gradient(100deg,#b4a8ff 0%,#8b7bff 45%,#34e0f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .sim-profit__num.is-neg{background:none;color:#ff9b9b;-webkit-text-fill-color:#ff9b9b}
-  .sim-profit__sub{margin:6px 0 0;font-size:12.5px;color:#a9b1c9}
+  .sim-profit__label{margin:0;font-size:13.5px;font-weight:800;color:#3730a3}
+  .sim-profit__num{margin:4px 0 0;font-size:clamp(30px,4.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;background:linear-gradient(100deg,#4f46e5 0%,#6d28d9 45%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .sim-profit__num.is-neg{background:none;color:#b91c1c;-webkit-text-fill-color:#b91c1c}
+  .sim-profit__sub{margin:6px 0 0;font-size:12.5px;color:#475569}
   .sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .sim-metric{min-width:0;padding:13px 14px;border-radius:14px;background:rgba(9,13,27,.5);border:1px solid rgba(255,255,255,.1)}
-  .sim-metric span{display:block;font-size:12px;font-weight:700;color:#9aa3bd}
-  .sim-metric strong{display:block;margin-top:3px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .sim-metric small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#8f98b3}
-  .sim-gen{padding-top:13px;border-top:1px solid rgba(255,255,255,.12)}
-  .sim-gen__title{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#dfe4f4}
-  .sim-gen__title span:last-child{color:#9aa3bd;font-weight:700;font-size:12px}
+  .sim-metric{min-width:0;padding:13px 14px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0}
+  .sim-metric span{display:block;font-size:12px;font-weight:700;color:#475569}
+  .sim-metric strong{display:block;margin-top:3px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#0f172a;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .sim-metric small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#5a6a80}
+  .sim-gen{padding-top:13px;border-top:1px solid #e2e8f0}
+  .sim-gen__title{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#0f172a}
+  .sim-gen__title span:last-child{color:#475569;font-weight:700;font-size:12px}
   .sim-gen__row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:9px;font-size:12.5px}
-  .sim-gen__row > span{font-weight:700;color:#b9c1d8;white-space:nowrap}
-  .sim-gen__bar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-  .sim-gen__bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6d5efc 0%,#22d3ee 100%);transition:width .25s ease}
-  .sim-gen__row b{font-weight:800;color:#fff;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .sim__disclaimer{max-width:1060px;margin:18px auto 0;text-align:center;font-size:12.5px;font-weight:700;line-height:1.6;color:#ffd67a}
-  .sim__note{max-width:880px;margin:10px auto 0;text-align:center;font-size:12px;line-height:1.75;color:#8f98b3}
-  .sim__note strong{color:#c3cbe4;font-weight:700}
+  .sim-gen__row > span{font-weight:700;color:#334155;white-space:nowrap}
+  .sim-gen__bar{height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+  .sim-gen__bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5b4bf0 0%,#0e7490 100%);transition:width .25s ease}
+  .sim-gen__row b{font-weight:800;color:#0f172a;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sim__disclaimer{max-width:1060px;margin:18px auto 0;text-align:center;font-size:12.5px;font-weight:700;line-height:1.6;color:#92400e}
+  .sim__note{max-width:880px;margin:10px auto 0;text-align:center;font-size:12px;line-height:1.75;color:#475569}
+  .sim__note strong{color:#1e293b;font-weight:700}
+
+  /* ── 단골 전환·월간 반복 매출 + 1대~10대 확장 도표 ── */
+  .sim-field--rep{border-top:1px solid #e2e8f0;padding-top:16px}
+  .sim-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.02em;margin-right:6px;vertical-align:middle;line-height:1.4}
+  .sim-tag--once{color:#334155;background:#e2e8f0;border:1px solid #cbd5e1}
+  .sim-tag--rep{color:#065f46;background:#a7f3d0;border:1px solid #6ee7b7}
+  .sim-rep{padding:14px;border-radius:16px;background:linear-gradient(180deg,#ecfeff 0%,#f0f9ff 100%);border:1px solid #a5dce8}
+  .sim-rep__head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .sim-rep__title{font-size:13px;font-weight:800;color:#0e7490}
+  .sim-rep__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .sim-rep__item{min-width:0}
+  .sim-rep__label{display:block;font-size:12px;font-weight:700;color:#334155}
+  .sim-rep__num{display:block;margin-top:3px;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.25;color:#0f172a;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .sim-rep__num--profit{background:linear-gradient(100deg,#0f766e 0%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sim-rep__item small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#5a6a80}
+  .sim-rep__note{margin-top:10px;font-size:11.5px;line-height:1.55;color:#475569}
+  .sim-scale{max-width:1060px;margin:20px auto 0;background:#ffffff;border:1px solid #e2e8f0;border-radius:var(--radius);padding:24px;min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.06)}
+  .sim-scale__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+  .sim-scale__head h3{font-size:18px;font-weight:800;color:#0f172a;letter-spacing:-.02em}
+  .sim-scale__head p{margin:0;font-size:12.5px;line-height:1.6;color:#475569}
+  .sim-scale__head p strong{color:#0e7490;font-weight:800}
+  .sim-scale__tablebox{border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#ffffff}
+  .sim-scale__table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px}
+  .sim-scale__table th,.sim-scale__table td{padding:9px 7px;text-align:right;border-bottom:1px solid #e2e8f0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sim-scale__table thead th{padding-top:9px;padding-bottom:9px;font-size:11px;font-weight:700;line-height:1.35;color:#475569;vertical-align:bottom;white-space:normal;word-break:keep-all}
+  .sim-scale__table thead th.sim-scale__stage{vertical-align:middle;text-align:left;font-size:11.5px}
+  .sim-scale__table thead th.sim-scale__grp{vertical-align:middle;text-align:center;padding:8px 6px;font-size:10.5px;font-weight:800;letter-spacing:.02em;border-bottom:1px solid #e2e8f0}
+  .sim-scale__table thead th.sim-scale__grp--once{color:#3730a3;background:#eef2ff}
+  .sim-scale__table thead th.sim-scale__grp--rep{color:#0e7490;background:#ecfeff}
+  .sim-scale__table tbody th{font-weight:700;color:#334155;text-align:left}
+  .sim-scale__table tbody td{color:#1e293b;font-weight:700}
+  .sim-scale__table tbody tr.is-in{background:#eef2ff}
+  .sim-scale__table tbody tr.is-in th,.sim-scale__table tbody tr.is-in td{color:#0f172a}
+  .sim-scale__table tbody tr.is-now{background:#e0e7ff}
+  .sim-scale__table tbody tr.is-now th{box-shadow:inset 3px 0 0 #4f46e5}
+  .sim-scale__table tbody tr.is-now th::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4f46e5;margin-right:5px;vertical-align:middle}
+  .sim-scale__table tbody tr:last-child th,.sim-scale__table tbody tr:last-child td{border-bottom:0}
+  .sim-scale__table td:last-child{font-weight:800}
+  .sim-scale__table tbody td[data-col="mrev"],.sim-scale__table tbody td[data-col="mnet"]{color:#0e7490}
+  .sim-scale__table tbody tr.is-in td[data-col="mrev"],.sim-scale__table tbody tr.is-in td[data-col="mnet"]{color:#155e75}
+  .sim-scale__legend{margin:10px 2px 0;font-size:11.5px;line-height:1.6;color:#475569}
+
+  /* ── 사장님 팬 확보 실전 팁 ── */
+  .sim-tips{max-width:1060px;margin:16px auto 0;padding:22px 24px;border-radius:var(--radius);background:linear-gradient(180deg,#fffbeb 0%,#ffffff 100%);border:1px solid #ecd9a8;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.06)}
+  .sim-tips__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
+  .sim-tips__eyebrow{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#fef3c7;border:1px solid #e5c56b;color:#92400e;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+  .sim-tips h3{font-size:18px;font-weight:800;color:#0f172a;letter-spacing:-.02em}
+  .sim-tips__list{display:grid;gap:8px}
+  .sim-tips__list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+  .sim-tips__no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fef3c7;border:1px solid #e5c56b;color:#92400e;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+  .sim-tips__list p{font-size:14.5px;line-height:1.6;color:#334155}
+  .sim-tips__list strong{color:#92400e;font-weight:800}
+  .sim-tips__acts{margin-top:14px;padding-top:12px;border-top:1px solid #ecd9a8;font-size:13px;line-height:1.7;font-weight:700;color:#1e293b}
+  .sim-tips__acts span{display:inline-block;margin:0 8px 4px 0;padding:2px 8px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:800}
   @media (max-width:1000px){
     .sim{grid-template-columns:1fr}
   }
   @media (max-width:760px){
     .sim__panel,.sim__out{padding:18px}
+    .sim-rep__grid{grid-template-columns:1fr;gap:12px}
+    .sim-scale{padding:16px 12px}
+    .sim-scale__head h3{font-size:16px}
+    .sim-scale__head p{font-size:12px}
+    .sim-scale__tablebox{background:transparent;border:0;border-radius:0;overflow:visible}
+    .sim-scale__table,.sim-scale__table tbody{display:block;width:100%}
+    .sim-scale__table colgroup,.sim-scale__table thead{display:none}
+    .sim-scale__table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:11px 12px;margin-top:8px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}
+    .sim-scale__table tbody tr:first-child{margin-top:0}
+    .sim-scale__table tbody tr.is-in{background:#eef2ff;border-color:#a5b4fc}
+    .sim-scale__table tbody tr.is-now{background:#e0e7ff;border-color:#4f46e5}
+    .sim-scale__table tbody tr.is-now th{box-shadow:none}
+    .sim-scale__table tbody th{grid-column:1 / -1;padding:0 0 6px;border-bottom:1px solid #e2e8f0;font-size:12.5px;text-align:left}
+    .sim-scale__table tbody tr.is-now th{border-bottom-color:#a5b4fc;color:#3730a3}
+    .sim-scale__table tbody td,.sim-scale__table tbody tr:last-child td{display:block;min-width:0;padding:0;border-bottom:0;text-align:left;white-space:normal}
+    .sim-scale__table tbody td::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;line-height:1.4;color:#5a6a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sim-scale__table tbody td span{display:block;margin-top:1px;font-size:12.5px;font-weight:800;color:#0f172a;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .sim-scale__table tbody td[data-col="mrev"] span,.sim-scale__table tbody td[data-col="mnet"] span{color:#0e7490}
+    .sim-scale__table tbody tr.is-in td[data-col="mrev"] span,.sim-scale__table tbody tr.is-in td[data-col="mnet"] span{color:#155e75}
+    .sim-tips{padding:18px 16px}
+    .sim-tips h3{font-size:16px}
+    .sim-tips__list p{font-size:13.5px}
+    .sim-tips__acts{font-size:12.5px}
+  }
+  @media (max-width:420px){
+    .sim-scale{padding:14px 10px}
   }
 
   /* ── responsive ─────────────────────────────────────────────────────── */
@@ -898,7 +982,7 @@
   </section>
 
   <!-- ══════════ 입소문 매출·수익 시뮬레이터 ══════════ -->
-  <section class="section section--ink" id="simulator" aria-labelledby="sim-title">
+  <section class="section section--sim" id="simulator" aria-labelledby="sim-title">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-eyebrow">SIMULATOR</p>
@@ -990,12 +1074,39 @@
             </div>
             <p class="sim-field__hint">리워드는 소개자 1명이 지급 기준 인원을 채울 때마다 1회 지급으로 계산합니다.</p>
           </div>
+
+          <div class="sim-field sim-field--rep">
+            <div class="sim-field__head">
+              <label class="sim-field__label" for="simConv">소개 손님 중 단골 전환율</label>
+              <output class="sim-field__value" id="simConvVal" for="simConv">50%</output>
+            </div>
+            <input class="sim-range" id="simConv" type="range" min="10" max="100" step="5" value="50">
+            <div class="sim-chips" role="group" aria-label="단골 전환율 빠른 선택">
+              <button class="sim-btn" type="button" data-conv="30">30%</button>
+              <button class="sim-btn is-active" type="button" data-conv="50">50%</button>
+              <button class="sim-btn" type="button" data-conv="70">70%</button>
+            </div>
+            <p class="sim-field__hint">소개로 들어온 신규 손님 중 다시 찾아 단골이 되는 비율입니다.</p>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field__head">
+              <span class="sim-field__label" id="simFreqLabel">단골 재방문(재주문) 주기</span>
+              <span class="sim-field__value" id="simFreqVal">2주에 1번 (월 2회)</span>
+            </div>
+            <div class="sim-chips" role="radiogroup" aria-labelledby="simFreqLabel">
+              <label class="sim-chip"><input type="radio" name="simFreq" value="1"><span>월 1회</span></label>
+              <label class="sim-chip"><input type="radio" name="simFreq" value="2" checked><span>2주에 1번 (월 2회)</span></label>
+              <label class="sim-chip"><input type="radio" name="simFreq" value="4"><span>주 1회 (월 4회)</span></label>
+            </div>
+            <p class="sim-field__hint">1회성 소개자 리워드는 첫 유입 때만 1회 반영되고, 단골(팬)으로 전환된 손님은 재방문 주문마다 재료 원가와 함께 설정한 단골 멤버십 혜택(첫 방문 혜택과 동일)이 매회 적용됩니다.</p>
+          </div>
         </div>
 
         <!-- 결과 -->
         <div class="sim__out">
           <div class="sim-profit">
-            <p class="sim-profit__label">예상 순이익 증가분</p>
+            <p class="sim-profit__label"><span class="sim-tag sim-tag--once">1회성</span>예상 순이익 증가분</p>
             <p class="sim-profit__num" id="simProfit">162,000원</p>
             <p class="sim-profit__sub" id="simProfitSub">신규 손님 18명 · 1인당 평균 9,000원</p>
           </div>
@@ -1021,6 +1132,25 @@
               <small id="simBenefitsSub">첫 방문 혜택 27,000원 + 리워드 0원</small>
             </div>
           </div>
+          <div class="sim-rep" id="simRep">
+            <div class="sim-rep__head">
+              <span class="sim-rep__title">단골 전환 후 · 안정화 시 월간 반복</span>
+              <span class="sim-tag sim-tag--rep">반복</span>
+            </div>
+            <div class="sim-rep__grid">
+              <div class="sim-rep__item">
+                <span class="sim-rep__label">안정화 시 월간 반복 매출</span>
+                <strong class="sim-rep__num" id="simMonthlyRevenue">270,000원</strong>
+                <small id="simMonthlyRevenueSub">전환 단골 9명 × 월 2회 × 객단가 15,000원</small>
+              </div>
+              <div class="sim-rep__item">
+                <span class="sim-rep__label">월간 예상 반복 순이익</span>
+                <strong class="sim-rep__num sim-rep__num--profit" id="simMonthlyProfit">162,000원</strong>
+                <small id="simMonthlyProfitSub">반복 매출 − 재료 원가 81,000원 − 단골 혜택 27,000원</small>
+              </div>
+            </div>
+            <p class="sim-rep__note">1회성 소개자 리워드는 첫 유입 때만 1회 반영했고, 단골(팬)으로 전환된 손님은 재방문할 때마다 재료 원가와 설정한 단골 멤버십 혜택이 매회 차감됩니다.</p>
+          </div>
           <div class="sim-gen">
             <p class="sim-gen__title"><span>단계별 신규 손님</span><span id="simGenTotal">2대까지 · 합계 18명</span></p>
             <div id="simGenRows">
@@ -1031,11 +1161,71 @@
         </div>
       </div>
 
+
+      <!-- 1대~10대 확장 도표 -->
+      <div class="sim-scale" id="simScale">
+        <div class="sim-scale__head">
+          <h3 id="simScaleTitle">1대 ~ 10대 단계별 확장 도표</h3>
+          <p>위 입력값을 바꾸면 1대부터 10대까지 바로 갱신됩니다. 진하게 표시된 행이 상단에서 고른 <strong id="simScaleGens">2대</strong>까지입니다.</p>
+        </div>
+        <div class="sim-scale__tablebox">
+          <table class="sim-scale__table" id="simScaleTable" aria-labelledby="simScaleTitle">
+            <caption class="sr-only">초기 단골 수, 1인당 평균 소개 수, 단골 전환율과 재방문 주기에 따른 1대~10대별 신규 손님, 누적 손님, 1회성 누적 예상 매출·순이익, 단골 전환 시 월간 반복 매출·순이익</caption>
+            <colgroup>
+              <col style="width:10%"><col style="width:14%"><col style="width:15%"><col style="width:15%"><col style="width:16%"><col style="width:15%"><col style="width:15%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2" class="sim-scale__stage">단계<br>1~10대</th>
+                <th scope="colgroup" colspan="4" class="sim-scale__grp sim-scale__grp--once">1회성 · 첫 방문 기준</th>
+                <th scope="colgroup" colspan="2" class="sim-scale__grp sim-scale__grp--rep">단골 전환 시 월간 반복</th>
+              </tr>
+              <tr>
+                <th scope="col">해당 대 신규 손님</th>
+                <th scope="col">누적 신규 손님</th>
+                <th scope="col">누적 예상 매출</th>
+                <th scope="col">누적 예상 순이익</th>
+                <th scope="col">월 반복 매출</th>
+                <th scope="col">월 반복 순이익</th>
+              </tr>
+            </thead>
+            <tbody id="simScaleRows">
+              <tr class="is-in" data-gen="1"><th scope="row">1대</th><td data-col="new" data-label="해당 대 신규" data-value="6"><span title="6명">6명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="6"><span title="6명">6명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="90000"><span title="90,000원">9만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="54000"><span title="54,000원">5.4만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="90000"><span title="90,000원">9만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="54000"><span title="54,000원">5.4만 원</span></td></tr>
+              <tr class="is-in is-now" data-gen="2"><th scope="row">2대</th><td data-col="new" data-label="해당 대 신규" data-value="12"><span title="12명">12명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="18"><span title="18명">18명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="270000"><span title="270,000원">27만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="162000"><span title="162,000원">16.2만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="270000"><span title="270,000원">27만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="162000"><span title="162,000원">16.2만 원</span></td></tr>
+              <tr data-gen="3"><th scope="row">3대</th><td data-col="new" data-label="해당 대 신규" data-value="24"><span title="24명">24명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="42"><span title="42명">42명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="630000"><span title="630,000원">63만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="378000"><span title="378,000원">37.8만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="630000"><span title="630,000원">63만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="378000"><span title="378,000원">37.8만 원</span></td></tr>
+              <tr data-gen="4"><th scope="row">4대</th><td data-col="new" data-label="해당 대 신규" data-value="48"><span title="48명">48명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="90"><span title="90명">90명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="1350000"><span title="1,350,000원">135만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="810000"><span title="810,000원">81만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="1350000"><span title="1,350,000원">135만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="810000"><span title="810,000원">81만 원</span></td></tr>
+              <tr data-gen="5"><th scope="row">5대</th><td data-col="new" data-label="해당 대 신규" data-value="96"><span title="96명">96명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="186"><span title="186명">186명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="2790000"><span title="2,790,000원">279만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="1674000"><span title="1,674,000원">167만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="2790000"><span title="2,790,000원">279만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="1674000"><span title="1,674,000원">167만 원</span></td></tr>
+              <tr data-gen="6"><th scope="row">6대</th><td data-col="new" data-label="해당 대 신규" data-value="192"><span title="192명">192명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="378"><span title="378명">378명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="5670000"><span title="5,670,000원">567만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="3402000"><span title="3,402,000원">340만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="5670000"><span title="5,670,000원">567만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="3402000"><span title="3,402,000원">340만 원</span></td></tr>
+              <tr data-gen="7"><th scope="row">7대</th><td data-col="new" data-label="해당 대 신규" data-value="384"><span title="384명">384명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="762"><span title="762명">762명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="11430000"><span title="11,430,000원">1,143만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="6858000"><span title="6,858,000원">686만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="11430000"><span title="11,430,000원">1,143만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="6858000"><span title="6,858,000원">686만 원</span></td></tr>
+              <tr data-gen="8"><th scope="row">8대</th><td data-col="new" data-label="해당 대 신규" data-value="768"><span title="768명">768명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="1530"><span title="1,530명">1,530명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="22950000"><span title="22,950,000원">2,295만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="13770000"><span title="13,770,000원">1,377만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="22950000"><span title="22,950,000원">2,295만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="13770000"><span title="13,770,000원">1,377만 원</span></td></tr>
+              <tr data-gen="9"><th scope="row">9대</th><td data-col="new" data-label="해당 대 신규" data-value="1536"><span title="1,536명">1,536명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="3066"><span title="3,066명">3,066명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="45990000"><span title="45,990,000원">4,599만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="27594000"><span title="27,594,000원">2,759만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="45990000"><span title="45,990,000원">4,599만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="27594000"><span title="27,594,000원">2,759만 원</span></td></tr>
+              <tr data-gen="10"><th scope="row">10대</th><td data-col="new" data-label="해당 대 신규" data-value="3072"><span title="3,072명">3,072명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="6138"><span title="6,138명">6,138명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="92070000"><span title="92,070,000원">9,207만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="55242000"><span title="55,242,000원">5,524만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="92070000"><span title="92,070,000원">9,207만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="55242000"><span title="55,242,000원">5,524만 원</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sim-scale__legend">금액·인원이 커지면 만·억·조 단위로 반올림해 표시하며, 값에 마우스를 대면 정확한 숫자를 볼 수 있습니다. 누적 예상 순이익 = 누적 예상 매출 − 재료 원가 − 첫 방문 혜택 − 소개자 리워드(소개자 1명이 지급 기준 인원을 채울 때마다 1회). 단골 전환 시 월 반복 매출 = 누적 신규 손님 × 단골 전환율 × 월 재방문 횟수 × 객단가, 월 반복 순이익 = 월 반복 매출 − 반복 재료 원가 − 반복 단골 멤버십 혜택입니다. 단골(팬)으로 전환된 손님은 재방문 시에도 매회 설정한 단골 혜택이 적용되는 기준입니다.</p>
+      </div>
+
+      <!-- 사장님 팬 확보 실전 팁 4줄 -->
+      <aside class="sim-tips" id="simTips" aria-labelledby="simTipsTitle">
+        <div class="sim-tips__head">
+          <span class="sim-tips__eyebrow">사장님 팁</span>
+          <h3 id="simTipsTitle">사장님 팬 확보 실전 팁 4줄</h3>
+        </div>
+        <ol class="sim-tips__list">
+          <li><span class="sim-tips__no" aria-hidden="true">1</span><p>숫자보다 먼저, <strong>첫 단골 5~10명</strong>을 만드세요.</p></li>
+          <li><span class="sim-tips__no" aria-hidden="true">2</span><p>혜택은 <strong>마진이 버티는 크기</strong>로 정하고, <strong>첫 소개 1명부터</strong> 바로 보상하세요.</p></li>
+          <li><span class="sim-tips__no" aria-hidden="true">3</span><p>직원은 <strong>3초만 권하고</strong>, 등록은 손님이 <strong>식탁 QR</strong>에서 직접 합니다.</p></li>
+          <li><span class="sim-tips__no" aria-hidden="true">4</span><p>시뮬레이터 결과는 가정이 바뀌면 달라지는 <strong>예상치</strong>입니다.</p></li>
+        </ol>
+        <p class="sim-tips__acts"><span>결과를 만드는 행동 3가지</span>① 단골에게 직접 알리기 ② 식탁 QR 잘 보이게 두기 ③ 리워드 빠짐없이 지급</p>
+      </aside>
+
       <p class="sim__disclaimer">※ 사장님이 입력한 가정치 기준의 시뮬레이션이며, 실제 매장 매출을 보장하지는 않습니다.</p>
       <p class="sim__note">
         <strong>계산 기준</strong> — 1대는 초기 단골 수 × 1인당 평균 소개 수, 2대부터는 이전 대 인원 × 평균 소개 수로 계산합니다.
         예상 추가 매출은 할인 전 정상 객단가 기준이며, 첫 방문 혜택(할인·음료)은 1인당 혜택 비용으로, 소개자 리워드는 소개자 1명이 지급 기준 인원을 채울 때마다 1회(내림) 지급으로 비용에 넣었습니다.
-        재료 원가는 매출 × 원가율입니다. 실제 이탈률·재방문·계절 요인 등은 반영하지 않았습니다.
+        재료 원가는 매출 × 원가율입니다. 단골 전환 인원은 누적 신규 손님 × 단골 전환율, 월간 반복 매출은 단골 전환 인원 × 월 재방문 횟수 × 객단가, 월간 예상 반복 순이익은 월간 반복 매출 − 월간 반복 재료 원가 − 월간 반복 단골 멤버십 혜택입니다. 단골(팬)으로 전환된 손님은 재방문 시에도 매회 설정한 단골 혜택(첫 방문 혜택과 동일)이 적용되는 기준이며, 1회성 소개자 리워드는 첫 유입 시 1회만 반영했습니다. 실제 이탈률·재방문·계절 요인 등은 반영하지 않았습니다.
       </p>
     </div>
   </section>
@@ -1498,10 +1688,47 @@
     var simBenefitsSub = document.getElementById("simBenefitsSub");
     var simGenRows = document.getElementById("simGenRows");
     var simGenTotal = document.getElementById("simGenTotal");
+    var simScaleRows = document.getElementById("simScaleRows");
+    var simScaleGens = document.getElementById("simScaleGens");
+    var simConv = document.getElementById("simConv");
+    var simConvVal = document.getElementById("simConvVal");
+    var simFreqVal = document.getElementById("simFreqVal");
+    var simMonthlyRevenue = document.getElementById("simMonthlyRevenue");
+    var simMonthlyProfit = document.getElementById("simMonthlyProfit");
+    var simMonthlyRevenueSub = document.getElementById("simMonthlyRevenueSub");
+    var simMonthlyProfitSub = document.getElementById("simMonthlyProfitSub");
+    var simConvBtns = simRoot.querySelectorAll("[data-conv]");
     var simIntroBtns = simRoot.querySelectorAll("[data-intro]");
 
     var simNum = function (n) { return Math.round(n).toLocaleString("ko-KR"); };
     var simWon = function (n) { return (n < 0 ? "-" : "") + simNum(Math.abs(n)) + "원"; };
+    var simUnitNum = function (a, div) {
+      var v = a / div;
+      if (v >= 100) { return Math.round(v).toLocaleString("ko-KR"); }
+      return v.toFixed(1).replace(/\.0$/, "");
+    };
+    var simFmtMoney = function (n) {
+      var sign = n < 0 ? "-" : "";
+      var a = Math.abs(n);
+      if (a < 10000) { return sign + simNum(a) + "원"; }
+      if (a < 1e8) { return sign + simUnitNum(a, 1e4) + "만 원"; }
+      if (a < 1e12) { return sign + simUnitNum(a, 1e8) + "억 원"; }
+      if (a < 1e16) { return sign + simUnitNum(a, 1e12) + "조 원"; }
+      return sign + simUnitNum(a, 1e16) + "경 원";
+    };
+    var simFmtCount = function (n) {
+      var sign = n < 0 ? "-" : "";
+      var a = Math.abs(n);
+      if (a < 100000) { return sign + simNum(a) + "명"; }
+      if (a < 1e8) { return sign + simUnitNum(a, 1e4) + "만 명"; }
+      if (a < 1e12) { return sign + simUnitNum(a, 1e8) + "억 명"; }
+      if (a < 1e16) { return sign + simUnitNum(a, 1e12) + "조 명"; }
+      return sign + simUnitNum(a, 1e16) + "경 명";
+    };
+    var simFmtLoyal = function (n) {
+      if (n < 100000) { return n.toLocaleString("ko-KR", { maximumFractionDigits: 1 }); }
+      return simFmtCount(n).replace(/명$/, "");
+    };
     var simInt = function (v) {
       var d = String(v == null ? "" : v).replace(/[^0-9]/g, "");
       return d ? parseInt(d, 10) : 0;
@@ -1538,6 +1765,10 @@
       var gens = parseInt(simChecked("simGen"), 10) || 1;
       var price = Math.min(1000000, simInt(simPrice.value));
       var costRate = Math.min(100, simInt(simCost.value));
+      var conv = Math.max(10, Math.min(100, parseInt(simConv.value, 10) || 50));
+      var freqInput = simRoot.querySelector('input[name="simFreq"]:checked');
+      var freq = freqInput ? (parseInt(freqInput.value, 10) || 2) : 2;
+      var freqLabel = freqInput && freqInput.nextElementSibling ? freqInput.nextElementSibling.textContent : (freq + "회");
 
       var benefit = simChecked("simBenefit");
       var benefitUnit = 0;
@@ -1562,8 +1793,14 @@
       simBaseVal.textContent = base + "명";
       simIntroVal.textContent = intro + "명";
       simGenVal.textContent = gens + "대까지";
+      simConvVal.textContent = conv + "%";
+      simFreqVal.textContent = freqLabel;
       simRangeFill(simBase);
       simRangeFill(simIntro);
+      simRangeFill(simConv);
+      for (var c = 0; c < simConvBtns.length; c++) {
+        simConvBtns[c].classList.toggle("is-active", parseInt(simConvBtns[c].getAttribute("data-conv"), 10) === conv);
+      }
       for (var b = 0; b < simIntroBtns.length; b++) {
         simIntroBtns[b].classList.toggle("is-active", parseInt(simIntroBtns[b].getAttribute("data-intro"), 10) === intro);
       }
@@ -1611,6 +1848,15 @@
       simMaterialSub.textContent = "매출 × 원가율 " + costRate + "%";
       simBenefits.textContent = simWon(benefitTotal);
       simBenefitsSub.textContent = "첫 방문 혜택 " + simWon(firstBenefits) + " + 리워드 " + simWon(rewardTotal);
+      var loyal = totalNew * (conv / 100);
+      var monthlyRevenue = loyal * freq * price;
+      var monthlyMaterial = monthlyRevenue * (costRate / 100);
+      var monthlyBenefit = loyal * freq * benefitUnit;
+      var monthlyProfit = monthlyRevenue - monthlyMaterial - monthlyBenefit;
+      simMonthlyRevenue.textContent = simWon(monthlyRevenue);
+      simMonthlyProfit.textContent = simWon(monthlyProfit);
+      simMonthlyRevenueSub.textContent = "전환 단골 " + simFmtLoyal(loyal) + "명 × 월 " + freq + "회 × 객단가 " + simWon(price);
+      simMonthlyProfitSub.textContent = "반복 매출 − 재료 원가 " + simWon(monthlyMaterial) + " − 단골 혜택 " + simWon(monthlyBenefit);
       simGenTotal.textContent = gens + "대까지 · 합계 " + simNum(totalNew) + "명";
 
       var rowsHtml = "";
@@ -1619,18 +1865,55 @@
         rowsHtml += '<div class="sim-gen__row"><span>' + (k + 1) + '대</span><div class="sim-gen__bar" aria-hidden="true"><i style="width:' + Math.max(4, pct).toFixed(1) + '%"></i></div><b>' + simNum(counts[k]) + '명</b></div>';
       }
       simGenRows.innerHTML = rowsHtml;
+
+      /* 1대~10대 확장 도표: 상단 요약과 같은 계산식을 대별 누적으로 적용 (1회성 + 단골 전환 시 월간 반복) */
+      var rewardUnit = (rewardEvery > 0 && rewardAmt > 0) ? Math.floor(intro / rewardEvery) * rewardAmt : 0;
+      var scaleHtml = "";
+      var sCount = base;
+      var sCum = 0;
+      for (var s = 1; s <= 10; s++) {
+        sCount = sCount * intro;
+        sCum += sCount;
+        var sReferrers = base + (sCum - sCount);
+        var sRevenue = sCum * price;
+        var sMaterial = sRevenue * (costRate / 100);
+        var sBenefitTotal = (sCum * benefitUnit) + (sReferrers * rewardUnit);
+        var sNet = sRevenue - sMaterial - sBenefitTotal;
+        var sLoyal = sCum * (conv / 100);
+        var sMonthlyRev = sLoyal * freq * price;
+        var sMonthlyNet = sMonthlyRev - (sMonthlyRev * (costRate / 100)) - (sLoyal * freq * benefitUnit);
+        var sCls = s === gens ? ' class="is-in is-now"' : (s < gens ? ' class="is-in"' : "");
+        scaleHtml += '<tr' + sCls + ' data-gen="' + s + '">' +
+          '<th scope="row">' + s + '대</th>' +
+          '<td data-col="new" data-label="해당 대 신규" data-value="' + Math.round(sCount) + '"><span title="' + simNum(sCount) + '명">' + simFmtCount(sCount) + '</span></td>' +
+          '<td data-col="cum" data-label="누적 신규 손님" data-value="' + Math.round(sCum) + '"><span title="' + simNum(sCum) + '명">' + simFmtCount(sCum) + '</span></td>' +
+          '<td data-col="rev" data-label="누적 매출(1회)" data-value="' + Math.round(sRevenue) + '"><span title="' + simNum(sRevenue) + '원">' + simFmtMoney(sRevenue) + '</span></td>' +
+          '<td data-col="net" data-label="누적 순이익(1회)" data-value="' + Math.round(sNet) + '"><span title="' + simNum(sNet) + '원">' + simFmtMoney(sNet) + '</span></td>' +
+          '<td data-col="mrev" data-label="월 반복 매출" data-value="' + Math.round(sMonthlyRev) + '"><span title="' + simNum(sMonthlyRev) + '원">' + simFmtMoney(sMonthlyRev) + '</span></td>' +
+          '<td data-col="mnet" data-label="월 반복 순이익" data-value="' + Math.round(sMonthlyNet) + '"><span title="' + simNum(sMonthlyNet) + '원">' + simFmtMoney(sMonthlyNet) + '</span></td>' +
+        '</tr>';
+      }
+      simScaleRows.innerHTML = scaleHtml;
+      simScaleGens.textContent = gens + "대";
     };
 
     simBase.addEventListener("input", simUpdate);
     simIntro.addEventListener("input", simUpdate);
+    simConv.addEventListener("input", simUpdate);
     simRoot.addEventListener("change", function (e) {
-      if (e.target && (e.target.name === "simGen" || e.target.name === "simBenefit" || e.target.name === "simReward")) {
+      if (e.target && (e.target.name === "simGen" || e.target.name === "simBenefit" || e.target.name === "simReward" || e.target.name === "simFreq")) {
         simUpdate();
       }
     });
     for (var sb = 0; sb < simIntroBtns.length; sb++) {
       simIntroBtns[sb].addEventListener("click", function () {
         simIntro.value = this.getAttribute("data-intro");
+        simUpdate();
+      });
+    }
+    for (var cb = 0; cb < simConvBtns.length; cb++) {
+      simConvBtns[cb].addEventListener("click", function () {
+        simConv.value = this.getAttribute("data-conv");
         simUpdate();
       });
     }
