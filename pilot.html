@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>파일럿 통합 요청 보드 | 팬덤링크 · 빌더스튜디오랩</title>
+<meta name="description" content="팬덤링크 파일럿 5곳 사장님 전용 통합 요청 보드 — 공통 업데이트 공지, 개선·버그 접수, 가게명과 연락처 뒷4자리로 내 요청 처리 상태 조회.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ==========================================================================
+     팬덤링크 파일럿 통합 요청 보드 (pilot.html)
+     - 빌더스튜디오랩 · 팬덤링크 공통 토큰(라이트 톤 · 브랜드 퍼플 #6d5efc · 시안 #22d3ee · Pretendard)
+     - 파일럿 5곳 사장님 전용: 공통 업데이트 공지 / 요청 접수 / 내 요청 처리 상태 조회
+     - 다른 매장 상호·영업 고민·요청 내용은 이 페이지에 일절 표시하지 않습니다.
+     - 패치노트는 아래 #updates 섹션의 <ol class="patch-list"> 항목을 직접 고쳐 씁니다.
+     ========================================================================== */
+  :root{
+    --ink:#0b1020; --ink-2:#111834;
+    --paper:#ffffff; --paper-alt:#f5f6fb;
+    --line:#e5e8f2; --line-2:#d7dced;
+    --muted:#5c6479; --muted-2:#8e96ad;
+    --brand:#6d5efc; --brand-ink:#4b3cf0; --brand-2:#22d3ee; --teal:#0e7490;
+    --ok:#0f7b53; --ok-soft:#e6f6ef; --warn:#b45309; --danger:#c62828;
+    --gold:#c99a3f; --gold-soft:#fbf4e6;
+    --radius:22px; --radius-sm:15px; --maxw:1120px;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    --shadow-sm:0 1px 2px rgba(11,16,32,.05),0 6px 20px rgba(11,16,32,.06);
+    --shadow-md:0 18px 44px rgba(11,16,32,.10);
+    --launch-h:110px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:78px;scroll-padding-bottom:calc(var(--launch-h) + 24px)}
+  body{
+    margin:0;font-family:var(--font);font-size:16px;line-height:1.65;color:var(--ink);
+    background:var(--paper);word-break:keep-all;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(var(--launch-h) + 30px);
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.02em}
+  p{margin:0}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid #8a7bff;outline-offset:3px;border-radius:6px}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:300}
+  .skip:focus{left:0}
+
+  /* ── header ─────────────────────────────────────────────────────────── */
+  .site-header{
+    position:sticky;top:0;z-index:80;background:rgba(11,16,32,.92);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;min-width:0;text-decoration:none}
+  .brand__mark{display:inline-flex;width:34px;height:34px;border-radius:9px;overflow:hidden;box-shadow:0 6px 18px rgba(109,94,252,.42);flex:none}
+  .brand__mark picture,.brand__mark img{display:block;width:100%;height:100%}
+  .brand__text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand__text strong{font-size:15.5px;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+  .brand__text span{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#a8b0c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .header-chip{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+    background:rgba(109,94,252,.2);border:1px solid rgba(139,123,255,.44);
+    color:#e7ebf8;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none;
+  }
+  .header-chip__dot{width:6px;height:6px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+
+  /* ── hero ───────────────────────────────────────────────────────────── */
+  .hero{
+    position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(70% 100% at 92% 0%,rgba(109,94,252,.12) 0%,transparent 62%),
+      radial-gradient(55% 80% at 4% 8%,rgba(34,211,238,.12) 0%,transparent 62%),
+      linear-gradient(180deg,#f7f8fd 0%,#ffffff 100%);
+    padding:clamp(30px,4.8vw,54px) 0 clamp(30px,4vw,46px);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--brand-ink);
+  }
+  .eyebrow__dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+  .hero h1{font-size:clamp(29px,4.4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.16}
+  .grad{background:linear-gradient(100deg,#6d5efc 0%,#7d6dff 45%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero__lead{margin-top:14px;max-width:48em;font-size:clamp(14.5px,1.35vw,16.5px);color:var(--muted);line-height:1.7}
+  .hero__lead strong{color:var(--ink)}
+  .role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+  .role-card{
+    position:relative;min-width:0;padding:18px 18px 16px;border-radius:18px;border:1px solid var(--line);
+    background:#fff;box-shadow:var(--shadow-sm);
+  }
+  .role-card--active{border-color:#c9c2ff;background:linear-gradient(180deg,#faf9ff,#fff);box-shadow:0 14px 34px rgba(109,94,252,.12)}
+  .role-card__tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:linear-gradient(135deg,#4f46e5,#5b4bf0 45%,#0e7490);color:#fff}
+  .role-card__tag--gray{background:#eef0f6;color:var(--muted)}
+  .role-card h2{margin:9px 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+  .role-card p{font-size:13.5px;line-height:1.65;color:#3d465e}
+  .role-card code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f1f2f8;border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:#334155;overflow-wrap:anywhere}
+  .role-card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:12.5px;font-weight:700;color:var(--brand-ink)}
+  .role-card li::before{content:"✓ ";font-weight:800}
+  .privacy-banner{
+    display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:11px 14px;border-radius:13px;
+    background:#fff;border:1px solid var(--line);font-size:12.5px;line-height:1.6;color:#3d465e;
+  }
+  .privacy-banner strong{color:var(--ink)}
+
+  /* ── common section ─────────────────────────────────────────────────── */
+  .section{padding:clamp(38px,5vw,66px) 0}
+  .section--alt{background:var(--paper-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:760px;margin:0 auto clamp(20px,3vw,32px);text-align:center}
+  .sec-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--brand-ink);margin-bottom:8px}
+  .sec-head h2{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.03em}
+  .sec-head p{margin-top:10px;font-size:14.5px;color:var(--muted);line-height:1.65}
+
+  /* ── 1. 공통 업데이트 공지 (패치노트) ──────────────────────────────── */
+  .patch-list{list-style:none;margin:0 auto;padding:0;display:grid;gap:12px;max-width:900px}
+  .patch{
+    display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;padding:18px 20px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);
+  }
+  .patch__meta{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:7px 8px;font-size:12.5px}
+  .patch__ver{font-weight:800;color:var(--brand-ink);background:#eef2ff;padding:4px 9px;border-radius:8px;font-variant-numeric:tabular-nums}
+  .patch__date{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .patch__kind{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#eef0f6;color:#475569}
+  .patch__kind--new{background:#e2f6f0;color:#0f7b53}
+  .patch__kind--fix{background:var(--gold-soft);color:#946200}
+  .patch__kind--improve{background:#eef2ff;color:#4338ca}
+  .patch__body{min-width:0}
+  .patch__body h3{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+  .patch__body p{margin-top:5px;font-size:13.5px;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+  .patch-foot{max-width:900px;margin:14px auto 0;font-size:12.5px;color:var(--muted-2);text-align:center}
+
+  /* ── card / form ────────────────────────────────────────────────────── */
+  .card{
+    max-width:880px;margin:0 auto;padding:clamp(18px,3vw,28px);
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  }
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .field{display:block;min-width:0}
+  .field__label{display:block;margin:0 0 6px;font-size:13.5px;font-weight:800;color:#1e293b}
+  .req-star{color:var(--brand);font-weight:800;margin-left:2px}
+  .field input[type="text"],.field input[type="tel"],.field textarea{
+    display:block;width:100%;margin:0;padding:12px 13px;font:inherit;font-size:16px;line-height:1.5;
+    color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:12px;
+    appearance:none;-webkit-appearance:none;
+  }
+  .field textarea{min-height:120px;line-height:1.65;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:#94a3b8;opacity:1}
+  .field input:focus-visible,.field textarea:focus-visible{outline:3px solid rgba(109,94,252,.22);outline-offset:1px;border-color:var(--brand)}
+  .field.is-invalid input,.field.is-invalid textarea{border-color:var(--danger);background:#fffafa}
+  .err{display:none;margin:5px 0 0;font-size:12.5px;line-height:1.5;color:var(--danger);font-weight:600}
+  .field.is-invalid .err{display:block}
+  .hint{display:block;margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .counter{display:block;margin:4px 0 0;text-align:right;font-size:12px;color:var(--muted-2);font-variant-numeric:tabular-nums}
+  .form-row{margin-top:18px}
+  .chips{margin:0;padding:0;border:0;min-width:0}
+  .chips > legend{padding:0;margin:0 0 7px;font-size:13.5px;font-weight:800;color:#1e293b}
+  .chip-list{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative;display:inline-flex;cursor:pointer}
+  .chip input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .chip span{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;
+    border:1px solid #cbd5e1;background:#f8fafc;font-size:13.5px;font-weight:700;color:#334155;
+    transition:background .18s,border-color .18s,color .18s,box-shadow .18s;
+  }
+  .chip:hover span{border-color:#a5b4fc;background:#eef2ff;color:#1e1b4b}
+  .chip input:checked + span{background:linear-gradient(135deg,#4f46e5 0%,#5b4bf0 45%,#0e7490 100%);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(91,75,240,.28)}
+  .chip input:focus-visible + span{outline:3px solid #6d5efc;outline-offset:2px}
+
+  /* 캡처 첨부 */
+  .shot__row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .shot__pick{
+    position:relative;display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:9px 16px;
+    border:1.5px dashed #a5b4fc;border-radius:12px;background:#f5f3ff;color:var(--brand-ink);
+    font-size:13.5px;font-weight:800;cursor:pointer;
+  }
+  .shot__pick:hover{background:#ede9fe}
+  .shot__pick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .shot__pick:focus-within{outline:3px solid rgba(109,94,252,.35);outline-offset:2px}
+  .shot__state{font-size:12.5px;color:var(--muted)}
+  .shot__state[data-tone="err"]{color:var(--danger);font-weight:700}
+  .shot__state[data-tone="warn"]{color:var(--warn);font-weight:700}
+  .shot__preview{
+    display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px;min-width:0;
+    border:1px solid var(--line);border-radius:14px;background:#f8fafc;
+  }
+  .shot__thumb{width:86px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff;flex:none}
+  .shot__meta{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .shot__name{font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+  .shot__x{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:#fff;color:var(--muted);font-size:15px;font-weight:800;cursor:pointer}
+  .shot__x:hover{border-color:var(--danger);color:var(--danger)}
+
+  .hp{position:absolute !important;left:-9999px !important;width:1px !important;height:1px !important;opacity:0 !important;pointer-events:none !important}
+  .form-note{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;
+    border-radius:999px;border:1px solid transparent;font:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;
+    cursor:pointer;text-decoration:none;white-space:nowrap;
+    transition:transform .16s,box-shadow .16s,background .16s,border-color .16s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:disabled{opacity:.65;cursor:default;transform:none}
+  .btn--primary{color:#fff;background:linear-gradient(135deg,#6d5efc 0%,#7d6dff 40%,#22d3ee 100%);box-shadow:0 12px 30px rgba(109,94,252,.36)}
+  .btn--line{color:var(--ink);background:#fff;border-color:var(--line-2)}
+  .btn--lg{min-height:52px;padding:14px 26px;font-size:15.5px}
+  .status{min-height:20px;margin:10px 0 0;font-size:13px;font-weight:700;line-height:1.55;color:var(--muted)}
+  .status[data-state="err"]{color:var(--danger)}
+  .status[data-state="ok"]{color:var(--ok)}
+  .status[data-state="sending"],.status[data-state="loading"]{color:var(--brand-ink)}
+
+  .done-card{
+    display:flex;gap:14px;align-items:flex-start;max-width:880px;margin:16px auto 0;padding:18px 20px;
+    border-radius:18px;border:1px solid #b7ecd6;background:linear-gradient(180deg,#f2fbf7,#fff);box-shadow:var(--shadow-sm);
+  }
+  .done-card.is-warn{border-color:#f3d9a4;background:linear-gradient(180deg,#fffaf0,#fff)}
+  .done-card__check{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#0f9d78;color:#fff;font-size:18px;font-weight:800;flex:none}
+  .done-card.is-warn .done-card__check{background:var(--warn)}
+  .done-card__body{min-width:0}
+  .done-card h3{font-size:16.5px;font-weight:800}
+  .done-card__id{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted);vertical-align:middle}
+  .done-card__id b{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .done-card p{margin-top:6px;font-size:13.5px;line-height:1.65;color:#3d465e;overflow-wrap:anywhere}
+  .done-card__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .done-card .btn{min-height:44px;padding:10px 18px;font-size:13.5px}
+
+  /* ── 3. 내 요청 처리 상태 조회 ─────────────────────────────────────── */
+  .lookup-form{max-width:880px;margin:0 auto}
+  .lookup-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) auto;gap:12px;align-items:end}
+  .lookup-grid .btn{min-height:50px}
+  .lookup-result{margin-top:18px}
+  .lookup-empty{
+    padding:22px 18px;border:1px dashed #c7cbe0;border-radius:16px;background:#fafbfe;
+    text-align:center;font-size:13.5px;line-height:1.65;color:var(--muted);
+  }
+  .lookup-empty__icon{font-size:22px;line-height:1.3;margin-bottom:6px}
+  .lookup-empty strong{color:var(--ink);font-size:14px}
+  .lookup-empty p + p{margin-top:4px}
+  .lookup-empty a{color:var(--brand-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .lookup-summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:12px;font-size:13.5px;color:var(--muted)}
+  .lookup-summary strong{font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+  .lookup-summary b{color:var(--brand-ink)}
+  .lookup-summary span{font-size:12px;flex-basis:100%}
+  .req-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .req-item{min-width:0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;box-shadow:var(--shadow-sm)}
+  .req-item__top{display:flex;flex-wrap:wrap;align-items:center;gap:7px 9px;font-size:12px;color:var(--muted)}
+  .req-type{display:inline-flex;align-items:center;padding:4px 9px;border-radius:8px;background:#eef2ff;color:var(--brand-ink);font-weight:800}
+  .req-type[data-type="버그·오류"]{background:#feecec;color:#b42318}
+  .req-type[data-type="화면·문구 수정"]{background:#e6f6f8;color:#0e7490}
+  .req-type[data-type="기능 개선"]{background:#eef2ff;color:#4338ca}
+  .req-type[data-type="기타"]{background:#eef0f6;color:#475569}
+  .status-badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
+  .status-badge--received{background:#eef2ff;color:#4338ca}
+  .status-badge--review{background:var(--gold-soft);color:#946200}
+  .status-badge--done{background:var(--ok-soft);color:var(--ok)}
+  .req-meta b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:#334155}
+  .req-time{margin-left:auto;font-variant-numeric:tabular-nums}
+  .req-item__content{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+  .req-img{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px;min-width:0;border:1px solid var(--line);border-radius:12px;background:#f8fafc;font-size:12px;color:var(--muted)}
+  .req-img img{width:120px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none}
+  .req-img span{overflow-wrap:anywhere}
+  .flow{display:flex;align-items:flex-start;margin:14px 0 0;padding:0;list-style:none}
+  .flow__step{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;font-size:11.5px;font-weight:700;color:var(--muted-2);text-align:center;line-height:1.3}
+  .flow__step::before{content:"";position:absolute;top:11px;right:50%;width:100%;height:2px;background:var(--line);z-index:0}
+  .flow__step:first-child::before{display:none}
+  .flow__dot{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:11px;font-weight:800;color:var(--muted-2)}
+  .flow__step.is-done{color:var(--teal)}
+  .flow__step.is-done::before{background:var(--brand)}
+  .flow__step.is-done .flow__dot{border-color:var(--brand);background:var(--brand);color:#fff}
+  .flow__step.is-current{color:var(--brand-ink)}
+  .flow__step.is-current::before{background:var(--brand)}
+  .flow__step.is-current .flow__dot{border-color:var(--brand);background:#fff;color:var(--brand-ink);box-shadow:0 0 0 4px rgba(109,94,252,.16)}
+  .privacy-box{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:13px 15px;border-radius:14px;border:1px solid #dbe4f5;background:#f3f7ff;font-size:12.5px;line-height:1.65;color:#334155}
+  .privacy-box strong{color:#1e3a8a}
+  .privacy-box__icon{font-size:15px;line-height:1.4;flex:none}
+
+  /* ── footer ─────────────────────────────────────────────────────────── */
+  .site-footer{background:#080c18;color:#98a0b8;padding:30px 0 34px}
+  .site-footer__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
+  .site-footer__brand{display:flex;flex-direction:column;gap:3px}
+  .site-footer__brand strong{color:#fff;font-size:15px;letter-spacing:-.01em}
+  .site-footer__brand span{font-size:12.5px}
+  .site-footer nav{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px;font-weight:600}
+  .site-footer nav a:hover{color:#fff}
+  .site-footer__copy{width:100%;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.7}
+
+  /* ── 하단 고정 고지: 정식 론칭 시 파일럿 전환 조건 ────────────────── */
+  .launch-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:95;
+    background:rgba(11,16,32,.97);color:#e7ebf8;border-top:1px solid rgba(255,255,255,.1);
+    box-shadow:0 -12px 34px rgba(11,16,32,.24);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .launch-bar::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6d5efc,#8a7bff 45%,#22d3ee)}
+  .launch-bar__inner{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:11px 0 12px}
+  .launch-bar__title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;font-size:13px;white-space:nowrap}
+  .launch-bar__title strong{color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .launch-bar__title span{font-size:11.5px;color:#a8b0c8;font-weight:700}
+  .launch-bar__list{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;flex:1 1 420px;min-width:0;font-size:12.5px;line-height:1.5;color:#c3cbe4}
+  .launch-bar__list b{color:#fff;font-weight:800}
+  .launch-bar__list strong{color:#9fe8f5;font-weight:800}
+
+  @media (max-width:760px){
+    .role-grid{grid-template-columns:1fr}
+    .patch{grid-template-columns:1fr;gap:8px;padding:16px}
+    .form-grid{grid-template-columns:1fr}
+    .lookup-grid{grid-template-columns:1fr}
+    .lookup-grid .btn{width:100%}
+  }
+  @media (max-width:820px){
+    .launch-bar__inner{flex-direction:column;align-items:flex-start;gap:5px;padding:9px 0 10px}
+    .launch-bar__title{white-space:normal;font-size:12px}
+    .launch-bar__title strong{font-size:12.5px}
+    .launch-bar__title span{font-size:11px}
+    .launch-bar__list{flex-direction:column;gap:2px;flex:none;font-size:11.5px}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 16px}
+    .brand__text span{font-size:9px}
+    .header-chip{font-size:11px;padding:6px 9px}
+    .form-actions .btn{width:100%}
+    .done-card{flex-direction:column;gap:10px;padding:16px}
+    .done-card__actions .btn{width:100%}
+    .shot__pick{width:100%;justify-content:center}
+    .shot__preview{flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn,.chip span{transition:none}
+    .btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="fandomlink.html" aria-label="팬덤링크 소개 페이지">
+      <span class="brand__mark" aria-hidden="true">
+        <picture>
+          <source srcset="assets/logo-mark-128.webp" type="image/webp">
+          <img src="assets/logo-mark-128.png" alt="" width="36" height="36" decoding="async">
+        </picture>
+      </span>
+      <span class="brand__text">
+        <strong>팬덤링크</strong>
+        <span>FandomLink · 빌더스튜디오랩</span>
+      </span>
+    </a>
+    <span class="header-chip"><span class="header-chip__dot" aria-hidden="true"></span>파일럿 5곳 전용</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══════════ HERO · 역할 분리 안내 ══════════ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>FANDOMLINK PILOT · 통합 요청 보드</p>
+      <h1 id="heroTitle">파일럿 사장님<br><span class="grad">통합 요청 보드</span></h1>
+      <p class="hero__lead">
+        팬덤링크 <strong>파일럿 5곳 사장님 전용</strong> 공통 개선·버그 수렴 창구입니다.
+        여러 매장에서 같은 불편을 남겨 주시면 우선순위를 정해 <strong>공통 업데이트</strong>로 반영합니다.
+        요청 내용과 가게 정보는 다른 매장에 보이지 않습니다.
+      </p>
+
+      <div class="role-grid">
+        <article class="role-card role-card--active">
+          <span class="role-card__tag">파일럿 5곳 전용</span>
+          <h2>이 통합 요청 보드</h2>
+          <p>파일럿 참여 5곳 사장님이 <strong>공통 개선·버그</strong>를 한곳에 접수하고, 내 접수 건의 처리 상태를 확인합니다.</p>
+          <ul>
+            <li>공통 업데이트 공지(패치노트) 확인</li>
+            <li>요청 접수 → 내 요청 처리 상태 조회</li>
+          </ul>
+        </article>
+        <article class="role-card">
+          <span class="role-card__tag role-card__tag--gray">정식 계약 고객</span>
+          <h2>1:1 전용 요청 채널</h2>
+          <p>정식 계약 고객(<strong>10만 / 29만 / 59만</strong>)은 매장별 <strong>1:1 전용 요청 채널</strong>(<code>templates/request.html</code> 안내)로 따로 응대합니다. 이 보드는 파일럿 5곳 전용으로, 정식 계약 고객의 1:1 요청 채널과 분리되어 있습니다.</p>
+        </article>
+      </div>
+
+      <p class="privacy-banner">
+        <span aria-hidden="true">🔒</span>
+        <span><strong>비공개 보호</strong> — 다른 매장의 상호·영업 고민·요청 내용은 이 보드 어디에도 표시되지 않습니다. 조회는 가게명과 연락처 뒷4자리가 모두 일치하는 본인 매장 접수 건만 보여 줍니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════ 1. 공통 업데이트 공지 (패치노트) ══════════ -->
+  <section class="section" id="updates" aria-labelledby="updatesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">COMMON UPDATES</span>
+        <h2 id="updatesTitle">공통 업데이트 공지</h2>
+        <p>파일럿 참여 매장에 공통으로 반영한 개선·수정 사항입니다. 날짜·버전 순으로 정리합니다.</p>
+      </div>
+
+      <!-- 패치노트: 공통 반영분이 생기면 이 목록 맨 위에 항목을 추가하세요. -->
+      <ol class="patch-list">
+        <li class="patch">
+          <div class="patch__meta">
+            <span class="patch__ver">v1.0.0</span>
+            <time class="patch__date" datetime="2026-12-18">2026.12.18</time>
+            <span class="patch__kind patch__kind--new">오픈</span>
+          </div>
+          <div class="patch__body">
+            <h3>파일럿 통합 요청 보드 오픈</h3>
+            <p>공통 개선·버그를 한곳에 접수하고, 가게명 + 연락처 뒷4자리로 내 접수 건의 처리 상태(접수 → 검토 → 반영완료)를 확인할 수 있습니다. 다른 매장의 요청 내용은 표시되지 않습니다.</p>
+          </div>
+        </li>
+        <li class="patch">
+          <div class="patch__meta">
+            <span class="patch__ver">v0.9.1</span>
+            <time class="patch__date" datetime="2026-12-17">2026.12.17</time>
+            <span class="patch__kind patch__kind--improve">개선</span>
+          </div>
+          <div class="patch__body">
+            <h3>손님용 20초 사용법 영상 버튼 추가</h3>
+            <p>손님이 처음 화면을 열었을 때 바로 볼 수 있도록 [▶ 20초 사용법 영상 보기] 버튼과 영상 모달을 넣었습니다.</p>
+          </div>
+        </li>
+        <li class="patch">
+          <div class="patch__meta">
+            <span class="patch__ver">v0.9.0</span>
+            <time class="patch__date" datetime="2026-12-16">2026.12.16</time>
+            <span class="patch__kind patch__kind--improve">개선</span>
+          </div>
+          <div class="patch__body">
+            <h3>내 가게 이름으로 미리 보기</h3>
+            <p>가게 상호만 넣으면 내 가게 이름이 박힌 화면이 바로 열립니다. 상호를 바꿔 확인해 보실 수 있습니다.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="patch-foot">공통으로 반영된 개선 사항은 이곳에 날짜·버전과 함께 쌓입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 요청 접수 폼 ══════════ -->
+  <section class="section section--alt" id="request" aria-labelledby="requestTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">REQUEST</span>
+        <h2 id="requestTitle">요청 접수</h2>
+        <p>불편한 점이나 바라는 개선을 남겨 주세요. 같은 내용이 여러 매장에서 들어오면 공통 업데이트로 우선 반영합니다.</p>
+      </div>
+
+      <form class="card" id="pilotForm" novalidate>
+        <div class="form-grid">
+          <label class="field" id="f-shop" for="shopName">
+            <span class="field__label">가게명 <span class="req-star" aria-hidden="true">*</span></span>
+            <input type="text" id="shopName" name="shop" autocomplete="organization" maxlength="40" placeholder="예: 성수동로스터스">
+            <span class="err">가게명을 입력해 주세요.</span>
+          </label>
+          <label class="field" id="f-last4" for="last4">
+            <span class="field__label">연락처 뒷4자리 <span class="req-star" aria-hidden="true">*</span></span>
+            <input type="tel" id="last4" name="last4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="숫자 4자리 (예: 4821)">
+            <span class="err">연락처 뒷4자리(숫자 4자리)를 입력해 주세요.</span>
+            <span class="hint">가게명과 함께 본인 확인과 내 접수 건 조회에 씁니다. 다른 매장에는 보이지 않습니다.</span>
+          </label>
+        </div>
+
+        <fieldset class="chips form-row">
+          <legend>유형 <span class="req-star" aria-hidden="true">*</span></legend>
+          <div class="chip-list">
+            <label class="chip"><input type="radio" name="requestType" value="기능 개선" checked><span>기능 개선</span></label>
+            <label class="chip"><input type="radio" name="requestType" value="화면·문구 수정"><span>화면·문구 수정</span></label>
+            <label class="chip"><input type="radio" name="requestType" value="버그·오류"><span>버그·오류</span></label>
+            <label class="chip"><input type="radio" name="requestType" value="기타"><span>기타</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field form-row" id="f-content" for="requestContent">
+          <span class="field__label">내용 <span class="req-star" aria-hidden="true">*</span></span>
+          <textarea id="requestContent" name="content" maxlength="1000" rows="4" placeholder="어떤 화면에서 무엇이 불편한지, 어떻게 바뀌었으면 하는지 적어 주세요. (예: 예약 완료 화면에서 뒤로 가기 버튼이 안 보여요)"></textarea>
+          <span class="counter" id="contentCounter" aria-hidden="true">0 / 1000</span>
+          <span class="err">요청 내용을 5자 이상 적어 주세요.</span>
+        </label>
+
+        <div class="form-row">
+          <span class="field__label" id="captureLabel">캡처 첨부 <span class="hint" style="display:inline;font-weight:600;margin-left:4px">(선택 · 이미지 1장)</span></span>
+          <div class="shot__row" aria-labelledby="captureLabel">
+            <label class="shot__pick">
+              <input type="file" id="capture" accept="image/*" aria-label="캡처 이미지 파일 선택">
+              <span aria-hidden="true">📷</span><span>캡처 이미지 첨부</span>
+            </label>
+            <span class="shot__state" id="shotState" role="status" aria-live="polite"></span>
+          </div>
+          <div class="shot__preview" id="shotPreview" hidden>
+            <img class="shot__thumb" id="shotThumb" alt="첨부한 캡처 미리보기">
+            <span class="shot__meta">
+              <span class="shot__name" id="shotName"></span>
+              <span class="shot__size" id="shotSize"></span>
+            </span>
+            <button type="button" class="shot__x" id="captureRemove" aria-label="첨부한 이미지 빼기">✕</button>
+          </div>
+          <span class="hint">이미지 파일(JPG · PNG · WEBP) 1장, 25MB 이하. 고른 사진은 브라우저에서 자동으로 긴 변 1200px 이내 · JPEG로 줄여 <strong>한 장 200KB 안팎</strong>으로 보냅니다.</span>
+        </div>
+
+        <input type="text" class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p class="form-note">입력하신 정보는 파일럿 요청 접수·상태 조회 응대에만 사용하며, 다른 매장에 공개되지 않습니다.</p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">요청 접수하기</button>
+        </div>
+        <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="done-card" id="doneCard" hidden aria-live="polite" aria-labelledby="doneTitle">
+        <span class="done-card__check" aria-hidden="true">✓</span>
+        <div class="done-card__body">
+          <h3 id="doneTitle">접수되었습니다 <span class="done-card__id">접수번호 <b id="doneSid">-</b></span></h3>
+          <p id="doneMsg"></p>
+          <div class="done-card__actions">
+            <button type="button" class="btn btn--primary" id="checkMineBtn">내 접수 상태 확인하기 <span aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn--line" id="retryBtn" hidden>다시 전송</button>
+            <button type="button" class="btn btn--line" id="againBtn">새 요청 작성</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 내 요청 처리 상태 조회 ══════════ -->
+  <section class="section" id="status" aria-labelledby="statusTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-eyebrow">MY REQUESTS</span>
+        <h2 id="statusTitle">내 요청 처리 상태 조회</h2>
+        <p>가게명과 연락처 뒷4자리를 입력하면, <strong>본인 매장으로 접수된 요청만</strong> 접수 → 검토 → 반영완료 3단계 상태로 보여 드립니다.</p>
+      </div>
+
+      <form class="card lookup-form" id="lookupForm" novalidate>
+        <div class="lookup-grid">
+          <label class="field" id="lf-shop" for="lookupShop">
+            <span class="field__label">가게명 <span class="req-star" aria-hidden="true">*</span></span>
+            <input type="text" id="lookupShop" name="lookupShop" autocomplete="organization" maxlength="40" placeholder="접수할 때 적은 가게명">
+            <span class="err">가게명을 입력해 주세요.</span>
+          </label>
+          <label class="field" id="lf-last4" for="lookupLast4">
+            <span class="field__label">연락처 뒷4자리 <span class="req-star" aria-hidden="true">*</span></span>
+            <input type="tel" id="lookupLast4" name="lookupLast4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="숫자 4자리">
+            <span class="err">숫자 4자리를 입력해 주세요.</span>
+          </label>
+          <button type="submit" class="btn btn--primary" id="lookupBtn">내 접수 건 조회</button>
+        </div>
+        <p class="status" id="lookupStatus" role="status" aria-live="polite"></p>
+
+        <div class="lookup-result" id="lookupResult" aria-live="polite">
+          <div class="lookup-empty" data-state="empty">
+            <p class="lookup-empty__icon" aria-hidden="true">🔎</p>
+            <p><strong>아직 조회한 내역이 없습니다.</strong></p>
+            <p>위 <a href="#request">요청 접수</a>에서 테스트로 한 건 접수한 뒤, 같은 <b>가게명</b>과 <b>연락처 뒷4자리</b>로 조회해 보세요. 방금 접수한 건이 바로 이 목록에 나타납니다.</p>
+          </div>
+        </div>
+
+        <div class="privacy-box">
+          <span class="privacy-box__icon" aria-hidden="true">🔒</span>
+          <span><strong>비공개 조회 원칙</strong> — 가게명과 연락처 뒷4자리가 <strong>모두 일치하는 내 매장 접수 건만</strong> 화면에 표시됩니다. 조건이 하나라도 다르면 ‘일치하는 접수 내역이 없습니다’만 표시하며, 다른 매장의 상호·영업 고민·요청 내용은 이 페이지 어디에도 나타나지 않습니다.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>팬덤링크 · 빌더스튜디오랩</strong>
+      <span>FandomLink 파일럿 5곳 전용 통합 요청 보드</span>
+    </div>
+    <nav aria-label="바닥글 메뉴">
+      <a href="fandomlink.html">팬덤링크 소개</a>
+      <a href="#updates">공통 업데이트</a>
+      <a href="#request">요청 접수</a>
+      <a href="#status">내 요청 조회</a>
+    </nav>
+    <p class="site-footer__copy">
+      © <span id="year">2026</span> 빌더스튜디오랩. 이 페이지는 파일럿 참여 매장 전용 안내 페이지이며, 다른 매장의 상호·영업 고민·요청 내용은 표시되지 않습니다.
+    </p>
+  </div>
+</footer>
+
+<!-- ══════════ 하단 고정 고지: 정식 론칭 시 파일럿 전환 조건 ══════════ -->
+<aside class="launch-bar" id="launchBar" role="note" aria-label="정식 론칭 시 파일럿 전환 조건">
+  <div class="wrap launch-bar__inner">
+    <p class="launch-bar__title">
+      <span aria-hidden="true">📌</span>
+      <strong>정식 론칭 시 파일럿 전환 조건</strong>
+      <span>파일럿 기간 30일 운영 후</span>
+    </p>
+    <ul class="launch-bar__list">
+      <li><b>① 계속 이용</b> — 계속 이용을 원하시면 파일럿 참여 매장 전용 <strong>50% 특별 할인가</strong>로 정식 전환</li>
+      <li><b>② 전환 안 함</b> — 전환을 원치 않으시면 그때까지 모인 <strong>단골 DB(CSV) 100% 이관</strong> 후 추가 비용 없이 종료</li>
+    </ul>
+  </div>
+</aside>
+
+<script>
+/* =========================================================================
+   [설정] 배포할 때 이 블록만 고치면 됩니다.
+   -------------------------------------------------------------------------
+   webhookUrl  : 접수 웹훅 주소. 기본값은 빌더스튜디오랩 상담 폼·templates/request.html
+                 이 이미 쓰고 있는 공개 Apps Script 주소(bsl-consult-form)입니다.
+                 - POST · Content-Type: text/plain;charset=utf-8 · 본문 JSON 문자열
+                 - cors 로 먼저 보내고 응답을 못 읽으면 같은 sid 로 no-cors 한 번 더
+                 - 응답 {"ok": false} 면 실패 처리 (templates/request.html 과 같은 규격)
+                 비우거나 http(s)가 아니면 시트로 보내지 않고 이 브라우저(localStorage)에만
+                 데모로 저장합니다.
+   statusUrl   : (선택) 가게명 + 연락처 뒷4자리로 "본인 매장 접수 건만" 돌려주는 조회 주소.
+                 예: https://script.google.com/macros/s/…/exec?action=pilot_status&shop=…&last4=…
+                 응답(JSON) 예: { "ok": true, "items": [{ sid, shop, last4, type, content,
+                                 status, createdAt, imageName, imageDataUrl }] }
+                 ★ 서버에서 반드시 shop + last4 가 모두 일치하는 행만 돌려줘야 합니다.
+                   전체 목록을 내려주고 화면에서 거르는 방식은 쓰지 마세요.
+                 비워 두면 이 브라우저에 저장된 본인 매장 접수 건만 조회합니다.
+   -------------------------------------------------------------------------
+   페이지에서 값을 바꾸고 싶으면 이 스크립트보다 먼저
+     window.PILOT_CONFIG = { webhookUrl: "…", statusUrl: "…" };
+   를 두면 그 값이 덮어씁니다.
+   ※ API 키·토큰 같은 비밀 값은 넣지 않습니다. 공개 Pages 에 그대로 올라가는 파일입니다.
+   ========================================================================= */
+var CONFIG = Object.assign({
+  webhookUrl: "https://script.google.com/macros/s/AKfycbwgVc_1su78VtToJaSlklBRM04ZcsIUftq6K_cLYjlFWM8D8hI0Isw4N9wCqSqu_ls5Gg/exec",
+  statusUrl: "",
+  sheetType: "파일럿 통합 요청",
+  source: "pilot_board",
+  medium: "pilot_request_board",
+  campaign: "fandomlink_pilot",
+  storageKey: "fl_pilot_board_requests_v1",
+  maxLocal: 20,
+  imgMax: 1200,
+  imgQuality: 0.75,
+  imgTargetKB: 200
+}, (typeof window !== "undefined" && window.PILOT_CONFIG) || {});
+
+(function () {
+  "use strict";
+
+  var MAX_IDEA = 1000;
+  var STATUSES = ["접수", "검토", "반영완료"];
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var form = $("pilotForm");
+  var shopInput = $("shopName");
+  var last4Input = $("last4");
+  var contentInput = $("requestContent");
+  var contentCounter = $("contentCounter");
+  var submitBtn = $("submitBtn");
+  var formStatus = $("formStatus");
+  var doneCard = $("doneCard");
+  var doneSid = $("doneSid");
+  var doneMsg = $("doneMsg");
+  var checkMineBtn = $("checkMineBtn");
+  var retryBtn = $("retryBtn");
+  var againBtn = $("againBtn");
+
+  var lookupForm = $("lookupForm");
+  var lookupShop = $("lookupShop");
+  var lookupLast4 = $("lookupLast4");
+  var lookupStatus = $("lookupStatus");
+  var lookupResult = $("lookupResult");
+
+  var busy = false;
+  var lastSubmitAt = 0;
+  var lastRec = null;
+  var lookupSeq = 0;
+
+  /* ── 공통 유틸 ─────────────────────────────────────────────────────── */
+  function setStatus(state, message) {
+    formStatus.setAttribute("data-state", state || "");
+    formStatus.textContent = message || "";
+  }
+  function setLookupStatus(state, message) {
+    lookupStatus.setAttribute("data-state", state || "");
+    lookupStatus.textContent = message || "";
+  }
+  function mark(box, invalid) {
+    if (box) box.classList.toggle("is-invalid", !!invalid);
+  }
+  function shopKey(v) {
+    return String(v == null ? "" : v).replace(/\s+/g, "").toLowerCase();
+  }
+  function isLast4(v) {
+    return /^\d{4}$/.test(String(v == null ? "" : v).trim());
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) +
+           " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function makeSid() {
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function currentType() {
+    var el = document.querySelector('input[name="requestType"]:checked');
+    return el ? el.value : "";
+  }
+  function normStatus(s) {
+    var v = String(s == null ? "" : s).trim();
+    if (v === "반영완료" || v === "반영 완료" || v === "완료") return "반영완료";
+    if (v === "검토" || v === "검토중" || v === "검토 중") return "검토";
+    return "접수";
+  }
+
+  /* ── localStorage: 이 브라우저에 저장된 내 매장 접수 건 ─────────────── */
+  /* 이 페이지는 전체 접수 목록을 불러오지 않습니다. 저장소에는 이 브라우저에서
+     접수한 기록만 있고, 조회할 때도 가게명(shopKey) + 뒷4자리가 모두 같은 것만
+     골라 화면에 그립니다. 다른 매장 상호·요청은 구조적으로 표시될 수 없습니다. */
+  function readLocal() {
+    try {
+      var raw = window.localStorage.getItem(CONFIG.storageKey);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function writeLocal(arr) {
+    try {
+      window.localStorage.setItem(CONFIG.storageKey, JSON.stringify(arr));
+      return true;
+    } catch (e) {
+      /* 용량 초과 시 첨부 이미지만 빼고 저장 */
+      try {
+        var light = arr.map(function (r) {
+          var c = Object.assign({}, r);
+          c.imageDataUrl = "";
+          c.imageOmitted = true;
+          return c;
+        });
+        window.localStorage.setItem(CONFIG.storageKey, JSON.stringify(light));
+        return true;
+      } catch (e2) { return false; }
+    }
+  }
+  function saveLocal(rec) {
+    var arr = readLocal();
+    var idx = -1;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] && arr[i].sid === rec.sid) { idx = i; break; }
+    }
+    if (idx >= 0) arr[idx] = rec; else arr.push(rec);
+    var cap = Math.max(1, parseInt(CONFIG.maxLocal, 10) || 20);
+    if (arr.length > cap) arr = arr.slice(arr.length - cap);
+    return writeLocal(arr);
+  }
+
+  /* ── 캡처 이미지: 브라우저에서 줄이기 (긴 변 1200px · JPEG 0.75 · 200KB 안팎) ── */
+  var IMG_MAX = Math.max(240, parseInt(CONFIG.imgMax, 10) || 1200);
+  var IMG_QUALITY = Math.min(0.95, Math.max(0.4, parseFloat(CONFIG.imgQuality) || 0.75));
+  var IMG_TARGET = Math.max(40, parseInt(CONFIG.imgTargetKB, 10) || 200) * 1024;
+
+  var captureInput = $("capture");
+  var shotState = $("shotState");
+  var shotPreview = $("shotPreview");
+  var shotThumb = $("shotThumb");
+  var shotName = $("shotName");
+  var shotSize = $("shotSize");
+  var captureRemove = $("captureRemove");
+  var shot = null;
+  var shotToken = 0;
+  var pendingShots = 0;
+
+  function sizeText(bytes) {
+    var n = Math.max(0, bytes || 0);
+    return n >= 1024 * 1024 ? (n / (1024 * 1024)).toFixed(1) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB";
+  }
+  function dataUrlBytes(url) {
+    var s = String(url || "");
+    var at = s.indexOf(",");
+    if (at < 0) return 0;
+    var b64 = s.slice(at + 1);
+    var pad = b64.slice(-2) === "==" ? 2 : b64.slice(-1) === "=" ? 1 : 0;
+    return Math.max(0, Math.floor(b64.length * 3 / 4) - pad);
+  }
+  function readAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.onerror = function () { reject(new Error("read")); };
+      reader.readAsDataURL(file);
+    });
+  }
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error("decode")); };
+      img.src = src;
+    });
+  }
+  function drawJpeg(img, maxSide, quality) {
+    var w = img.naturalWidth || img.width || 0;
+    var h = img.naturalHeight || img.height || 0;
+    if (!w || !h) throw new Error("decode");
+    var scale = Math.min(1, maxSide / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement("canvas");
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return { url: canvas.toDataURL("image/jpeg", quality), width: cw, height: ch };
+  }
+  function compressImage(file) {
+    return readAsDataUrl(file).then(function (src) {
+      return loadImage(src).then(function (img) {
+        var out = drawJpeg(img, IMG_MAX, IMG_QUALITY);
+        var quality = IMG_QUALITY;
+        var maxSide = IMG_MAX;
+        var tries = 0;
+        while (dataUrlBytes(out.url) > IMG_TARGET && tries < 3) {
+          tries += 1;
+          quality = Math.max(0.45, quality - 0.1);
+          maxSide = Math.max(480, Math.round(maxSide * 0.85));
+          out = drawJpeg(img, maxSide, quality);
+        }
+        var bytes = dataUrlBytes(out.url);
+        return {
+          name: String(file.name || "capture.jpg").slice(0, 120),
+          dataUrl: out.url,
+          bytes: bytes,
+          width: out.width,
+          height: out.height,
+          over: bytes > IMG_TARGET
+        };
+      });
+    });
+  }
+
+  function setShotState(text, tone) {
+    shotState.textContent = text || "";
+    if (tone) shotState.setAttribute("data-tone", tone);
+    else shotState.removeAttribute("data-tone");
+  }
+  function clearShot() {
+    shotToken += 1;
+    shot = null;
+    shotPreview.hidden = true;
+    shotThumb.removeAttribute("src");
+    shotName.textContent = "";
+    shotSize.textContent = "";
+    try { captureInput.value = ""; } catch (e) {}
+    setShotState("", "");
+  }
+  function rejectFile(message) {
+    try { captureInput.value = ""; } catch (e) {}
+    setShotState(shot ? message + " (올린 사진은 그대로 둡니다)" : message, "err");
+  }
+  function attachShot(file) {
+    if (!file) return;
+    if (!/^image\//i.test(String(file.type || ""))) {
+      rejectFile("이미지 파일만 첨부할 수 있습니다 (JPG · PNG · WEBP).");
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      rejectFile("사진이 너무 큽니다(25MB 이하). 캡처로 다시 올려 주세요.");
+      return;
+    }
+    shotToken += 1;
+    var token = shotToken;
+    pendingShots += 1;
+    setShotState("사진을 줄이는 중…", "");
+    compressImage(file).then(function (res) {
+      if (token !== shotToken) return;
+      shot = res;
+      shotThumb.src = res.dataUrl;
+      shotThumb.alt = res.name + " 미리보기";
+      shotPreview.hidden = false;
+      shotName.textContent = res.name;
+      shotSize.textContent = " · " + sizeText(res.bytes) + " · " + res.width + "×" + res.height;
+      if (res.over) setShotState("한 장 목표(200KB)를 넘습니다 — 잘라서 다시 올리면 더 가벼워집니다.", "warn");
+      else setShotState("자동 압축 완료 · 빼려면 ✕", "");
+    }).catch(function () {
+      if (token !== shotToken) return;
+      rejectFile("사진을 줄이지 못했습니다. JPG·PNG로 저장해 다시 올려 주세요.");
+    }).then(function () {
+      pendingShots = Math.max(0, pendingShots - 1);
+    });
+  }
+  captureInput.addEventListener("change", function () {
+    var file = captureInput.files && captureInput.files[0];
+    if (file) attachShot(file);
+  });
+  captureRemove.addEventListener("click", function () {
+    clearShot();
+    setStatus("", "");
+  });
+
+  /* ── 입력 보조 ─────────────────────────────────────────────────────── */
+  function digitsOnly(el) {
+    el.addEventListener("input", function () {
+      var v = String(el.value || "").replace(/\D/g, "").slice(0, 4);
+      if (v !== el.value) el.value = v;
+      var box = el.closest(".field");
+      if (box) box.classList.remove("is-invalid");
+    });
+  }
+  digitsOnly(last4Input);
+  digitsOnly(lookupLast4);
+
+  ["shopName", "lookupShop"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", function () {
+      var box = el.closest(".field");
+      if (box) box.classList.remove("is-invalid");
+    });
+  });
+
+  contentInput.addEventListener("input", function () {
+    contentCounter.textContent = contentInput.value.length + " / 1000";
+    mark($("f-content"), false);
+  });
+
+  /* ── 웹훅 payload (templates/request.html · bsl-consult-form 호환) ──── */
+  function buildIdea(rec) {
+    var text = "[" + CONFIG.sheetType + "] " + rec.shop + " · " + rec.type +
+      "\n접수ID: " + rec.sid +
+      "\n가게명: " + rec.shop + " / 연락처 뒷4자리: " + rec.last4 +
+      "\n유형: " + rec.type +
+      "\n내용:\n" + rec.content +
+      (rec.imageName ? "\n[첨부: " + rec.imageName + "]" : "");
+    if (text.length > MAX_IDEA) text = text.slice(0, MAX_IDEA - 1) + "…";
+    return text;
+  }
+  function buildPayload(rec) {
+    var honey = "";
+    try { honey = form.elements.website ? String(form.elements.website.value || "") : ""; } catch (e) {}
+    return {
+      /* 기존 상담 Apps Script(bsl-consult-form)가 받는 필드 — 시트 칸과 1:1 */
+      sid: rec.sid,                                              /* 접수ID */
+      name: rec.shop,                                            /* 성함/업체명 ← 가게명 */
+      contact: "뒷4자리 " + rec.last4,                            /* 연락처 ← 뒷4자리만 수집 */
+      channel: "파일럿 보드",                                     /* 희망 연락 방식 */
+      product: CONFIG.sheetType + " · " + rec.shop + " · " + rec.type, /* 희망 상품 = 구분값 */
+      idea: buildIdea(rec),                                      /* 내용 */
+      utm_source: CONFIG.source,                                 /* pilot_board */
+      utm_medium: CONFIG.medium,                                 /* pilot_request_board */
+      utm_campaign: CONFIG.campaign,                             /* fandomlink_pilot */
+      page: location.origin + location.pathname,
+      referrer: document.referrer || "",
+      items: [{
+        location: "(파일럿 공통 요청)",
+        detail: rec.content,
+        urgency: rec.type === "버그·오류" ? "긴급" : "일반",
+        imageName: rec.imageName || "",
+        imageDataUrl: rec.imageDataUrl || "",
+        type: rec.type
+      }],
+      /* 위젯·템플릿이 함께 보내는 보조 필드 (시트에 없는 칸은 무시됩니다) */
+      kind: "pilot_request",
+      inquiryType: CONFIG.sheetType,
+      source: CONFIG.source,
+      website: honey,
+      /* 구조화 필드 — 시트 스크립트에서 새 칸·자동 분류에 쓸 수 있게 함께 보냅니다 */
+      shop: rec.shop,
+      last4: rec.last4,
+      requestType: rec.type,
+      content: rec.content,
+      imageName: rec.imageName || "",
+      imageDataUrl: rec.imageDataUrl || ""
+    };
+  }
+
+  /* ── 전송: cors → 실패하면 no-cors 로 한 번 더 (templates/request.html 과 동일) ── */
+  function post(url, body) {
+    var headers = { "Content-Type": "text/plain;charset=utf-8" };
+    function retry() {
+      if (!window.fetch) return Promise.reject(new Error("network"));
+      return window.fetch(url, {
+        method: "POST", mode: "no-cors", redirect: "follow", cache: "no-store",
+        headers: headers, body: body
+      }).then(function () { return { ok: true, unverified: true }; });
+    }
+    return window.fetch(url, {
+      method: "POST", mode: "cors", redirect: "follow", cache: "no-store",
+      headers: headers, body: body
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }).then(function (text) {
+      var data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (data && data.ok === false) {
+        var err = new Error("rejected");
+        err.rejected = true;
+        throw err;
+      }
+      return { ok: true };
+    }).catch(function (err) {
+      if (err && err.rejected) throw err;
+      return retry();
+    });
+  }
+
+  /* ── 접수 완료 UI ──────────────────────────────────────────────────── */
+  function showDone(rec, mode) {
+    busy = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "요청 접수하기";
+    retryBtn.disabled = false;
+    doneCard.hidden = false;
+    doneCard.classList.toggle("is-warn", mode === "local" || mode === "fallback");
+    doneSid.textContent = rec.sid || "-";
+    var msg;
+    if (mode === "webhook") {
+      msg = "요청이 접수되었습니다. 시트로 전송되었고 이 브라우저에도 저장되어, 아래 ‘내 접수 상태 확인하기’에서 바로 처리 상태를 볼 수 있습니다.";
+    } else if (mode === "webhook-unverified") {
+      msg = "요청을 보냈습니다. 회선 문제로 접수 확인 응답은 받지 못했지만 요청은 전송되었고 이 브라우저에도 저장되어 아래에서 상태를 확인할 수 있습니다.";
+    } else if (mode === "local") {
+      msg = "시트 웹훅 주소가 설정되지 않아 이 브라우저에 데모로 저장했습니다. 설정이 완료되면 실제 시트로 접수됩니다. 아래 ‘내 접수 상태 확인하기’로 바로 조회해 보세요.";
+    } else if (mode === "fallback") {
+      msg = "시트 전송이 확인되지 않아 이 브라우저에는 저장했습니다. 잠시 뒤 [다시 전송]을 누르거나 관리자에게 알려 주세요. 아래 ‘내 접수 상태 확인하기’로 조회는 바로 됩니다.";
+    } else {
+      msg = "요청이 접수되었습니다.";
+    }
+    doneMsg.textContent = msg;
+    retryBtn.hidden = mode !== "fallback";
+
+    if (rec.sid !== "(미접수)") {
+      /* 다음 요청을 위해 내용·유형·이미지만 비우고, 가게명·뒷4자리는 남겨 둡니다 */
+      contentInput.value = "";
+      contentCounter.textContent = "0 / 1000";
+      clearShot();
+      var firstType = document.querySelector('input[name="requestType"]');
+      if (firstType) firstType.checked = true;
+      mark($("f-content"), false);
+      mark($("f-shop"), false);
+      mark($("f-last4"), false);
+    }
+    try { doneCard.scrollIntoView({ block: "center" }); } catch (e) {}
+  }
+
+  function sendToWebhook(rec) {
+    var url = String(CONFIG.webhookUrl || "").trim();
+    if (!/^https?:\/\//.test(url)) {
+      rec.delivery = "local";
+      saveLocal(rec);
+      setStatus("ok", "이 브라우저에 데모로 저장되었습니다.");
+      showDone(rec, "local");
+      return;
+    }
+    busy = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "보내는 중…";
+    retryBtn.disabled = true;
+    setStatus("sending", "보내는 중입니다… (5초 안에 끝나요)");
+    post(url, JSON.stringify(buildPayload(rec))).then(function (result) {
+      rec.delivery = result && result.unverified ? "webhook-unverified" : "webhook";
+      saveLocal(rec);
+      setStatus("ok", "접수되었습니다.");
+      showDone(rec, rec.delivery);
+    }).catch(function () {
+      rec.delivery = "local-fallback";
+      saveLocal(rec);
+      setStatus("err", "시트 전송이 확인되지 않았습니다.");
+      showDone(rec, "fallback");
+    });
+  }
+
+  /* ── 접수 폼 검증·제출 ─────────────────────────────────────────────── */
+  function validateRequest() {
+    var ok = true;
+    var firstBad = null;
+
+    if (!shopInput.value.trim()) {
+      mark($("f-shop"), true); ok = false; firstBad = firstBad || shopInput;
+    } else mark($("f-shop"), false);
+
+    if (!isLast4(last4Input.value.trim())) {
+      mark($("f-last4"), true); ok = false; firstBad = firstBad || last4Input;
+    } else mark($("f-last4"), false);
+
+    if (contentInput.value.trim().length < 5) {
+      mark($("f-content"), true); ok = false; firstBad = firstBad || contentInput;
+    } else mark($("f-content"), false);
+
+    if (!ok) {
+      setStatus("err", "표시된 항목을 확인해 주세요.");
+      if (firstBad) {
+        try {
+          firstBad.scrollIntoView({ block: "center" });
+          firstBad.focus({ preventScroll: true });
+        } catch (e) {}
+      }
+    }
+    return ok;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (busy) return;
+
+    if (pendingShots > 0) {
+      setStatus("err", "사진을 줄이는 중입니다. 1~2초 뒤 다시 눌러 주세요.");
+      return;
+    }
+
+    var now = Date.now();
+    if (lastSubmitAt && now - lastSubmitAt < 8000) {
+      setStatus("err", "방금 접수되었습니다. 잠시 뒤 다시 시도해 주세요.");
+      return;
+    }
+
+    if (!validateRequest()) return;
+
+    /* 허니팟: 사람이 채우지 않는 칸이 채워지면 조용히 끝냅니다. */
+    var honey = "";
+    try { honey = form.elements.website ? String(form.elements.website.value || "").trim() : ""; } catch (e) {}
+    if (honey) {
+      lastSubmitAt = Date.now();
+      setStatus("ok", "접수되었습니다.");
+      showDone({ sid: "(미접수)" }, "bot");
+      return;
+    }
+
+    var type = currentType() || "기타";
+    var rec = {
+      sid: makeSid(),
+      shop: shopInput.value.trim().slice(0, 40),
+      shopKey: shopKey(shopInput.value),
+      last4: last4Input.value.trim(),
+      type: type,
+      content: contentInput.value.trim(),
+      imageName: shot ? shot.name : "",
+      imageDataUrl: shot ? shot.dataUrl : "",
+      imageSize: shot ? sizeText(shot.bytes) + " · " + shot.width + "×" + shot.height : "",
+      status: "접수",                 /* 접수 → 검토 → 반영완료 */
+      createdAt: new Date().toISOString(),
+      delivery: "pending"
+    };
+
+    lastSubmitAt = Date.now();
+    lastRec = rec;
+    saveLocal(rec);                    /* 먼저 이 브라우저에 저장 → 조회에 바로 반영 */
+    setStatus("", "");
+    sendToWebhook(rec);
+  });
+
+  retryBtn.addEventListener("click", function () {
+    if (!lastRec || busy) return;
+    sendToWebhook(lastRec);
+  });
+
+  againBtn.addEventListener("click", function () {
+    doneCard.hidden = true;
+    setStatus("", "");
+    try { contentInput.focus(); } catch (e) {}
+  });
+
+  checkMineBtn.addEventListener("click", function () {
+    if (!lastRec) return;
+    lookupShop.value = lastRec.shop;
+    lookupLast4.value = lastRec.last4;
+    mark($("lf-shop"), false);
+    mark($("lf-last4"), false);
+    var sec = $("status");
+    try { if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: "start" }); } catch (e) {}
+    runLookup();
+  });
+
+  /* ── 내 요청 처리 상태 조회 ───────────────────────────────────────── */
+  /* 비공개 원칙:
+     - 이 브라우저 저장소에서도 shopKey + last4 가 모두 같은 기록만 고릅니다.
+     - statusUrl 이 있으면 서버가 shop + last4 로 걸러 준 결과만 받습니다(전체 목록 금지).
+       혹시라도 섞여 오면 화면에 그리기 전에 한 번 더 같은 조건으로 거릅니다.
+     - 일치하지 않으면 '내역 없음'만 표시하고, 매장 존재 여부조차 구분해 주지 않습니다. */
+  function renderLookup(shop, last4, items) {
+    if (!items.length) {
+      lookupResult.innerHTML =
+        '<div class="lookup-empty" data-state="none">' +
+        '<p class="lookup-empty__icon" aria-hidden="true">🔒</p>' +
+        '<p><strong>일치하는 접수 내역이 없습니다.</strong></p>' +
+        '<p>가게명과 연락처 뒷4자리를 다시 확인해 주세요. 다른 매장의 접수 건은 표시되지 않습니다.</p>' +
+        '</div>';
+      return;
+    }
+
+    var rows = items.slice().sort(function (a, b) {
+      return String(b && b.createdAt || "").localeCompare(String(a && a.createdAt || ""));
+    });
+
+    var html = '<div class="lookup-summary"><strong>「' + esc(shop) + '」</strong> 내 매장 접수 건 <b>' + rows.length + '건</b>' +
+      '<span>가게명 + 연락처 뒷4자리가 모두 일치하는 내 매장 접수 건만 표시합니다.</span></div><ul class="req-list">';
+
+    rows.forEach(function (r) {
+      var st = normStatus(r.status);
+      var si = STATUSES.indexOf(st);
+      var flow = '<ol class="flow" aria-label="처리 단계: 접수 → 검토 → 반영완료">' + STATUSES.map(function (name, i) {
+        var done = i < si || st === "반영완료";
+        var cur = i === si && st !== "반영완료";
+        var cls = done ? "is-done" : cur ? "is-current" : "";
+        var ariaCur = i === si ? ' aria-current="step"' : "";
+        var markTxt = done ? "✓" : String(i + 1);
+        return '<li class="flow__step ' + cls + '"' + ariaCur + '>' +
+          '<span class="flow__dot" aria-hidden="true">' + markTxt + '</span><span>' + name + '</span></li>';
+      }).join("") + '</ol>';
+
+      var img = "";
+      if (r.imageDataUrl && /^data:image\/(jpeg|png|webp);base64,/i.test(String(r.imageDataUrl))) {
+        img = '<div class="req-img"><img src="' + String(r.imageDataUrl).replace(/"/g, "") + '" alt="첨부한 캡처 미리보기">' +
+          '<span>' + esc(r.imageName || "첨부 이미지") + (r.imageSize ? " · " + esc(r.imageSize) : "") + '</span></div>';
+      } else if (r.imageName) {
+        img = '<div class="req-img"><span>📎 ' + esc(r.imageName) + (r.imageOmitted ? " (미리보기 생략)" : "") + '</span></div>';
+      }
+
+      var typeCls = String(r.type || "기타");
+      var badgeCls = st === "반영완료" ? "done" : st === "검토" ? "review" : "received";
+
+      html += '<li class="req-item" data-sid="' + esc(r.sid || "") + '" data-status="' + esc(st) + '">' +
+        '<div class="req-item__top">' +
+          '<span class="req-type" data-type="' + esc(typeCls) + '">' + esc(typeCls) + '</span>' +
+          '<span class="status-badge status-badge--' + badgeCls + '">' + esc(st) + '</span>' +
+          '<span class="req-meta">접수번호 <b>' + esc(r.sid || "-") + '</b></span>' +
+          '<time class="req-time" datetime="' + esc(r.createdAt || "") + '">' + esc(fmtTime(r.createdAt)) + '</time>' +
+        '</div>' +
+        '<p class="req-item__content">' + esc(r.content || "") + '</p>' +
+        img + flow +
+        '</li>';
+    });
+    html += '</ul>';
+    lookupResult.innerHTML = html;
+  }
+
+  function mergeById(localItems, remoteItems) {
+    var out = [];
+    var seen = {};
+    (remoteItems || []).concat(localItems || []).forEach(function (r) {
+      if (!r) return;
+      var id = String(r.sid || "") || ("x" + out.length);
+      if (seen[id]) {
+        /* 같은 접수ID 면 서버 상태(검토·반영완료)를 우선합니다 */
+        for (var i = 0; i < out.length; i++) {
+          if (out[i].__id === id) {
+            if (normStatus(r.status) !== "접수" || !out[i].status) out[i] = Object.assign({}, out[i], r, { __id: id });
+          }
+        }
+        return;
+      }
+      seen[id] = true;
+      var c = Object.assign({}, r, { __id: id });
+      out.push(c);
+    });
+    return out;
+  }
+
+  function fetchStatus(url, shop, last4) {
+    var sep = url.indexOf("?") >= 0 ? "&" : "?";
+    var target = url + sep + "action=pilot_status&shop=" + encodeURIComponent(shop) +
+                 "&last4=" + encodeURIComponent(last4);
+    return window.fetch(target, {
+      method: "GET", mode: "cors", cache: "no-store", redirect: "follow"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!data || data.ok === false) throw new Error("rejected");
+      if (Array.isArray(data.items)) return data.items;
+      if (Array.isArray(data.requests)) return data.requests;
+      return [];
+    });
+  }
+
+  function runLookup() {
+    var shop = lookupShop.value.trim();
+    var last4 = lookupLast4.value.trim();
+    var ok = true;
+    var firstBad = null;
+
+    if (!shop) { mark($("lf-shop"), true); ok = false; firstBad = firstBad || lookupShop; }
+    else mark($("lf-shop"), false);
+    if (!isLast4(last4)) { mark($("lf-last4"), true); ok = false; firstBad = firstBad || lookupLast4; }
+    else mark($("lf-last4"), false);
+
+    if (!ok) {
+      setLookupStatus("err", "가게명과 연락처 뒷4자리(숫자 4자리)를 확인해 주세요.");
+      if (firstBad) { try { firstBad.focus(); } catch (e) {} }
+      return;
+    }
+    setLookupStatus("", "");
+
+    lookupSeq += 1;
+    var seq = lookupSeq;
+    var key = shopKey(shop);
+
+    /* ① 이 브라우저에 저장된 내 접수 건 중 가게명(공백 무시) + 뒷4자리가 모두 같은 것만 */
+    var local = readLocal().filter(function (r) {
+      return r && r.shopKey === key && String(r.last4) === last4;
+    });
+
+    var url = String(CONFIG.statusUrl || "").trim();
+    if (/^https?:\/\//.test(url)) {
+      setLookupStatus("loading", "내 접수 건을 확인하는 중입니다…");
+      fetchStatus(url, shop, last4).then(function (remote) {
+        if (seq !== lookupSeq) return;
+        /* 응답이 섞여 와도 한 번 더 같은 조건으로 거릅니다 (이중 보호) */
+        var safeRemote = (remote || []).filter(function (r) {
+          return r && shopKey(r.shop) === key && String(r.last4) === last4;
+        });
+        setLookupStatus("", "");
+        renderLookup(shop, last4, mergeById(local, safeRemote));
+      }).catch(function () {
+        if (seq !== lookupSeq) return;
+        setLookupStatus("", "");
+        renderLookup(shop, last4, local);
+      });
+      return;
+    }
+
+    renderLookup(shop, last4, local);
+  }
+
+  lookupForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    runLookup();
+  });
+
+  /* ── 하단 고정 고지 높이를 실측해 본문 가림을 막습니다 ───────────── */
+  function syncLaunchHeight() {
+    var bar = $("launchBar");
+    if (!bar) return;
+    var h = Math.ceil(bar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty("--launch-h", h + "px");
+  }
+  window.addEventListener("resize", syncLaunchHeight);
+  window.addEventListener("orientationchange", syncLaunchHeight);
+  window.addEventListener("load", syncLaunchHeight);
+  syncLaunchHeight();
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(syncLaunchHeight).observe($("launchBar")); } catch (e) {}
+  }
+
+  var yr = $("year");
+  if (yr) yr.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
