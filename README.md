@@ -20,6 +20,8 @@ assets/logo-symbol.png         투명 배경 로고 심볼(공유 이미지용)
 assets/favicon.ico / favicon-32.png / favicon-64.png  파비콘
 assets/apple-touch-icon.png    아이폰 홈화면 아이콘
 portfolio.json                 포트폴리오 카드 데이터 (이 파일만 고치면 카드가 바뀝니다)
+assets/samples/*.png           무료 선시안 갤러리(#samples)용 블러 처리 이미지 5종 (상호·연락처 등 식별 정보 제거본)
+samples.json                   무료 선시안 갤러리 카드 데이터 (index.html #samples 와 같은 내용)
 scripts/make_ebook.py          무료 전자책 PDF 다시 만들기 (reportlab + Pretendard)
 .github/workflows/ai-worker.yml 무료 AI 워커 (이슈 댓글 답변 · 코드 수정 PR)
 .github/scripts/free_ai.py     무료 AI 5중 폴백 모듈 (Gemini → Groq → OpenRouter → Cloudflare → Pollinations)
@@ -33,6 +35,7 @@ scripts/make_ebook.py          무료 전자책 PDF 다시 만들기 (reportlab 
 - **현재 상품 구조** → 실속 스타트형(특별가 490,000원·정가 590,000원) / 성장 패키지형(특별가 790,000원·정가 890,000원) / 대형·맞춤형(1,290,000원~). 무료 선시안은 상담 당일(평균 1시간 내)에 보내고, 디자인 테마 3가지(깔끔 블루·프리미엄 다크·산뜻 민트) 중 고릅니다.
 - **대표 소개 바꾸기** → `index.html`의 `<section id="about">`. 이름·역할·신뢰 포인트 3개(직접 검수·승인 / 100% 코드 이관 / 사후 책임 관리)만 적고, 직업·근무 형태·운전석 사진은 넣지 않습니다.
 - **포트폴리오 바꾸기** → `portfolio.json`의 `items` 배열을 고칩니다. 고객사 작업물은 **공개에 동의한 건만** 넣습니다.
+- **무료 선시안 갤러리 바꾸기** → `index.html`의 `<section id="samples">` 카드와 `samples.json`을 함께 고치고, 이미지는 실제 상호·연락처·개인정보를 블러 처리한 파생 이미지만 `assets/samples/`에 넣습니다.
 - **구글 시트와 연결하기** → `assets/app.js`의 `SHEET_CSV_URL`에 「📦 수주·포트폴리오 마스터 시트」의 `포트폴리오` 탭 CSV 주소를 넣습니다.
   시트를 「링크가 있는 모든 사용자 — 뷰어」로 공개해야 동작합니다.
   - 열 순서: `ID · 프로젝트명 · 채널 · 상품 · 완료일 · 핵심기능요약 · 시연링크 · 비고`

@@ -519,7 +519,7 @@ strong { font-weight: 700; color: var(--ink); }
 
 /* ── sections ───────────────────────────────────────────────────────── */
 .section { padding: clamp(56px, 8vw, 104px) 0; }
-#promise, #about, #products, #process, #portfolio, #faq, #contact { scroll-margin-top: 84px; }
+#promise, #about, #products, #process, #portfolio, #samples, #faq, #contact { scroll-margin-top: 84px; }
 .section--alt { background: var(--paper-alt); }
 .section__head { max-width: 720px; margin-bottom: clamp(30px, 4vw, 48px); }
 .section__head--row {
@@ -879,6 +879,49 @@ strong { font-weight: 700; color: var(--ink); }
 .card__link { font-size: 13.5px; font-weight: 800; color: var(--brand-ink); }
 .card__link:hover { text-decoration: underline; }
 
+/* 무료 선시안 갤러리 (#samples) */
+#samples { background: linear-gradient(180deg, #ffffff 0%, #f7f8fd 100%); }
+.samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.sample-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.sample-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.sample-card__media {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  background: linear-gradient(135deg, #eef1f8 0%, #e4eaf6 100%);
+  border-bottom: 1px solid var(--line);
+}
+.sample-card__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sample-card__body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+.sample-card__meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sample-card__industry {
+  font-size: 11.5px; font-weight: 800; color: var(--brand-ink);
+  background: #f0efff; border-radius: 6px; padding: 3px 8px;
+}
+.sample-card__date { font-size: 11.5px; font-weight: 600; color: #8a92a8; }
+.sample-card__body h3 { font-size: 17px; font-weight: 800; letter-spacing: -.025em; }
+.sample-card__ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 2px; }
+.sample-card__col { border-radius: 12px; padding: 11px 12px; border: 1px solid var(--line); background: #fafbfe; }
+.sample-card__col--after { background: #f3f6ff; border-color: #dbe4ff; }
+.ba-label {
+  display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+  padding: 2px 7px; border-radius: 999px; margin-bottom: 7px;
+}
+.sample-card__col--before .ba-label { color: #6b7280; background: #eceff5; }
+.sample-card__col--after .ba-label { color: #2f45c9; background: #e2e9ff; }
+.sample-card__col ul { display: flex; flex-direction: column; gap: 5px; }
+.sample-card__col li { position: relative; padding-left: 11px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.sample-card__col li::before {
+  content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px;
+  border-radius: 50%; background: #a8b0c8;
+}
+.sample-card__col--after li::before { background: var(--brand); }
+.samples__note { margin-top: 18px; font-size: 12.5px; line-height: 1.65; color: #8a92a8; }
+.samples__cta { margin-top: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.samples__cta p { font-size: 13.5px; color: var(--muted); }
+
 /* faq */
 .faq { display: flex; flex-direction: column; gap: 10px; }
 .faq details {
@@ -1033,6 +1076,7 @@ strong { font-weight: 700; color: var(--ink); }
   .cta__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); }
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .samples { grid-template-columns: 1fr; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .options ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1087,6 +1131,9 @@ strong { font-weight: 700; color: var(--ink); }
   .founder__points h3 { font-size: 15.5px; }
   .cform__chips { gap: 7px; }
   .chip span { padding: 8px 14px; font-size: 13px; }
+  .sample-card__body { padding: 16px 16px 18px; }
+  .sample-card__ba { grid-template-columns: 1fr; }
+  .samples__cta .btn { width: 100%; justify-content: center; }
   .float-card { padding: 9px 12px; }
   .float-card strong { font-size: 12px; }
 }
