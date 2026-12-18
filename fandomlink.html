@@ -506,13 +506,13 @@
   .sim-metric strong{display:block;margin-top:3px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#0f172a;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .sim-metric small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#5a6a80}
   .sim-gen{padding-top:13px;border-top:1px solid #e2e8f0}
-  .sim-gen__title{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#0f172a}
+  .sim-gen__title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:13px;font-weight:800;color:#0f172a}
   .sim-gen__title span:last-child{color:#475569;font-weight:700;font-size:12px}
   .sim-gen__row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:9px;font-size:12.5px}
   .sim-gen__row > span{font-weight:700;color:#334155;white-space:nowrap}
   .sim-gen__bar{height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden}
   .sim-gen__bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5b4bf0 0%,#0e7490 100%);transition:width .25s ease}
-  .sim-gen__row b{font-weight:800;color:#0f172a;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sim-gen__row b{min-width:0;font-weight:800;color:#0f172a;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .sim__disclaimer{max-width:1060px;margin:18px auto 0;text-align:center;font-size:12.5px;font-weight:700;line-height:1.6;color:#92400e}
   .sim__note{max-width:880px;margin:10px auto 0;text-align:center;font-size:12px;line-height:1.75;color:#475569}
   .sim__note strong{color:#1e293b;font-weight:700}
@@ -547,11 +547,16 @@
   .sim-scale__table thead th.sim-scale__grp--rep{color:#0e7490;background:#ecfeff}
   .sim-scale__table tbody th{font-weight:700;color:#334155;text-align:left}
   .sim-scale__table tbody td{color:#1e293b;font-weight:700}
+  .sim-scale__table tbody tr{cursor:pointer;transition:background .15s ease}
+  .sim-scale__table tbody tr:hover{background:#f1f5f9}
+  .sim-scale__table tbody tr:focus-visible{outline:3px solid #6d5efc;outline-offset:-3px;position:relative;z-index:1}
   .sim-scale__table tbody tr.is-in{background:#eef2ff}
+  .sim-scale__table tbody tr.is-in:hover{background:#e4e9ff}
   .sim-scale__table tbody tr.is-in th,.sim-scale__table tbody tr.is-in td{color:#0f172a}
-  .sim-scale__table tbody tr.is-now{background:#e0e7ff}
-  .sim-scale__table tbody tr.is-now th{box-shadow:inset 3px 0 0 #4f46e5}
-  .sim-scale__table tbody tr.is-now th::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4f46e5;margin-right:5px;vertical-align:middle}
+  .sim-scale__table tbody tr.is-current{background:#e0e7ff}
+  .sim-scale__table tbody tr.is-current:hover{background:#d9e2ff}
+  .sim-scale__table tbody tr.is-current th{box-shadow:inset 3px 0 0 #4f46e5}
+  .sim-scale__table tbody tr.is-current th::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4f46e5;margin-right:5px;vertical-align:middle}
   .sim-scale__table tbody tr:last-child th,.sim-scale__table tbody tr:last-child td{border-bottom:0}
   .sim-scale__table td:last-child{font-weight:800}
   .sim-scale__table tbody td[data-col="mrev"],.sim-scale__table tbody td[data-col="mnet"]{color:#0e7490}
@@ -585,10 +590,13 @@
     .sim-scale__table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:11px 12px;margin-top:8px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}
     .sim-scale__table tbody tr:first-child{margin-top:0}
     .sim-scale__table tbody tr.is-in{background:#eef2ff;border-color:#a5b4fc}
-    .sim-scale__table tbody tr.is-now{background:#e0e7ff;border-color:#4f46e5}
-    .sim-scale__table tbody tr.is-now th{box-shadow:none}
+    .sim-scale__table tbody tr.is-in:hover{background:#e4e9ff}
+    .sim-scale__table tbody tr.is-current{background:#e0e7ff;border-color:#4f46e5}
+    .sim-scale__table tbody tr.is-current:hover{background:#d9e2ff}
+    .sim-scale__table tbody tr.is-current th{box-shadow:none}
+    .sim-scale__table tbody tr:focus-visible{outline-offset:2px}
     .sim-scale__table tbody th{grid-column:1 / -1;padding:0 0 6px;border-bottom:1px solid #e2e8f0;font-size:12.5px;text-align:left}
-    .sim-scale__table tbody tr.is-now th{border-bottom-color:#a5b4fc;color:#3730a3}
+    .sim-scale__table tbody tr.is-current th{border-bottom-color:#a5b4fc;color:#3730a3}
     .sim-scale__table tbody td,.sim-scale__table tbody tr:last-child td{display:block;min-width:0;padding:0;border-bottom:0;text-align:left;white-space:normal}
     .sim-scale__table tbody td::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;line-height:1.4;color:#5a6a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .sim-scale__table tbody td span{display:block;margin-top:1px;font-size:12.5px;font-weight:800;color:#0f172a;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -1017,20 +1025,6 @@
 
           <div class="sim-field">
             <div class="sim-field__head">
-              <span class="sim-field__label" id="simGenLabel">소개 단계 (몇 대까지)</span>
-              <span class="sim-field__value" id="simGenVal">2대까지</span>
-            </div>
-            <div class="sim-chips" role="radiogroup" aria-labelledby="simGenLabel">
-              <label class="sim-chip"><input type="radio" name="simGen" value="1"><span>1대</span></label>
-              <label class="sim-chip"><input type="radio" name="simGen" value="2" checked><span>2대</span></label>
-              <label class="sim-chip"><input type="radio" name="simGen" value="3"><span>3대</span></label>
-              <label class="sim-chip"><input type="radio" name="simGen" value="4"><span>4대</span></label>
-            </div>
-            <p class="sim-field__hint">내 단골이 데려온 손님이 1대, 그 손님이 데려온 사람이 2대입니다.</p>
-          </div>
-
-          <div class="sim-field">
-            <div class="sim-field__head">
               <span class="sim-field__label" id="simPriceLabel">평균 객단가 · 원가율</span>
             </div>
             <div class="sim-numrow">
@@ -1166,11 +1160,11 @@
       <div class="sim-scale" id="simScale">
         <div class="sim-scale__head">
           <h3 id="simScaleTitle">1대 ~ 10대 단계별 확장 도표</h3>
-          <p>위 입력값을 바꾸면 1대부터 10대까지 바로 갱신됩니다. 진하게 표시된 행이 상단에서 고른 <strong id="simScaleGens">2대</strong>까지입니다.</p>
+          <p>위 입력값을 바꾸면 1대부터 10대까지 바로 갱신됩니다. <strong>행을 눌러</strong> 위 요약 기준 대수를 바꿀 수 있어요. 지금은 <strong id="simScaleGens">2대</strong> 기준입니다.</p>
         </div>
         <div class="sim-scale__tablebox">
           <table class="sim-scale__table" id="simScaleTable" aria-labelledby="simScaleTitle">
-            <caption class="sr-only">초기 단골 수, 1인당 평균 소개 수, 단골 전환율과 재방문 주기에 따른 1대~10대별 신규 손님, 누적 손님, 1회성 누적 예상 매출·순이익, 단골 전환 시 월간 반복 매출·순이익</caption>
+            <caption class="sr-only">초기 단골 수, 1인당 평균 소개 수, 단골 전환율과 재방문 주기에 따른 1대~10대별 신규 손님, 누적 손님, 1회성 누적 예상 매출·순이익, 단골 전환 시 월간 반복 매출·순이익. 각 행을 클릭하거나 Enter·Space 키로 선택하면 위 요약 카드의 기준 대수가 바뀝니다.</caption>
             <colgroup>
               <col style="width:10%"><col style="width:14%"><col style="width:15%"><col style="width:15%"><col style="width:16%"><col style="width:15%"><col style="width:15%">
             </colgroup>
@@ -1190,16 +1184,16 @@
               </tr>
             </thead>
             <tbody id="simScaleRows">
-              <tr class="is-in" data-gen="1"><th scope="row">1대</th><td data-col="new" data-label="해당 대 신규" data-value="6"><span title="6명">6명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="6"><span title="6명">6명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="90000"><span title="90,000원">9만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="54000"><span title="54,000원">5.4만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="90000"><span title="90,000원">9만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="54000"><span title="54,000원">5.4만 원</span></td></tr>
-              <tr class="is-in is-now" data-gen="2"><th scope="row">2대</th><td data-col="new" data-label="해당 대 신규" data-value="12"><span title="12명">12명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="18"><span title="18명">18명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="270000"><span title="270,000원">27만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="162000"><span title="162,000원">16.2만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="270000"><span title="270,000원">27만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="162000"><span title="162,000원">16.2만 원</span></td></tr>
-              <tr data-gen="3"><th scope="row">3대</th><td data-col="new" data-label="해당 대 신규" data-value="24"><span title="24명">24명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="42"><span title="42명">42명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="630000"><span title="630,000원">63만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="378000"><span title="378,000원">37.8만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="630000"><span title="630,000원">63만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="378000"><span title="378,000원">37.8만 원</span></td></tr>
-              <tr data-gen="4"><th scope="row">4대</th><td data-col="new" data-label="해당 대 신규" data-value="48"><span title="48명">48명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="90"><span title="90명">90명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="1350000"><span title="1,350,000원">135만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="810000"><span title="810,000원">81만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="1350000"><span title="1,350,000원">135만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="810000"><span title="810,000원">81만 원</span></td></tr>
-              <tr data-gen="5"><th scope="row">5대</th><td data-col="new" data-label="해당 대 신규" data-value="96"><span title="96명">96명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="186"><span title="186명">186명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="2790000"><span title="2,790,000원">279만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="1674000"><span title="1,674,000원">167만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="2790000"><span title="2,790,000원">279만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="1674000"><span title="1,674,000원">167만 원</span></td></tr>
-              <tr data-gen="6"><th scope="row">6대</th><td data-col="new" data-label="해당 대 신규" data-value="192"><span title="192명">192명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="378"><span title="378명">378명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="5670000"><span title="5,670,000원">567만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="3402000"><span title="3,402,000원">340만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="5670000"><span title="5,670,000원">567만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="3402000"><span title="3,402,000원">340만 원</span></td></tr>
-              <tr data-gen="7"><th scope="row">7대</th><td data-col="new" data-label="해당 대 신규" data-value="384"><span title="384명">384명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="762"><span title="762명">762명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="11430000"><span title="11,430,000원">1,143만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="6858000"><span title="6,858,000원">686만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="11430000"><span title="11,430,000원">1,143만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="6858000"><span title="6,858,000원">686만 원</span></td></tr>
-              <tr data-gen="8"><th scope="row">8대</th><td data-col="new" data-label="해당 대 신규" data-value="768"><span title="768명">768명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="1530"><span title="1,530명">1,530명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="22950000"><span title="22,950,000원">2,295만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="13770000"><span title="13,770,000원">1,377만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="22950000"><span title="22,950,000원">2,295만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="13770000"><span title="13,770,000원">1,377만 원</span></td></tr>
-              <tr data-gen="9"><th scope="row">9대</th><td data-col="new" data-label="해당 대 신규" data-value="1536"><span title="1,536명">1,536명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="3066"><span title="3,066명">3,066명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="45990000"><span title="45,990,000원">4,599만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="27594000"><span title="27,594,000원">2,759만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="45990000"><span title="45,990,000원">4,599만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="27594000"><span title="27,594,000원">2,759만 원</span></td></tr>
-              <tr data-gen="10"><th scope="row">10대</th><td data-col="new" data-label="해당 대 신규" data-value="3072"><span title="3,072명">3,072명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="6138"><span title="6,138명">6,138명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="92070000"><span title="92,070,000원">9,207만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="55242000"><span title="55,242,000원">5,524만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="92070000"><span title="92,070,000원">9,207만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="55242000"><span title="55,242,000원">5,524만 원</span></td></tr>
+              <tr class="is-in" tabindex="0" data-gen="1"><th scope="row">1대</th><td data-col="new" data-label="해당 대 신규" data-value="6"><span title="6명">6명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="6"><span title="6명">6명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="90000"><span title="90,000원">9만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="54000"><span title="54,000원">5.4만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="90000"><span title="90,000원">9만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="54000"><span title="54,000원">5.4만 원</span></td></tr>
+              <tr class="is-in is-current" aria-current="true" tabindex="0" data-gen="2"><th scope="row">2대</th><td data-col="new" data-label="해당 대 신규" data-value="12"><span title="12명">12명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="18"><span title="18명">18명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="270000"><span title="270,000원">27만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="162000"><span title="162,000원">16.2만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="270000"><span title="270,000원">27만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="162000"><span title="162,000원">16.2만 원</span></td></tr>
+              <tr tabindex="0" data-gen="3"><th scope="row">3대</th><td data-col="new" data-label="해당 대 신규" data-value="24"><span title="24명">24명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="42"><span title="42명">42명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="630000"><span title="630,000원">63만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="378000"><span title="378,000원">37.8만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="630000"><span title="630,000원">63만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="378000"><span title="378,000원">37.8만 원</span></td></tr>
+              <tr tabindex="0" data-gen="4"><th scope="row">4대</th><td data-col="new" data-label="해당 대 신규" data-value="48"><span title="48명">48명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="90"><span title="90명">90명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="1350000"><span title="1,350,000원">135만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="810000"><span title="810,000원">81만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="1350000"><span title="1,350,000원">135만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="810000"><span title="810,000원">81만 원</span></td></tr>
+              <tr tabindex="0" data-gen="5"><th scope="row">5대</th><td data-col="new" data-label="해당 대 신규" data-value="96"><span title="96명">96명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="186"><span title="186명">186명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="2790000"><span title="2,790,000원">279만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="1674000"><span title="1,674,000원">167만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="2790000"><span title="2,790,000원">279만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="1674000"><span title="1,674,000원">167만 원</span></td></tr>
+              <tr tabindex="0" data-gen="6"><th scope="row">6대</th><td data-col="new" data-label="해당 대 신규" data-value="192"><span title="192명">192명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="378"><span title="378명">378명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="5670000"><span title="5,670,000원">567만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="3402000"><span title="3,402,000원">340만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="5670000"><span title="5,670,000원">567만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="3402000"><span title="3,402,000원">340만 원</span></td></tr>
+              <tr tabindex="0" data-gen="7"><th scope="row">7대</th><td data-col="new" data-label="해당 대 신규" data-value="384"><span title="384명">384명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="762"><span title="762명">762명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="11430000"><span title="11,430,000원">1,143만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="6858000"><span title="6,858,000원">686만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="11430000"><span title="11,430,000원">1,143만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="6858000"><span title="6,858,000원">686만 원</span></td></tr>
+              <tr tabindex="0" data-gen="8"><th scope="row">8대</th><td data-col="new" data-label="해당 대 신규" data-value="768"><span title="768명">768명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="1530"><span title="1,530명">1,530명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="22950000"><span title="22,950,000원">2,295만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="13770000"><span title="13,770,000원">1,377만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="22950000"><span title="22,950,000원">2,295만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="13770000"><span title="13,770,000원">1,377만 원</span></td></tr>
+              <tr tabindex="0" data-gen="9"><th scope="row">9대</th><td data-col="new" data-label="해당 대 신규" data-value="1536"><span title="1,536명">1,536명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="3066"><span title="3,066명">3,066명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="45990000"><span title="45,990,000원">4,599만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="27594000"><span title="27,594,000원">2,759만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="45990000"><span title="45,990,000원">4,599만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="27594000"><span title="27,594,000원">2,759만 원</span></td></tr>
+              <tr tabindex="0" data-gen="10"><th scope="row">10대</th><td data-col="new" data-label="해당 대 신규" data-value="3072"><span title="3,072명">3,072명</span></td><td data-col="cum" data-label="누적 신규 손님" data-value="6138"><span title="6,138명">6,138명</span></td><td data-col="rev" data-label="누적 매출(1회)" data-value="92070000"><span title="92,070,000원">9,207만 원</span></td><td data-col="net" data-label="누적 순이익(1회)" data-value="55242000"><span title="55,242,000원">5,524만 원</span></td><td data-col="mrev" data-label="월 반복 매출" data-value="92070000"><span title="92,070,000원">9,207만 원</span></td><td data-col="mnet" data-label="월 반복 순이익" data-value="55242000"><span title="55,242,000원">5,524만 원</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1675,7 +1669,6 @@
     var simRewardCustom = document.getElementById("simRewardCustom");
     var simBaseVal = document.getElementById("simBaseVal");
     var simIntroVal = document.getElementById("simIntroVal");
-    var simGenVal = document.getElementById("simGenVal");
     var simProfit = document.getElementById("simProfit");
     var simProfitSub = document.getElementById("simProfitSub");
     var simNewTotal = document.getElementById("simNewTotal");
@@ -1699,6 +1692,10 @@
     var simMonthlyProfitSub = document.getElementById("simMonthlyProfitSub");
     var simConvBtns = simRoot.querySelectorAll("[data-conv]");
     var simIntroBtns = simRoot.querySelectorAll("[data-intro]");
+    /* 기준 대수: 좌측 입력칸을 없애고 도표 행 클릭(또는 Enter/Space)으로만 바꿉니다. 기본 2대. */
+    var simGen = 2;
+    var simGenMin = 1;
+    var simGenMax = 10;
 
     var simNum = function (n) { return Math.round(n).toLocaleString("ko-KR"); };
     var simWon = function (n) { return (n < 0 ? "-" : "") + simNum(Math.abs(n)) + "원"; };
@@ -1762,7 +1759,7 @@
     var simUpdate = function () {
       var base = parseInt(simBase.value, 10) || 1;
       var intro = parseInt(simIntro.value, 10) || 1;
-      var gens = parseInt(simChecked("simGen"), 10) || 1;
+      var gens = Math.max(simGenMin, Math.min(simGenMax, parseInt(simGen, 10) || 2));
       var price = Math.min(1000000, simInt(simPrice.value));
       var costRate = Math.min(100, simInt(simCost.value));
       var conv = Math.max(10, Math.min(100, parseInt(simConv.value, 10) || 50));
@@ -1792,7 +1789,6 @@
 
       simBaseVal.textContent = base + "명";
       simIntroVal.textContent = intro + "명";
-      simGenVal.textContent = gens + "대까지";
       simConvVal.textContent = conv + "%";
       simFreqVal.textContent = freqLabel;
       simRangeFill(simBase);
@@ -1862,7 +1858,7 @@
       var rowsHtml = "";
       for (var k = 0; k < counts.length; k++) {
         var pct = maxCount > 0 ? (counts[k] / maxCount) * 100 : 0;
-        rowsHtml += '<div class="sim-gen__row"><span>' + (k + 1) + '대</span><div class="sim-gen__bar" aria-hidden="true"><i style="width:' + Math.max(4, pct).toFixed(1) + '%"></i></div><b>' + simNum(counts[k]) + '명</b></div>';
+        rowsHtml += '<div class="sim-gen__row"><span>' + (k + 1) + '대</span><div class="sim-gen__bar" aria-hidden="true"><i style="width:' + Math.max(4, pct).toFixed(1) + '%"></i></div><b title="' + simNum(counts[k]) + '명">' + simFmtCount(counts[k]) + '</b></div>';
       }
       simGenRows.innerHTML = rowsHtml;
 
@@ -1882,8 +1878,9 @@
         var sLoyal = sCum * (conv / 100);
         var sMonthlyRev = sLoyal * freq * price;
         var sMonthlyNet = sMonthlyRev - (sMonthlyRev * (costRate / 100)) - (sLoyal * freq * benefitUnit);
-        var sCls = s === gens ? ' class="is-in is-now"' : (s < gens ? ' class="is-in"' : "");
-        scaleHtml += '<tr' + sCls + ' data-gen="' + s + '">' +
+        var sCls = s === gens ? ' class="is-in is-current"' : (s < gens ? ' class="is-in"' : "");
+        var sCur = s === gens ? ' aria-current="true"' : "";
+        scaleHtml += '<tr' + sCls + sCur + ' tabindex="0" data-gen="' + s + '" title="눌러서 위 요약 기준을 ' + s + '대로 바꾸기">' +
           '<th scope="row">' + s + '대</th>' +
           '<td data-col="new" data-label="해당 대 신규" data-value="' + Math.round(sCount) + '"><span title="' + simNum(sCount) + '명">' + simFmtCount(sCount) + '</span></td>' +
           '<td data-col="cum" data-label="누적 신규 손님" data-value="' + Math.round(sCum) + '"><span title="' + simNum(sCum) + '명">' + simFmtCount(sCum) + '</span></td>' +
@@ -1901,9 +1898,40 @@
     simIntro.addEventListener("input", simUpdate);
     simConv.addEventListener("input", simUpdate);
     simRoot.addEventListener("change", function (e) {
-      if (e.target && (e.target.name === "simGen" || e.target.name === "simBenefit" || e.target.name === "simReward" || e.target.name === "simFreq")) {
+      if (e.target && (e.target.name === "simBenefit" || e.target.name === "simReward" || e.target.name === "simFreq")) {
         simUpdate();
       }
+    });
+    /* 1대~10대 도표 행 클릭 · Enter/Space 로 위 요약 기준 대수 전환 (이벤트 위임: 행은 매 갱신마다 다시 그려짐) */
+    var simRowGen = function (e) {
+      var node = e.target;
+      while (node && node !== simScaleRows) {
+        if (node.tagName === "TR" && node.hasAttribute("data-gen")) {
+          var g = parseInt(node.getAttribute("data-gen"), 10);
+          return (g >= simGenMin && g <= simGenMax) ? g : 0;
+        }
+        node = node.parentNode;
+      }
+      return 0;
+    };
+    var simSelectGen = function (gen, refocus) {
+      if (!gen || gen < simGenMin || gen > simGenMax) { return; }
+      simGen = gen;
+      simUpdate();
+      if (refocus) {
+        var target = simScaleRows.querySelector('tr[data-gen="' + gen + '"]');
+        if (target && target.focus) { target.focus(); }
+      }
+    };
+    simScaleRows.addEventListener("click", function (e) {
+      simSelectGen(simRowGen(e), false);
+    });
+    simScaleRows.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") { return; }
+      var gen = simRowGen(e);
+      if (!gen) { return; }
+      e.preventDefault();
+      simSelectGen(gen, true);
     });
     for (var sb = 0; sb < simIntroBtns.length; sb++) {
       simIntroBtns[sb].addEventListener("click", function () {
