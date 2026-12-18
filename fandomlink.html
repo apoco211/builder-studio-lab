@@ -458,6 +458,67 @@
   .mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(9,13,27,.95);border-top:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .mobile-cta .btn{flex:1;padding:12px 10px;font-size:14.5px}
 
+  /* ── 입소문 수익 시뮬레이터 ───────────────────────────────────────────── */
+  .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:20px;align-items:start;max-width:1060px;margin:0 auto}
+  .sim__panel,.sim__out{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px;min-width:0}
+  .sim__panel{display:grid;gap:18px}
+  .sim__out{display:grid;gap:16px;background:linear-gradient(180deg,rgba(109,94,252,.2) 0%,rgba(255,255,255,.04) 72%);border-color:rgba(139,123,255,.38)}
+  .sim-field{display:grid;gap:7px;min-width:0}
+  .sim-field__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .sim-field__label{font-size:14px;font-weight:800;color:#fff;letter-spacing:-.01em}
+  .sim-field__value{font-size:15px;font-weight:800;color:#9fe8f5;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sim-field__hint{margin:0;font-size:12px;line-height:1.55;color:#8f98b3}
+  .sim-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:6px 0 4px;border-radius:999px;background:linear-gradient(90deg,#7d6dff 0%,#34e0f2 var(--pct,0%),rgba(255,255,255,.16) var(--pct,0%));outline:none;cursor:pointer}
+  .sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #6d5efc;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+  .sim-range::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid #6d5efc;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+  .sim-range::-moz-range-track{background:transparent}
+  .sim-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .sim-chip{position:relative;display:inline-flex;cursor:pointer}
+  .sim-chip input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .sim-chip span{display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:13px;font-weight:700;line-height:1.3;color:#cdd3e6;transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+  .sim-chip:hover span{background:rgba(255,255,255,.11);color:#fff}
+  .sim-chip input:checked + span{background:linear-gradient(135deg,#6d5efc 0%,#7d6dff 45%,#22d3ee 100%);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(109,94,252,.36)}
+  .sim-chip input:focus-visible + span{outline:3px solid #8a7bff;outline-offset:2px}
+  .sim-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#cdd3e6;font-size:12.5px;font-weight:700;line-height:1.3;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+  .sim-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+  .sim-btn.is-active{border-color:#9b8dff;background:rgba(109,94,252,.3);color:#fff}
+  .sim-numrow{display:flex;flex-wrap:wrap;gap:10px}
+  .sim-num{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(9,13,27,.5);min-width:0}
+  .sim-num:focus-within{border-color:#9b8dff;box-shadow:0 0 0 3px rgba(109,94,252,.28)}
+  .sim-num label{font-size:12.5px;font-weight:700;color:#b9c1d8;white-space:nowrap}
+  .sim-num input{width:84px;min-width:0;background:transparent;border:0;outline:none;color:#fff;font-family:inherit;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;padding:0}
+  .sim-num em{font-style:normal;font-size:12.5px;font-weight:700;color:#9aa3bd;white-space:nowrap}
+  .sim-custom{display:none}
+  .sim-custom.is-open{display:flex}
+  .sim-num.sim-custom.is-open{display:inline-flex;justify-self:start}
+  .sim-profit{padding:2px 2px 4px}
+  .sim-profit__label{margin:0;font-size:13.5px;font-weight:800;color:#c9c2ff}
+  .sim-profit__num{margin:4px 0 0;font-size:clamp(30px,4.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;background:linear-gradient(100deg,#b4a8ff 0%,#8b7bff 45%,#34e0f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .sim-profit__num.is-neg{background:none;color:#ff9b9b;-webkit-text-fill-color:#ff9b9b}
+  .sim-profit__sub{margin:6px 0 0;font-size:12.5px;color:#a9b1c9}
+  .sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sim-metric{min-width:0;padding:13px 14px;border-radius:14px;background:rgba(9,13,27,.5);border:1px solid rgba(255,255,255,.1)}
+  .sim-metric span{display:block;font-size:12px;font-weight:700;color:#9aa3bd}
+  .sim-metric strong{display:block;margin-top:3px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .sim-metric small{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:#8f98b3}
+  .sim-gen{padding-top:13px;border-top:1px solid rgba(255,255,255,.12)}
+  .sim-gen__title{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#dfe4f4}
+  .sim-gen__title span:last-child{color:#9aa3bd;font-weight:700;font-size:12px}
+  .sim-gen__row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:9px;font-size:12.5px}
+  .sim-gen__row > span{font-weight:700;color:#b9c1d8;white-space:nowrap}
+  .sim-gen__bar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+  .sim-gen__bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6d5efc 0%,#22d3ee 100%);transition:width .25s ease}
+  .sim-gen__row b{font-weight:800;color:#fff;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sim__disclaimer{max-width:1060px;margin:18px auto 0;text-align:center;font-size:12.5px;font-weight:700;line-height:1.6;color:#ffd67a}
+  .sim__note{max-width:880px;margin:10px auto 0;text-align:center;font-size:12px;line-height:1.75;color:#8f98b3}
+  .sim__note strong{color:#c3cbe4;font-weight:700}
+  @media (max-width:1000px){
+    .sim{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .sim__panel,.sim__out{padding:18px}
+  }
+
   /* ── responsive ─────────────────────────────────────────────────────── */
   @media (max-width:1120px){
     /* 폭이 좁아지면 플로팅 카드가 화면 밖으로 나가지 않게 안쪽으로 */
@@ -565,6 +626,7 @@
       <a href="#why">왜 필요한가요</a>
       <a href="#how">작동 방식</a>
       <a href="#screens">화면</a>
+      <a href="#simulator">수익 시뮬레이터</a>
       <a href="#pricing">가격</a>
       <a href="#faq">자주 묻는 질문</a>
       <a class="nav__cta" href="funnel.html?src=fandomlink" data-funnel="header">무료 상담</a>
@@ -832,6 +894,149 @@
           <li>체험용 PIN <code>1234</code>는 시연용이며, 납품 시 매장별 PIN으로 바꿉니다.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 입소문 매출·수익 시뮬레이터 ══════════ -->
+  <section class="section section--ink" id="simulator" aria-labelledby="sim-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-eyebrow">SIMULATOR</p>
+        <h2 id="sim-title">우리 가게 입소문,<br>얼마나 될까요?</h2>
+        <p>단골 수와 소개 수를 움직여 보세요. 내 가게 기준 숫자를 넣으면 예상 매출과 순이익이 바로 바뀝니다.</p>
+      </div>
+
+      <div class="sim" id="simApp">
+        <!-- 입력 -->
+        <div class="sim__panel">
+          <div class="sim-field">
+            <div class="sim-field__head">
+              <label class="sim-field__label" for="simBase">초기 등록 단골 수</label>
+              <output class="sim-field__value" id="simBaseVal" for="simBase">3명</output>
+            </div>
+            <input class="sim-range" id="simBase" type="range" min="1" max="20" step="1" value="3" aria-describedby="simBaseHint">
+            <p class="sim-field__hint" id="simBaseHint">팬덤링크에 이미 등록된 단골 중, 소개를 시작할 사람 수입니다.</p>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field__head">
+              <label class="sim-field__label" for="simIntro">1인당 평균 소개 수</label>
+              <output class="sim-field__value" id="simIntroVal" for="simIntro">2명</output>
+            </div>
+            <input class="sim-range" id="simIntro" type="range" min="1" max="5" step="1" value="2">
+            <div class="sim-chips" role="group" aria-label="1인당 평균 소개 수 빠른 프리셋">
+              <button class="sim-btn" type="button" data-intro="2">보수적 2명</button>
+              <button class="sim-btn" type="button" data-intro="3">보통 3명</button>
+              <button class="sim-btn" type="button" data-intro="5">적극 홍보 5명</button>
+            </div>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field__head">
+              <span class="sim-field__label" id="simGenLabel">소개 단계 (몇 대까지)</span>
+              <span class="sim-field__value" id="simGenVal">2대까지</span>
+            </div>
+            <div class="sim-chips" role="radiogroup" aria-labelledby="simGenLabel">
+              <label class="sim-chip"><input type="radio" name="simGen" value="1"><span>1대</span></label>
+              <label class="sim-chip"><input type="radio" name="simGen" value="2" checked><span>2대</span></label>
+              <label class="sim-chip"><input type="radio" name="simGen" value="3"><span>3대</span></label>
+              <label class="sim-chip"><input type="radio" name="simGen" value="4"><span>4대</span></label>
+            </div>
+            <p class="sim-field__hint">내 단골이 데려온 손님이 1대, 그 손님이 데려온 사람이 2대입니다.</p>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field__head">
+              <span class="sim-field__label" id="simPriceLabel">평균 객단가 · 원가율</span>
+            </div>
+            <div class="sim-numrow">
+              <div class="sim-num"><label for="simPrice">객단가</label><input id="simPrice" type="text" inputmode="numeric" value="15,000" maxlength="11" autocomplete="off" data-min="0" data-max="1000000" aria-labelledby="simPriceLabel"><em>원</em></div>
+              <div class="sim-num"><label for="simCost">원가율</label><input id="simCost" type="text" inputmode="numeric" value="30" maxlength="3" autocomplete="off" data-min="0" data-max="100"><em>%</em></div>
+            </div>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field__head">
+              <span class="sim-field__label" id="simBenefitLabel">첫 방문 혜택</span>
+            </div>
+            <div class="sim-chips" role="radiogroup" aria-labelledby="simBenefitLabel">
+              <label class="sim-chip"><input type="radio" name="simBenefit" value="5"><span>5% 할인</span></label>
+              <label class="sim-chip"><input type="radio" name="simBenefit" value="10" checked><span>10% 할인</span></label>
+              <label class="sim-chip"><input type="radio" name="simBenefit" value="20"><span>20% 할인</span></label>
+              <label class="sim-chip"><input type="radio" name="simBenefit" value="drink"><span>음료 1잔 (원가 1,500원)</span></label>
+              <label class="sim-chip"><input type="radio" name="simBenefit" value="custom"><span>직접 입력</span></label>
+            </div>
+            <div class="sim-num sim-custom" id="simBenefitCustom">
+              <label for="simBenefitCustomVal">1인당 혜택 비용</label>
+              <input id="simBenefitCustomVal" type="text" inputmode="numeric" value="2,000" maxlength="11" autocomplete="off" data-min="0" data-max="1000000">
+              <em>원</em>
+            </div>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field__head">
+              <span class="sim-field__label" id="simRewardLabel">소개자 리워드</span>
+            </div>
+            <div class="sim-chips" role="radiogroup" aria-labelledby="simRewardLabel">
+              <label class="sim-chip"><input type="radio" name="simReward" value="5:1500" checked><span>5명 소개당 커피 1잔 (원가 1,500원)</span></label>
+              <label class="sim-chip"><input type="radio" name="simReward" value="5:10000"><span>5명 소개당 10,000원</span></label>
+              <label class="sim-chip"><input type="radio" name="simReward" value="1:1000"><span>1명 소개당 1,000원</span></label>
+              <label class="sim-chip"><input type="radio" name="simReward" value="none"><span>리워드 없음</span></label>
+              <label class="sim-chip"><input type="radio" name="simReward" value="custom"><span>직접 입력</span></label>
+            </div>
+            <div class="sim-numrow sim-custom" id="simRewardCustom">
+              <div class="sim-num"><label for="simRewardEvery">지급 기준</label><input id="simRewardEvery" type="text" inputmode="numeric" value="5" maxlength="4" autocomplete="off" data-min="1" data-max="1000"><em>명 소개당</em></div>
+              <div class="sim-num"><label for="simRewardAmt">리워드</label><input id="simRewardAmt" type="text" inputmode="numeric" value="1,500" maxlength="11" autocomplete="off" data-min="0" data-max="1000000"><em>원</em></div>
+            </div>
+            <p class="sim-field__hint">리워드는 소개자 1명이 지급 기준 인원을 채울 때마다 1회 지급으로 계산합니다.</p>
+          </div>
+        </div>
+
+        <!-- 결과 -->
+        <div class="sim__out">
+          <div class="sim-profit">
+            <p class="sim-profit__label">예상 순이익 증가분</p>
+            <p class="sim-profit__num" id="simProfit">162,000원</p>
+            <p class="sim-profit__sub" id="simProfitSub">신규 손님 18명 · 1인당 평균 9,000원</p>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-metric">
+              <span>총 유입 신규 손님</span>
+              <strong id="simNewTotal">18명</strong>
+              <small id="simNewSub">초기 단골 3명에서 시작 · 2대까지</small>
+            </div>
+            <div class="sim-metric">
+              <span>예상 추가 매출</span>
+              <strong id="simRevenue">270,000원</strong>
+              <small id="simRevenueSub">객단가 15,000원 × 18명</small>
+            </div>
+            <div class="sim-metric">
+              <span>재료 원가</span>
+              <strong id="simMaterial">81,000원</strong>
+              <small id="simMaterialSub">매출 × 원가율 30%</small>
+            </div>
+            <div class="sim-metric">
+              <span>총 혜택·리워드 비용</span>
+              <strong id="simBenefits">27,000원</strong>
+              <small id="simBenefitsSub">첫 방문 혜택 27,000원 + 리워드 0원</small>
+            </div>
+          </div>
+          <div class="sim-gen">
+            <p class="sim-gen__title"><span>단계별 신규 손님</span><span id="simGenTotal">2대까지 · 합계 18명</span></p>
+            <div id="simGenRows">
+              <div class="sim-gen__row"><span>1대</span><div class="sim-gen__bar" aria-hidden="true"><i style="width:50%"></i></div><b>6명</b></div>
+              <div class="sim-gen__row"><span>2대</span><div class="sim-gen__bar" aria-hidden="true"><i style="width:100%"></i></div><b>12명</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sim__disclaimer">※ 사장님이 입력한 가정치 기준의 시뮬레이션이며, 실제 매장 매출을 보장하지는 않습니다.</p>
+      <p class="sim__note">
+        <strong>계산 기준</strong> — 1대는 초기 단골 수 × 1인당 평균 소개 수, 2대부터는 이전 대 인원 × 평균 소개 수로 계산합니다.
+        예상 추가 매출은 할인 전 정상 객단가 기준이며, 첫 방문 혜택(할인·음료)은 1인당 혜택 비용으로, 소개자 리워드는 소개자 1명이 지급 기준 인원을 채울 때마다 1회(내림) 지급으로 비용에 넣었습니다.
+        재료 원가는 매출 × 원가율입니다. 실제 이탈률·재방문·계절 요인 등은 반영하지 않았습니다.
+      </p>
     </div>
   </section>
 
@@ -1264,6 +1469,189 @@
       setShopMsg("‘" + name + "’ 시안을 새 창에서 열었어요.", "ok");
       window.open(url, "_blank", "noopener,noreferrer");
     });
+  }
+
+  /* ── 입소문 매출·수익 시뮬레이터 ── */
+  var simRoot = document.getElementById("simulator");
+  if (simRoot) {
+    var simBase = document.getElementById("simBase");
+    var simIntro = document.getElementById("simIntro");
+    var simPrice = document.getElementById("simPrice");
+    var simCost = document.getElementById("simCost");
+    var simBenefitCustomVal = document.getElementById("simBenefitCustomVal");
+    var simRewardEvery = document.getElementById("simRewardEvery");
+    var simRewardAmt = document.getElementById("simRewardAmt");
+    var simBenefitCustom = document.getElementById("simBenefitCustom");
+    var simRewardCustom = document.getElementById("simRewardCustom");
+    var simBaseVal = document.getElementById("simBaseVal");
+    var simIntroVal = document.getElementById("simIntroVal");
+    var simGenVal = document.getElementById("simGenVal");
+    var simProfit = document.getElementById("simProfit");
+    var simProfitSub = document.getElementById("simProfitSub");
+    var simNewTotal = document.getElementById("simNewTotal");
+    var simNewSub = document.getElementById("simNewSub");
+    var simRevenue = document.getElementById("simRevenue");
+    var simRevenueSub = document.getElementById("simRevenueSub");
+    var simMaterial = document.getElementById("simMaterial");
+    var simMaterialSub = document.getElementById("simMaterialSub");
+    var simBenefits = document.getElementById("simBenefits");
+    var simBenefitsSub = document.getElementById("simBenefitsSub");
+    var simGenRows = document.getElementById("simGenRows");
+    var simGenTotal = document.getElementById("simGenTotal");
+    var simIntroBtns = simRoot.querySelectorAll("[data-intro]");
+
+    var simNum = function (n) { return Math.round(n).toLocaleString("ko-KR"); };
+    var simWon = function (n) { return (n < 0 ? "-" : "") + simNum(Math.abs(n)) + "원"; };
+    var simInt = function (v) {
+      var d = String(v == null ? "" : v).replace(/[^0-9]/g, "");
+      return d ? parseInt(d, 10) : 0;
+    };
+    var simRangeFill = function (el) {
+      var min = parseFloat(el.min) || 0;
+      var max = parseFloat(el.max) || 100;
+      var pct = max === min ? 0 : ((parseFloat(el.value) - min) / (max - min)) * 100;
+      el.style.setProperty("--pct", Math.max(0, Math.min(100, pct)) + "%");
+    };
+    var simFormatInput = function (el) {
+      var caret = el.selectionStart;
+      var digitsBefore = typeof caret === "number" ? el.value.slice(0, caret).replace(/[^0-9]/g, "").length : null;
+      var raw = el.value.replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "");
+      if (raw.length > 9) { raw = raw.slice(0, 9); }
+      el.value = raw ? parseInt(raw, 10).toLocaleString("ko-KR") : "";
+      if (el === document.activeElement && digitsBefore !== null) {
+        var pos = 0, seen = 0, val = el.value;
+        while (pos < val.length && seen < digitsBefore) {
+          if (val.charAt(pos) >= "0" && val.charAt(pos) <= "9") { seen++; }
+          pos++;
+        }
+        try { el.setSelectionRange(pos, pos); } catch (err) {}
+      }
+    };
+    var simChecked = function (name) {
+      var el = simRoot.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : "";
+    };
+
+    var simUpdate = function () {
+      var base = parseInt(simBase.value, 10) || 1;
+      var intro = parseInt(simIntro.value, 10) || 1;
+      var gens = parseInt(simChecked("simGen"), 10) || 1;
+      var price = Math.min(1000000, simInt(simPrice.value));
+      var costRate = Math.min(100, simInt(simCost.value));
+
+      var benefit = simChecked("simBenefit");
+      var benefitUnit = 0;
+      if (benefit === "custom") { benefitUnit = Math.min(1000000, simInt(simBenefitCustomVal.value)); }
+      else if (benefit === "drink") { benefitUnit = 1500; }
+      else { benefitUnit = price * (parseFloat(benefit) / 100); }
+
+      var rewardVal = simChecked("simReward");
+      var rewardEvery = 0, rewardAmt = 0;
+      if (rewardVal === "custom") {
+        rewardEvery = Math.max(1, Math.min(1000, simInt(simRewardEvery.value)));
+        rewardAmt = Math.min(1000000, simInt(simRewardAmt.value));
+      } else if (rewardVal !== "none") {
+        var parts = rewardVal.split(":");
+        rewardEvery = parseInt(parts[0], 10) || 1;
+        rewardAmt = parseInt(parts[1], 10) || 0;
+      }
+
+      simBenefitCustom.classList.toggle("is-open", benefit === "custom");
+      simRewardCustom.classList.toggle("is-open", rewardVal === "custom");
+
+      simBaseVal.textContent = base + "명";
+      simIntroVal.textContent = intro + "명";
+      simGenVal.textContent = gens + "대까지";
+      simRangeFill(simBase);
+      simRangeFill(simIntro);
+      for (var b = 0; b < simIntroBtns.length; b++) {
+        simIntroBtns[b].classList.toggle("is-active", parseInt(simIntroBtns[b].getAttribute("data-intro"), 10) === intro);
+      }
+
+      var counts = [];
+      var totalNew = 0;
+      var count = base;
+      var maxCount = 0;
+      for (var g = 1; g <= gens; g++) {
+        count = count * intro;
+        counts.push(count);
+        totalNew += count;
+        if (count > maxCount) { maxCount = count; }
+      }
+
+      /* 소개자 리워드: 초기 단골(0대)부터 gens-1대까지의 소개자가 각각 floor(intro / 기준 인원)회 수령 */
+      var rewardTotal = 0;
+      if (rewardEvery > 0 && rewardAmt > 0) {
+        var perReferrer = Math.floor(intro / rewardEvery);
+        if (perReferrer > 0) {
+          var referrers = 0;
+          var rc = base;
+          for (var r = 0; r < gens; r++) {
+            referrers += rc;
+            rc = rc * intro;
+          }
+          rewardTotal = referrers * perReferrer * rewardAmt;
+        }
+      }
+
+      var revenue = totalNew * price;
+      var material = revenue * (costRate / 100);
+      var firstBenefits = totalNew * benefitUnit;
+      var benefitTotal = firstBenefits + rewardTotal;
+      var net = revenue - material - benefitTotal;
+
+      simProfit.textContent = simWon(net);
+      simProfit.classList.toggle("is-neg", net < 0);
+      simProfitSub.textContent = totalNew > 0 ? "신규 손님 " + simNum(totalNew) + "명 · 1인당 평균 " + simWon(net / totalNew) : "";
+      simNewTotal.textContent = simNum(totalNew) + "명";
+      simNewSub.textContent = "초기 단골 " + base + "명에서 시작 · " + gens + "대까지";
+      simRevenue.textContent = simWon(revenue);
+      simRevenueSub.textContent = "객단가 " + simWon(price) + " × " + simNum(totalNew) + "명";
+      simMaterial.textContent = simWon(material);
+      simMaterialSub.textContent = "매출 × 원가율 " + costRate + "%";
+      simBenefits.textContent = simWon(benefitTotal);
+      simBenefitsSub.textContent = "첫 방문 혜택 " + simWon(firstBenefits) + " + 리워드 " + simWon(rewardTotal);
+      simGenTotal.textContent = gens + "대까지 · 합계 " + simNum(totalNew) + "명";
+
+      var rowsHtml = "";
+      for (var k = 0; k < counts.length; k++) {
+        var pct = maxCount > 0 ? (counts[k] / maxCount) * 100 : 0;
+        rowsHtml += '<div class="sim-gen__row"><span>' + (k + 1) + '대</span><div class="sim-gen__bar" aria-hidden="true"><i style="width:' + Math.max(4, pct).toFixed(1) + '%"></i></div><b>' + simNum(counts[k]) + '명</b></div>';
+      }
+      simGenRows.innerHTML = rowsHtml;
+    };
+
+    simBase.addEventListener("input", simUpdate);
+    simIntro.addEventListener("input", simUpdate);
+    simRoot.addEventListener("change", function (e) {
+      if (e.target && (e.target.name === "simGen" || e.target.name === "simBenefit" || e.target.name === "simReward")) {
+        simUpdate();
+      }
+    });
+    for (var sb = 0; sb < simIntroBtns.length; sb++) {
+      simIntroBtns[sb].addEventListener("click", function () {
+        simIntro.value = this.getAttribute("data-intro");
+        simUpdate();
+      });
+    }
+    var simNumInputs = [simPrice, simCost, simBenefitCustomVal, simRewardEvery, simRewardAmt];
+    for (var sn = 0; sn < simNumInputs.length; sn++) {
+      (function (el) {
+        el.addEventListener("input", function () { simFormatInput(el); simUpdate(); });
+        el.addEventListener("blur", function () {
+          var min = parseFloat(el.getAttribute("data-min"));
+          var max = parseFloat(el.getAttribute("data-max"));
+          if (isNaN(min)) { min = 0; }
+          if (isNaN(max)) { max = 100000000; }
+          var val = simInt(el.value);
+          if (el.value === "" || val < min) { val = min; }
+          if (val > max) { val = max; }
+          el.value = val.toLocaleString("ko-KR");
+          simUpdate();
+        });
+      })(simNumInputs[sn]);
+    }
+    simUpdate();
   }
 
   /* ── 모바일 메뉴 ── */
