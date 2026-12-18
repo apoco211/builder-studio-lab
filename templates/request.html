@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>고객 수정 요청</title>
+<meta name="description" content="납품 후 수정 요청을 남기는 페이지입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 21l8-10 3 4 3-3v9H9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* =========================================================================
+   고객 수정 요청 페이지 (단일 파일 템플릿)
+   - 빌드 도구·외부 라이브러리 없이 이 파일 하나로 동작합니다.
+   - 납품 레포에 그대로 복사한 뒤, 아래 <script> 맨 위 CONFIG 값만 고치면 됩니다.
+   - 수정 항목은 [+ 수정 항목 추가]로 2개, 3개… 늘려 한 번에 보낼 수 있습니다.
+   - 항목마다 📷 로 캡처 사진 1장을 붙일 수 있습니다. 파일을 고르거나, 캡처한 이미지를
+     복사해 항목 안에서 Ctrl+V 로 붙여넣어도 됩니다. 고른/붙여넣은 사진은 이 브라우저에서
+     긴 변 1200px · JPEG 0.75 로 줄여(한 장 200KB 안팎) payload 의 items[].imageDataUrl 로 보냅니다.
+   - 테마: data-theme="blue|dark|mint" (URL ?theme=mint 로도 전환)
+   ========================================================================= */
+
+/* ── 테마 1. 깔끔 블루 (기본) ───────────────────────────────────────────── */
+:root,
+[data-theme="blue"] {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --ink: #0f1b2d;
+  --muted: #5b6b80;
+  --line: #dfe6ef;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8f0fe;
+  --ok: #0f7b53;
+  --warn: #b4451f;
+  --danger: #c62828;
+  --shadow: 0 10px 30px rgba(15, 27, 45, .07);
+}
+
+/* ── 테마 2. 프리미엄 다크 ─────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg: #0b0f1a;
+  --surface: #141a26;
+  --surface-2: #1a2130;
+  --ink: #eef2f8;
+  --muted: #a3b0c2;
+  --line: #2a3342;
+  --accent: #d4b26a;
+  --accent-ink: #12161f;
+  --accent-soft: #2b2416;
+  --ok: #57d9a3;
+  --warn: #f0b357;
+  --danger: #ff8a80;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+/* ── 테마 3. 산뜻 민트 ─────────────────────────────────────────────────── */
+[data-theme="mint"] {
+  --bg: #f2fbf8;
+  --surface: #ffffff;
+  --surface-2: #f3fbf8;
+  --ink: #0e2b26;
+  --muted: #4d6f68;
+  --line: #d4ece5;
+  --accent: #0f9d78;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2f6f0;
+  --ok: #0f7b53;
+  --warn: #b45309;
+  --danger: #c62828;
+  --shadow: 0 10px 30px rgba(14, 43, 38, .07);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic",
+               "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 36px) clamp(14px, 4vw, 32px) 48px;
+}
+
+/* ── 상단: 프로젝트명 + 테마 전환 ─────────────────────────────────────── */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+}
+
+.brand { min-width: 0; }
+
+.brand__name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+
+.brand__meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.theme-switch {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.theme-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1;
+  padding: 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ── 제목·케어 배지 ───────────────────────────────────────────────────── */
+.hero { margin: clamp(20px, 4vw, 30px) 0 18px; }
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(23px, 5.4vw, 33px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 9px 13px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+.badge.is-paid {
+  border-color: var(--warn);
+  background: transparent;
+  color: var(--warn);
+}
+
+.badge.is-unknown {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.care-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── 카드·폼 ──────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 3.6vw, 28px);
+  box-shadow: var(--shadow);
+}
+
+.sec + .sec { margin-top: 22px; }
+
+.sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.sec-title small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; }
+
+@media (min-width: 620px) {
+  .grid--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+.field { display: block; min-width: 0; }
+
+.field__label,
+.chips > legend {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.req {
+  color: var(--accent);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 12px 13px;
+  font: inherit;
+  font-size: 16px; /* iOS 에서 입력할 때 화면이 확대되지 않도록 16px 이상 */
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select {
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+textarea {
+  min-height: 92px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder { color: var(--muted); opacity: .72; }
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.field.is-invalid input,
+.field.is-invalid textarea,
+.field.is-invalid select { border-color: var(--danger); }
+
+.hint {
+  display: block;
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.err {
+  display: none;
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+.field.is-invalid .err { display: block; }
+
+.counter {
+  display: block;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ── 수정 항목 목록 ───────────────────────────────────────────────────── */
+.items { display: block; }
+
+.item {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.item + .item { margin-top: 12px; }
+
+.item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.item__title {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.item__no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.item__remove {
+  padding: 5px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  text-decoration: underline;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.item__remove:hover { color: var(--danger); }
+
+.item .field + .field,
+.item .field + .chips,
+.item .chips + .field { margin-top: 12px; }
+
+.add {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add:hover { background: var(--accent-soft); }
+
+.add[disabled] { opacity: .5; cursor: default; background: transparent; }
+
+/* 긴급도 선택 */
+.chips {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.chips legend { font-size: 13px; }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip { position: relative; display: inline-flex; }
+
+.chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip span {
+  display: inline-block;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 1px;
+}
+
+/* 캡처 사진 첨부 */
+.shot {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.shot__row {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+
+.shot__pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.shot__pick:hover { border-color: var(--accent); color: var(--accent); }
+
+.shot__pick input[type="file"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.shot__pick:focus-within {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.shot__state {
+  flex: 1 1 140px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.shot__state[data-tone="warn"] { color: var(--warn); font-weight: 700; }
+.shot__state[data-tone="err"] { color: var(--danger); font-weight: 700; }
+
+.shot__preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.shot__preview[hidden] { display: none; }
+
+.shot__thumb {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.shot__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.shot__name {
+  display: block;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shot__size { color: var(--muted); }
+
+.shot__x {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shot__x:hover { border-color: var(--danger); color: var(--danger); }
+
+/* 동의·제출 */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+
+.consent.is-invalid { color: var(--danger); }
+
+.submit {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit[disabled] { opacity: .65; cursor: progress; }
+
+.status {
+  margin: 12px 0 0;
+  min-height: 1.2em;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.status[data-state="err"] { color: var(--danger); }
+.status[data-state="ok"] { color: var(--ok); }
+
+.fallback { margin: 10px 0 0; font-size: 13.5px; }
+.fallback a { color: var(--accent); font-weight: 700; }
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* 완료 카드 */
+.done { display: none; }
+.done.is-open { display: block; }
+.done__tick { margin: 0 0 6px; font-size: 30px; line-height: 1; }
+.done h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.01em; }
+.done p { margin: 0 0 10px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.done__id {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.again {
+  margin-top: 6px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 하단 안내 */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 22px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.foot a { color: var(--accent); }
+
+@media (max-width: 400px) {
+  .theme-switch button { padding: 7px 9px; font-size: 12px; }
+  .badge { font-size: 13px; padding: 8px 11px; }
+  .item { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="brand__name" id="brandName">프로젝트</div>
+      <div class="brand__meta" id="brandMeta">고객 수정 요청</div>
+    </div>
+    <div class="theme-switch" role="group" aria-label="화면 테마">
+      <button type="button" data-theme-set="blue" aria-pressed="true">깔끔 블루</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">프리미엄 다크</button>
+      <button type="button" data-theme-set="mint" aria-pressed="false">산뜻 민트</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>수정 요청</h1>
+    <p class="lead">납품 후 고치고 싶은 부분을 남겨 주세요. 여러 항목을 한 번에 보내도 됩니다. 확인한 뒤 남겨 주신 방법으로 연락드립니다.</p>
+    <span class="badge" id="careBadge" hidden><span class="badge__dot" aria-hidden="true"></span><span id="careBadgeText"></span></span>
+    <p class="care-note" id="careNote" hidden></p>
+  </div>
+
+  <form class="card" id="requestForm" novalidate>
+
+    <section class="sec" aria-labelledby="itemsTitle">
+      <h2 class="sec-title" id="itemsTitle">수정 항목 <small>화면/위치와 내용을 한 쌍으로 적어 주세요</small></h2>
+      <p class="hint" id="itemsHint" style="margin:0 0 10px">화면을 캡처해 두셨다면 항목마다 <strong>📷 캡처 사진 첨부</strong>로 한 장씩 붙여 주세요. 캡처한 이미지를 복사해 항목 안에서 <strong>Ctrl+V</strong>로 붙여넣어도 됩니다. 올린 사진은 자동으로 긴 변 1200px 이내 · JPEG로 줄여 <strong>한 장 200KB 안팎</strong>으로 보내니, 용량 걱정 없이 올리셔도 됩니다. (사진은 선택 사항입니다)</p>
+      <div class="items" id="items"></div>
+      <button type="button" class="add" id="addItem">+ 수정 항목 추가</button>
+    </section>
+
+    <section class="sec" aria-labelledby="contactTitle">
+      <h2 class="sec-title" id="contactTitle">연락처 <small>확인 결과를 알려 드릴 곳</small></h2>
+      <div class="grid grid--two">
+        <label class="field" id="f-name">
+          <span class="field__label">요청자명 <span class="req" aria-hidden="true">*</span></span>
+          <input type="text" id="r-name" name="name" autocomplete="name" maxlength="40" placeholder="성함 또는 업체명">
+          <span class="err">요청자명을 적어 주세요.</span>
+        </label>
+        <label class="field" id="f-contact">
+          <span class="field__label">연락처 <span class="req" aria-hidden="true">*</span></span>
+          <input type="text" id="r-contact" name="contact" autocomplete="tel" maxlength="80" placeholder="전화번호 또는 이메일">
+          <span class="err">전화번호 또는 이메일을 정확히 적어 주세요.</span>
+        </label>
+      </div>
+      <label class="field" id="f-channel" style="margin-top:15px">
+        <span class="field__label">확인 방법</span>
+        <select id="r-channel" name="channel">
+          <option value="전화">전화</option>
+          <option value="문자">문자</option>
+          <option value="카카오톡">카카오톡</option>
+          <option value="이메일">이메일</option>
+        </select>
+        <span class="hint">연락받으실 방법을 골라 주세요.</span>
+      </label>
+    </section>
+
+    <label class="consent" id="consentRow" for="r-agree">
+      <input type="checkbox" id="r-agree" name="agree">
+      <span>입력하신 정보는 이 수정 요청 응대에만 사용합니다.</span>
+    </label>
+
+    <input type="text" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button type="submit" class="submit" id="submitBtn">수정 요청 보내기</button>
+    <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+    <p class="fallback" id="fallback" hidden><a id="fallbackLink" href="#" rel="noopener" target="_blank">다른 방법으로 문의하기</a></p>
+  </form>
+
+  <section class="card done" id="doneCard" aria-live="polite">
+    <p class="done__tick" aria-hidden="true">✓</p>
+    <h2>접수되었습니다</h2>
+    <p>접수ID <span class="done__id" id="doneId">-</span></p>
+    <p id="doneMsg">남겨 주신 방법으로 연락드리겠습니다.</p>
+    <button type="button" class="again" id="againBtn">새 요청 작성</button>
+  </section>
+
+  <footer class="foot">
+    <div id="footLeft">© 프로젝트</div>
+    <div><a id="footLink" href="#" rel="noopener" target="_blank" hidden>문의하기</a></div>
+  </footer>
+
+</div>
+
+<!-- 수정 항목 1개를 찍어 내는 틀 (JS가 복제해 씁니다) -->
+<template id="itemTpl">
+  <section class="item" data-item>
+    <div class="item__head">
+      <h3 class="item__title"><span class="item__no">1</span><span class="item__title-text">번째 수정 항목</span></h3>
+      <button type="button" class="item__remove" data-remove>삭제</button>
+    </div>
+
+    <label class="field" data-f="screen">
+      <span class="field__label">수정할 화면 / 위치 <span class="req" aria-hidden="true">*</span></span>
+      <input type="text" data-k="screen" maxlength="80" placeholder="예: 첫 화면 상단 로고, 예약 완료 화면의 버튼 문구">
+      <span class="err">어느 화면의 어느 부분인지 적어 주세요.</span>
+    </label>
+
+    <label class="field" data-f="detail">
+      <span class="field__label">수정 요청 내용 <span class="req" aria-hidden="true">*</span></span>
+      <textarea data-k="detail" maxlength="300" rows="3" placeholder="무엇을 어떻게 바꾸고 싶은지 적어 주세요. (예: 버튼 색을 조금 더 진하게, 문구를 '예약하기'로)"></textarea>
+      <span class="counter" data-counter aria-hidden="true">0 / 300</span>
+      <span class="err">바꾸고 싶은 내용을 5자 이상 적어 주세요.</span>
+    </label>
+
+    <fieldset class="chips">
+      <legend>긴급도</legend>
+      <div class="chip-list">
+        <label class="chip">
+          <input type="radio" name="urgency" value="일반" checked>
+          <span>일반</span>
+        </label>
+        <label class="chip">
+          <input type="radio" name="urgency" value="긴급">
+          <span>긴급</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="shot" data-f="shot">
+      <div class="shot__row">
+        <label class="shot__pick">
+          <input type="file" accept="image/*" data-k="image">
+          <span>📷 캡처 사진 첨부 · 붙여넣기(Ctrl+V)</span>
+        </label>
+        <span class="shot__state" data-shot-state></span>
+      </div>
+      <div class="shot__preview" data-shot-preview hidden>
+        <img class="shot__thumb" alt="첨부한 캡처 미리보기" data-shot-thumb>
+        <span class="shot__meta">
+          <span class="shot__name" data-shot-name></span>
+          <span class="shot__size" data-shot-size></span>
+        </span>
+        <button type="button" class="shot__x" data-shot-remove aria-label="첨부한 사진 빼기">✕</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+/* =========================================================================
+   [설정] 납품할 때 이 블록만 고치면 됩니다.
+   -------------------------------------------------------------------------
+   projectName : 고객 프로젝트 이름
+   deliveredAt : 납품일. 반드시 YYYY-MM-DD 형식. 7일 무상 케어 계산 기준.
+   webhookUrl  : 접수 웹훅 주소. 기본값은 빌더스튜디오랩 상담 폼이 쓰는
+                 Apps Script 주소(사이트 코드에 이미 공개된 주소)입니다.
+                 다른 시트로 받으려면 그 웹앱의 …/exec 주소로 바꾸세요.
+   defaultTheme: 처음 보여 줄 테마. "blue" | "dark" | "mint"
+                 (URL 에 ?theme=dark 처럼 붙이면 그 테마로 열립니다.)
+   clientName  : 요청자명 기본값. 빈 문자열("")이면 비워 둡니다.
+   ※ 이 파일에는 API 키·토큰 같은 비밀 값을 넣지 마세요.
+     공개된 GitHub Pages 등에 그대로 올라가는 파일입니다.
+   ※ 아래 값은 '퍼스플러스 MVP' 샘플입니다. 납품할 때 실제 값으로 바꾸세요.
+   -------------------------------------------------------------------------
+   여러 페이지에서 같은 파일을 재사용하며 값만 다르게 쓰려면, 이 파일을 부르는
+   페이지에서 아래처럼 먼저 값을 지정해도 됩니다(선택).
+     window.REQUEST_CONFIG = { projectName: "OO 앱", deliveredAt: "2026-12-20" };
+   (script 태그 안에 넣습니다. 이 주석에는 script 닫는 태그를 그대로 적지 않습니다 —
+    HTML 은 주석 안이라도 그 글자를 보면 스크립트를 끝내기 때문입니다.)
+   ========================================================================= */
+var CONFIG = Object.assign({
+  projectName: "퍼스플러스 MVP",
+  /* 예시 납품일 — 미리보기에서 '무상 케어' 배지가 보이도록 최근 날짜로 두었습니다.
+     실제 납품일(YYYY-MM-DD)로 바꾸면 그 날부터 7일이 무상 케어 기간이 됩니다. */
+  deliveredAt: "2026-12-15",
+  webhookUrl: "https://script.google.com/macros/s/AKfycbwgVc_1su78VtToJaSlklBRM04ZcsIUftq6K_cLYjlFWM8D8hI0Isw4N9wCqSqu_ls5Gg/exec",
+  defaultTheme: "blue",
+  clientName: "손윤혁",
+
+  /* 7일 무상 케어 */
+  careDays: 7,
+  careFreeLabel: "무상 단순 수정 · 7일 케어 기간",
+  carePaidLabel: "유료 유지보수 구간",
+  carePaidNote: "건별 유지보수 33,000원~ / 월간 관리 케어 50,000원~",
+  careHint: "문구·색·배치 같은 단순 수정 기준입니다. 기능 추가·화면 새로 만들기는 별도 견적입니다.",
+
+  /* 시트 구분값 (아래 [시트 연동 규격] 참고) */
+  source: "client_support",       /* utm_source */
+  medium: "request_page",         /* utm_medium */
+  sheetType: "고객 수정 요청",     /* 희망 상품 칸에 들어가는 구분값 */
+
+  /* 문의 안내 */
+  supportLabel: "숨고 1:1 상담으로 문의",
+  supportHref: "https://soomgo.com/profile/users/7551907",
+  hours: "평일 09:00~21:00",
+
+  /* 한 번에 보낼 수 있는 최대 항목 수 */
+  maxItems: 8,
+
+  /* 항목별 캡처 사진 — 고른 이미지를 브라우저에서 줄여 보냅니다 */
+  imgMax: 1200,      /* 긴 변 최대 px */
+  imgQuality: 0.75,  /* JPEG 압축 품질 */
+  imgTargetKB: 200   /* 한 장 목표 용량(KB). 넘으면 화질·크기를 한 번 더 낮춥니다 */
+}, (typeof window !== "undefined" && window.REQUEST_CONFIG) || {});
+
+(function () {
+  "use strict";
+
+  var THEMES = ["blue", "dark", "mint"];
+  var MAX_IDEA = 1000;   /* 시트 '내용' 칸에 넣을 요약 길이 상한 */
+
+  var form = document.getElementById("requestForm");
+  var itemList = document.getElementById("items");
+  var itemTpl = document.getElementById("itemTpl");
+  var addBtn = document.getElementById("addItem");
+  var statusEl = document.getElementById("formStatus");
+  var submitBtn = document.getElementById("submitBtn");
+  var doneCard = document.getElementById("doneCard");
+  var doneId = document.getElementById("doneId");
+  var doneMsg = document.getElementById("doneMsg");
+  var fallback = document.getElementById("fallback");
+  var fallbackLink = document.getElementById("fallbackLink");
+  var busy = false;
+  var lastSubmitAt = 0;
+  var uid = 0;
+  var pendingShots = 0;   /* 지금 압축 중인 사진 수 — 0 이 아니면 제출을 잠시 막습니다 */
+  var lastShotItem = null;   /* 마지막으로 만진 수정 항목 — 포커스 없이 Ctrl+V 할 때 이 항목으로 붙입니다 */
+
+  /* ── 날짜: 로컬 타임존 자정 기준 일수 계산 ─────────────────────────── */
+  /* "YYYY-MM-DD" 를 로컬 자정 Date 로 읽고, UTC 달력 일수로 바꿔 빼면
+     서머타임·시간대와 무관하게 '달력상 하루' 단위로 정확히 셉니다. */
+  function parseLocalDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value == null ? "" : value).trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function dayNumber(dt) {
+    return Math.round(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / 86400000);
+  }
+
+  function todayLocal() {
+    var now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  function careState() {
+    var delivered = parseLocalDate(CONFIG.deliveredAt);
+    if (!delivered) return { kind: "unknown" };
+    var days = Math.max(1, parseInt(CONFIG.careDays, 10) || 7);
+    var elapsed = dayNumber(todayLocal()) - dayNumber(delivered);
+    if (elapsed < 0) return { kind: "free", elapsed: 0, remain: days, future: true };
+    if (elapsed < days) return { kind: "free", elapsed: elapsed, remain: days - elapsed };
+    return { kind: "paid", elapsed: elapsed };
+  }
+
+  function careText() {
+    var s = careState();
+    if (s.kind === "unknown") {
+      return {
+        badge: "납품일 미설정",
+        note: "관리자에게 deliveredAt(납품일) 설정을 요청해 주세요.",
+        sheet: "케어 상태 미확인"
+      };
+    }
+    if (s.kind === "free") {
+      var note = s.future
+        ? "납품 예정 기준 · 무상 케어 " + s.remain + "일"
+        : "납품일 D+" + s.elapsed + " · 무상 케어 " + s.remain + "일 남음";
+      return {
+        badge: CONFIG.careFreeLabel,
+        note: note + " — " + CONFIG.careHint,
+        sheet: "무상(" + CONFIG.careDays + "일 케어, D+" + s.elapsed + ", " + s.remain + "일 남음)"
+      };
+    }
+    return {
+      badge: CONFIG.carePaidLabel,
+      note: "납품일로부터 " + s.elapsed + "일 지났습니다 — " + CONFIG.carePaidNote + " · " + CONFIG.careHint,
+      sheet: "유료(D+" + s.elapsed + ") · " + CONFIG.carePaidNote
+    };
+  }
+
+  /* ── 테마 ─────────────────────────────────────────────────────────── */
+  function readTheme() {
+    var q = "";
+    try { q = (new URLSearchParams(location.search).get("theme") || "").toLowerCase(); } catch (e) {}
+    if (THEMES.indexOf(q) >= 0) return q;
+    var saved = "";
+    try { saved = localStorage.getItem("cr_theme") || ""; } catch (e) {}
+    if (THEMES.indexOf(saved) >= 0) return saved;
+    return THEMES.indexOf(CONFIG.defaultTheme) >= 0 ? CONFIG.defaultTheme : "blue";
+  }
+
+  function applyTheme(name) {
+    if (THEMES.indexOf(name) < 0) name = "blue";
+    document.documentElement.setAttribute("data-theme", name);
+    var buttons = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-theme-set") === name ? "true" : "false");
+    }
+  }
+
+  /* ── 문구 채우기 ──────────────────────────────────────────────────── */
+  function paint() {
+    var name = String(CONFIG.projectName || "").trim() || "프로젝트";
+    document.title = name + " · 수정 요청";
+    document.getElementById("brandName").textContent = name;
+    document.getElementById("brandMeta").textContent = CONFIG.hours ? "고객 수정 요청 · " + CONFIG.hours : "고객 수정 요청";
+    document.getElementById("footLeft").textContent = "© " + name;
+
+    if (CONFIG.supportHref && CONFIG.supportLabel) {
+      var link = document.getElementById("footLink");
+      link.href = CONFIG.supportHref;
+      link.textContent = CONFIG.supportLabel;
+      link.hidden = false;
+      fallbackLink.href = CONFIG.supportHref;
+      fallbackLink.textContent = CONFIG.supportLabel;
+    }
+
+    var st = careState();
+    var c = careText();
+    var badge = document.getElementById("careBadge");
+    document.getElementById("careBadgeText").textContent = c.badge;
+    badge.className = "badge" + (st.kind === "paid" ? " is-paid" : st.kind === "unknown" ? " is-unknown" : "");
+    badge.hidden = false;
+    var note = document.getElementById("careNote");
+    note.textContent = c.note;
+    note.hidden = false;
+
+    if (CONFIG.clientName) document.getElementById("r-name").value = String(CONFIG.clientName).slice(0, 40);
+
+    if (!/^https?:\/\//.test(String(CONFIG.webhookUrl || ""))) {
+      submitBtn.disabled = true;
+      setStatus("err", "지금은 자동 접수가 닫혀 있습니다. 아래 상담 링크로 알려 주세요.");
+      fallback.hidden = false;
+    }
+  }
+
+  function setStatus(state, message) {
+    statusEl.setAttribute("data-state", state || "");
+    statusEl.textContent = message || "";
+  }
+
+  /* ── 캡처 사진: 브라우저에서 줄이기 (긴 변 1200px · JPEG) ────────── */
+  /* 항목마다 사진 1장. 고른 파일을 <canvas> 에 그려 긴 변을 imgMax 까지 줄이고
+     JPEG 로 압축합니다. 결과가 imgTargetKB 를 넘으면 화질·크기를 낮춰 한 번 더
+     줄입니다. 서버로는 data:image/jpeg;base64,… 한 덩어리로 나갑니다. */
+  var IMG_MAX = Math.max(240, parseInt(CONFIG.imgMax, 10) || 1200);
+  var IMG_QUALITY = Math.min(0.95, Math.max(0.4, parseFloat(CONFIG.imgQuality) || 0.75));
+  var IMG_TARGET = Math.max(40, parseInt(CONFIG.imgTargetKB, 10) || 200) * 1024;
+
+  function sizeText(bytes) {
+    var n = Math.max(0, bytes || 0);
+    return n >= 1024 * 1024 ? (n / (1024 * 1024)).toFixed(1) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB";
+  }
+
+  /* data URL 의 실제 바이트 수 (base64 길이에서 패딩을 뺌) */
+  function dataUrlBytes(url) {
+    var s = String(url || "");
+    var at = s.indexOf(",");
+    if (at < 0) return 0;
+    var b64 = s.slice(at + 1);
+    var pad = b64.slice(-2) === "==" ? 2 : b64.slice(-1) === "=" ? 1 : 0;
+    return Math.max(0, Math.floor(b64.length * 3 / 4) - pad);
+  }
+
+  function readAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.onerror = function () { reject(new Error("read")); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error("decode")); };
+      img.src = src;
+    });
+  }
+
+  function drawJpeg(img, maxSide, quality) {
+    var w = img.naturalWidth || img.width || 0;
+    var h = img.naturalHeight || img.height || 0;
+    if (!w || !h) throw new Error("decode");
+    var scale = Math.min(1, maxSide / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement("canvas");
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas");
+    ctx.fillStyle = "#ffffff";          /* 투명 PNG 가 검게 나오지 않도록 흰 배경 */
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return { url: canvas.toDataURL("image/jpeg", quality), width: cw, height: ch };
+  }
+
+  function compressImage(file) {
+    return readAsDataUrl(file).then(function (src) {
+      return loadImage(src).then(function (img) {
+        var out = drawJpeg(img, IMG_MAX, IMG_QUALITY);
+        var quality = IMG_QUALITY;
+        var maxSide = IMG_MAX;
+        var tries = 0;
+        /* 200KB 넘으면 화질 0.1씩, 크기 15%씩 줄여 다시 시도 (최대 3회) */
+        while (dataUrlBytes(out.url) > IMG_TARGET && tries < 3) {
+          tries += 1;
+          quality = Math.max(0.45, quality - 0.1);
+          maxSide = Math.max(480, Math.round(maxSide * 0.85));
+          out = drawJpeg(img, maxSide, quality);
+        }
+        var bytes = dataUrlBytes(out.url);
+        return {
+          name: String(file.name || "capture.jpg").slice(0, 120),
+          dataUrl: out.url,
+          bytes: bytes,
+          width: out.width,
+          height: out.height,
+          over: bytes > IMG_TARGET
+        };
+      });
+    });
+  }
+
+  /* ── 붙여넣기(Ctrl+V) 클립보드에서 이미지 파일만 골라내기 ──────────── */
+  /* 브라우저마다 clipboardData.items(파일 항목)만 있거나 files 만 있으므로 둘 다 봅니다.
+     텍스트만 복사했으면 빈 배열 → 붙여넣기 기본 동작을 건드리지 않습니다. */
+  function clipboardImageFiles(cd) {
+    var out = [];
+    if (!cd) return out;
+    var items = cd.items || [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it) continue;
+      if (String(it.kind || "") !== "file") continue;
+      if (!/^image\//i.test(String(it.type || ""))) continue;
+      var file = null;
+      try { file = it.getAsFile ? it.getAsFile() : null; } catch (e) { file = null; }
+      if (file) out.push(file);
+    }
+    if (!out.length) {
+      var files = cd.files || [];
+      for (var j = 0; j < files.length; j++) {
+        if (files[j] && /^image\//i.test(String(files[j].type || ""))) out.push(files[j]);
+      }
+    }
+    return out;
+  }
+
+  /* ── 수정 항목 추가 / 삭제 / 번호 매기기 ───────────────────────────── */
+  function itemNodes() {
+    return Array.prototype.slice.call(itemList.querySelectorAll("[data-item]"));
+  }
+
+  function renumber() {
+    var list = itemNodes();
+    list.forEach(function (item, i) {
+      item.querySelector(".item__no").textContent = String(i + 1);
+      item.querySelector("[data-remove]").hidden = list.length <= 1;
+    });
+    var full = list.length >= (parseInt(CONFIG.maxItems, 10) || 8);
+    addBtn.disabled = full;
+    addBtn.textContent = full ? "수정 항목은 최대 " + (parseInt(CONFIG.maxItems, 10) || 8) + "개까지 추가할 수 있습니다" : "+ 수정 항목 추가";
+  }
+
+  function addItem(focus) {
+    var list = itemNodes();
+    if (list.length >= (parseInt(CONFIG.maxItems, 10) || 8)) return null;
+
+    var node = itemTpl.content.firstElementChild.cloneNode(true);
+    uid += 1;
+    node.setAttribute("data-uid", "i" + uid);
+
+    /* 긴급도 라디오는 항목마다 따로 골라야 하므로 이름을 나눕니다. */
+    var radios = node.querySelectorAll('input[name="urgency"]');
+    for (var i = 0; i < radios.length; i++) radios[i].name = "urgency-" + uid;
+
+    var counter = node.querySelector("[data-counter]");
+    var detail = node.querySelector('[data-k="detail"]');
+    detail.addEventListener("input", function () {
+      counter.textContent = detail.value.length + " / 300";
+      node.querySelector('[data-f="detail"]').classList.remove("is-invalid");
+    });
+    var screen = node.querySelector('[data-k="screen"]');
+    screen.addEventListener("input", function () {
+      node.querySelector('[data-f="screen"]').classList.remove("is-invalid");
+    });
+
+    /* ── 항목별 캡처 사진 (상태는 이 항목 노드에만 붙습니다) ────────── */
+    var fileInput = node.querySelector('[data-k="image"]');
+    var shotState = node.querySelector("[data-shot-state]");
+    var shotPreview = node.querySelector("[data-shot-preview]");
+    var shotThumb = node.querySelector("[data-shot-thumb]");
+    var shotName = node.querySelector("[data-shot-name]");
+    var shotSize = node.querySelector("[data-shot-size]");
+    var shotToken = 0;   /* 사진을 빨리 두 번 고를 때 먼저 끝난 결과를 버립니다 */
+    node._shot = null;
+
+    function setShotState(text, tone) {
+      shotState.textContent = text || "";
+      if (tone) shotState.setAttribute("data-tone", tone);
+      else shotState.removeAttribute("data-tone");
+    }
+
+    function clearShot() {
+      shotToken += 1;
+      node._shot = null;
+      shotPreview.hidden = true;
+      shotThumb.removeAttribute("src");
+      shotName.textContent = "";
+      shotSize.textContent = "";
+      try { fileInput.value = ""; } catch (e) {}
+      setShotState("", "");
+    }
+
+    /* 잘못된 파일은 거절하되, 이미 붙어 있는 사진은 지우지 않습니다. */
+    function rejectFile(message) {
+      try { fileInput.value = ""; } catch (e) {}
+      setShotState(node._shot ? message + " (올린 사진은 그대로 둡니다)" : message, "err");
+    }
+
+    fileInput.addEventListener("change", function () {
+      var file = fileInput.files && fileInput.files[0];
+      if (file) attachShot(file, {});
+    });
+
+    /* ── 파일 선택·붙여넣기가 같은 길을 지나도록 한 곳에 모은 처리 ────
+       검증 → <canvas> 리사이즈(긴 변 1200px) → JPEG 압축(0.75, 200KB 안팎)
+       → 썸네일·✕ 삭제 버튼·node._shot 까지 기존과 동일합니다. */
+    function attachShot(file, mode) {
+      mode = mode || {};
+      if (!file) return;
+
+      if (!/^image\//i.test(String(file.type || ""))) {
+        rejectFile("이미지 파일만 붙일 수 있습니다 (JPG · PNG · WEBP).");
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        rejectFile("사진이 너무 큽니다(25MB 이하). 캡처로 다시 올려 주세요.");
+        return;
+      }
+
+      shotToken += 1;
+      var token = shotToken;
+      pendingShots += 1;
+      setShotState(mode.paste ? "붙여넣은 사진을 줄이는 중…" : "사진을 줄이는 중…", "");
+
+      compressImage(file).then(function (res) {
+        if (token !== shotToken) return;
+        node._shot = res;
+        shotThumb.src = res.dataUrl;
+        shotThumb.alt = res.name + " 미리보기";
+        shotPreview.hidden = false;
+        shotName.textContent = res.name;
+        shotSize.textContent = " · " + sizeText(res.bytes) + " · " + res.width + "×" + res.height;
+        var extra = mode.note ? " " + mode.note : "";
+        if (res.over) {
+          setShotState("한 장 목표(200KB)를 넘습니다 — 잘라서 다시 올리면 더 가벼워집니다." + extra, "warn");
+        } else {
+          setShotState("자동 압축 완료 · 빼려면 ✕" + extra, "");
+        }
+      }).catch(function () {
+        if (token !== shotToken) return;
+        rejectFile("사진을 줄이지 못했습니다. JPG·PNG로 저장해 다시 올려 주세요.");
+      }).then(function () {
+        pendingShots = Math.max(0, pendingShots - 1);
+      });
+    }
+
+    /* ── 붙여넣기(Ctrl+V): 클립보드에 이미지가 있을 때만 가로채 사진으로 붙임 ──
+       텍스트만 복사해 붙여넣을 때는 preventDefault 하지 않으므로
+       화면/위치·내용 입력란의 기본 글자 입력이 그대로 동작합니다. */
+    function takePastedImage(event) {
+      var files = clipboardImageFiles(event.clipboardData || window.clipboardData);
+      if (!files.length) return false;
+      event.preventDefault();
+      event.__bslShotTaken = true;
+      lastShotItem = node;
+      attachShot(files[0], {
+        paste: true,
+        note: files.length > 1 ? "(여러 장 중 첫 장만 붙였습니다)" : ""
+      });
+      return true;
+    }
+    node.__takePastedImage = takePastedImage;
+
+    node.addEventListener("paste", function (event) {
+      if (event.__bslShotTaken) return;   /* 카드 → 문서 리스너로 두 번 들어오는 것 방지 */
+      takePastedImage(event);
+    });
+
+    /* 카드 안 아무 곳이나 만지면 이 항목을 기억해 둡니다(포커스 없는 Ctrl+V 용). */
+    node.addEventListener("focusin", function () { lastShotItem = node; });
+    node.addEventListener("pointerdown", function () { lastShotItem = node; });
+
+    node.querySelector("[data-shot-remove]").addEventListener("click", function () {
+      clearShot();
+      setStatus("", "");
+    });
+
+    node.querySelector("[data-remove]").addEventListener("click", function () {
+      if (itemNodes().length <= 1) return;
+      node.parentNode.removeChild(node);
+      renumber();
+      setStatus("", "");
+    });
+
+    itemList.appendChild(node);
+    renumber();
+    if (focus) {
+      try { screen.focus({ preventScroll: false }); } catch (e) {}
+    }
+    return node;
+  }
+
+  function readItem(node) {
+    var urg = node.querySelector('input[type="radio"]:checked');
+    var shot = node._shot || null;
+    return {
+      screen: node.querySelector('[data-k="screen"]').value.trim(),
+      detail: node.querySelector('[data-k="detail"]').value.trim(),
+      urgency: urg ? urg.value : "일반",
+      imageName: shot ? shot.name : "",
+      imageDataUrl: shot ? shot.dataUrl : ""
+    };
+  }
+
+  /* ── 입력 검증 ────────────────────────────────────────────────────── */
+  function looksLikeContact(value) {
+    var v = String(value || "").trim();
+    if (!v) return false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
+    var digits = v.replace(/[^0-9]/g, "");
+    return digits.length >= 8 && digits.length <= 15;
+  }
+
+  function mark(box, invalid) {
+    if (box) box.classList.toggle("is-invalid", !!invalid);
+  }
+
+  function validate(rows) {
+    var ok = true;
+    var firstBad = null;
+
+    itemNodes().forEach(function (node, i) {
+      var row = rows[i];
+      var screenBox = node.querySelector('[data-f="screen"]');
+      var detailBox = node.querySelector('[data-f="detail"]');
+      if (!row.screen) { mark(screenBox, true); ok = false; firstBad = firstBad || node; }
+      else mark(screenBox, false);
+      if (row.detail.length < 5) { mark(detailBox, true); ok = false; firstBad = firstBad || node; }
+      else mark(detailBox, false);
+    });
+
+    var nameEl = document.getElementById("r-name");
+    var contactEl = document.getElementById("r-contact");
+    if (!nameEl.value.trim()) { mark(document.getElementById("f-name"), true); ok = false; firstBad = firstBad || nameEl; }
+    else mark(document.getElementById("f-name"), false);
+    if (!looksLikeContact(contactEl.value)) { mark(document.getElementById("f-contact"), true); ok = false; firstBad = firstBad || contactEl; }
+    else mark(document.getElementById("f-contact"), false);
+
+    var agree = document.getElementById("r-agree");
+    document.getElementById("consentRow").classList.toggle("is-invalid", !agree.checked);
+    if (!agree.checked) { ok = false; firstBad = firstBad || agree; }
+
+    if (!ok) {
+      setStatus("err", "표시된 항목을 확인해 주세요.");
+      if (firstBad) {
+        try {
+          var target = firstBad.matches && firstBad.matches("[data-item]") ? firstBad : firstBad;
+          target.scrollIntoView({ block: "center" });
+          var field = firstBad.querySelector ? firstBad.querySelector("input, textarea, select") : firstBad;
+          if (field && field.focus) field.focus({ preventScroll: true });
+          if (firstBad.focus) firstBad.focus({ preventScroll: true });
+        } catch (e) {}
+      }
+    }
+    return ok;
+  }
+
+  /* ── payload ─────────────────────────────────────────────────────── */
+  function newSid() {
+    return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function channel() {
+    var el = document.getElementById("r-channel");
+    return el ? el.value : "전화";
+  }
+
+  function urgencyName(rows) {
+    var urgent = rows.filter(function (r) { return r.urgency === "긴급"; }).length;
+    return urgent ? "긴급 " + urgent + "건 포함" : "전체 일반";
+  }
+
+  /* 시트 '내용' 칸에 그대로 읽히도록 한 덩어리로 만듭니다.
+     Apps Script 는 아는 필드만 칸에 넣으므로, 새 칸을 만들지 않아도
+     항목 수·긴급도·화면 위치·케어 상태가 이 칸에 남습니다. */
+  function buildIdea(rows, care, name) {
+    var head = "[" + CONFIG.sheetType + "] " + CONFIG.projectName + " · " + rows.length + "건";
+    var shots = rows.filter(function (r) { return !!r.imageName; }).length;
+    var meta = "\n요청자: " + name + " / 확인 방법: " + channel() + " / " + urgencyName(rows) +
+               (shots ? " / 사진 " + shots + "장" : "") +
+               "\n케어 상태: " + care.sheet;
+
+    function assemble(limit) {
+      var body = rows.map(function (row, i) {
+        var att = row.imageName ? " [첨부: " + row.imageName + "]" : "";
+        return "\n" + (i + 1) + ". [" + row.urgency + "] " + row.screen +
+               "\n   → " + row.detail.slice(0, limit) + att;
+      }).join("");
+      return head + meta + body;
+    }
+
+    var limit = 300;
+    var text = assemble(limit);
+    while (text.length > MAX_IDEA && limit > 20) {
+      limit = Math.floor(limit * 0.7);
+      text = assemble(limit);
+    }
+    if (text.length > MAX_IDEA) text = text.slice(0, MAX_IDEA - 1) + "…";
+    return text;
+  }
+
+  function buildPayload(sid, rows, care) {
+    var name = document.getElementById("r-name").value.trim();
+    var site = form.elements.website ? String(form.elements.website.value || "") : "";
+    return {
+      /* ── 기존 상담 Apps Script 가 받는 필드 (시트 칸과 1:1) ── */
+      sid: sid,
+      name: name,                                                   /* 성함/업체명 */
+      contact: document.getElementById("r-contact").value.trim(),    /* 연락처 */
+      channel: channel(),                                           /* 희망 연락 방식 */
+      product: CONFIG.sheetType + " · " + CONFIG.projectName + " (" + rows.length + "건)", /* 희망 상품 = 구분값 */
+      idea: buildIdea(rows, care, name),                             /* 내용 */
+      utm_source: CONFIG.source,                                     /* client_support */
+      utm_medium: CONFIG.medium,                                     /* request_page */
+      utm_campaign: String(CONFIG.projectName || "").slice(0, 60),    /* 프로젝트명 */
+      page: location.origin + location.pathname,                     /* 유입 페이지 */
+      referrer: document.referrer || "",
+      /* ── 항목별 상세 + 캡처 사진 (Base64 data URL) ──
+         Apps Script 에서 payload.items[].imageDataUrl 을 드라이브에 저장하고
+         그 링크를 시트·알림 메일에 넣습니다. 사진이 없는 항목은 빈 문자열입니다. */
+      items: rows.map(function (row) {
+        return {
+          location: row.screen,
+          detail: row.detail,
+          urgency: row.urgency,
+          imageName: row.imageName || "",
+          imageDataUrl: row.imageDataUrl || ""
+        };
+      }),
+      /* ── 위젯이 함께 보내는 보조 필드 (시트에 없는 칸은 무시됩니다) ── */
+      kind: "request",
+      inquiryType: CONFIG.sheetType,
+      source: CONFIG.source,
+      website: site
+    };
+  }
+
+  /* ── 전송: cors → 실패하면 no-cors 로 한 번 더 (기존 폼과 같은 방식) ── */
+  function post(url, body) {
+    var headers = { "Content-Type": "text/plain;charset=utf-8" };
+    function retry() {
+      if (!window.fetch) return Promise.reject(new Error("network"));
+      return window.fetch(url, {
+        method: "POST", mode: "no-cors", redirect: "follow", cache: "no-store",
+        headers: headers, body: body
+      }).then(function () { return { ok: true, unverified: true }; });
+    }
+    return window.fetch(url, {
+      method: "POST", mode: "cors", redirect: "follow", cache: "no-store",
+      headers: headers, body: body
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }).then(function (text) {
+      var data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (data && data.ok === false) {
+        var err = new Error("rejected");
+        err.rejected = true;
+        throw err;
+      }
+      return { ok: true };
+    }).catch(function (err) {
+      if (err && err.rejected) throw err;
+      return retry();
+    });
+  }
+
+  function succeed(sid, count, unverified) {
+    busy = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "수정 요청 보내기";
+    form.hidden = true;
+    doneId.textContent = sid;
+    doneMsg.textContent = "수정 항목 " + count + "건이 접수되었습니다. 남겨 주신 방법(" + channel() + ")으로 연락드리겠습니다."
+      + (unverified ? " (회선 문제로 접수 확인 응답은 받지 못했지만 요청은 전송되었습니다. 접수ID로 문의해 주세요.)" : "");
+    doneCard.classList.add("is-open");
+    try { doneCard.scrollIntoView({ block: "center" }); } catch (e) {}
+  }
+
+  function fail(message) {
+    busy = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "수정 요청 보내기";
+    setStatus("err", message);
+    fallback.hidden = false;
+  }
+
+  /* ── 제출 ─────────────────────────────────────────────────────────── */
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (busy) return;
+
+    if (pendingShots > 0) {
+      setStatus("err", "사진을 줄이는 중입니다. 1~2초 뒤 다시 눌러 주세요.");
+      return;
+    }
+
+    var now = Date.now();
+    if (lastSubmitAt && now - lastSubmitAt < 8000) {
+      setStatus("err", "방금 접수되었습니다. 잠시 뒤 다시 시도해 주세요.");
+      return;
+    }
+
+    var rows = itemNodes().map(readItem);
+    if (!validate(rows)) return;
+
+    /* 허니팟: 사람이 채우지 않는 칸이 채워지면 조용히 끝냅니다. */
+    if (form.elements.website && String(form.elements.website.value || "").trim()) {
+      succeed("(미접수)", rows.length);
+      return;
+    }
+
+    var url = String(CONFIG.webhookUrl || "");
+    if (!/^https?:\/\//.test(url)) {
+      fail("지금은 자동 접수가 닫혀 있습니다. 아래 상담 링크로 알려 주세요.");
+      return;
+    }
+
+    busy = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "보내는 중…";
+    setStatus("sending", "보내는 중입니다… (5초 안에 끝나요)");
+
+    var care = careText();
+    var payload = buildPayload(newSid(), rows, care);
+
+    post(url, JSON.stringify(payload)).then(function (result) {
+      lastSubmitAt = Date.now();
+      succeed(payload.sid, rows.length, !!(result && result.unverified));
+    }).catch(function () {
+      fail("접수가 확인되지 않았습니다. 잠시 뒤 다시 눌러 주시거나 아래 상담 링크로 알려 주세요.");
+    });
+  });
+
+  /* ── 나머지 동작 ──────────────────────────────────────────────────── */
+  var themeButtons = document.querySelectorAll("[data-theme-set]");
+  for (var i = 0; i < themeButtons.length; i++) {
+    themeButtons[i].addEventListener("click", function () {
+      var name = this.getAttribute("data-theme-set");
+      applyTheme(name);
+      try { localStorage.setItem("cr_theme", name); } catch (e) {}
+    });
+  }
+
+  ["r-name", "r-contact"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", function () {
+      var box = el.closest(".field");
+      if (box) box.classList.remove("is-invalid");
+    });
+  });
+
+  document.getElementById("r-agree").addEventListener("change", function () {
+    document.getElementById("consentRow").classList.remove("is-invalid");
+  });
+
+  addBtn.addEventListener("click", function () { addItem(true); });
+
+  /* ── 문서 전체 붙여넣기 보조 ────────────────────────────────────
+     카드 안에 포커스가 없을 때(방금 사진 영역을 눌렀거나, 항목이 하나뿐일 때)도
+     Ctrl+V 한 이미지가 그 항목의 캡처로 들어가도록 대상 항목을 찾아 넘깁니다. */
+  function pasteTargetItem() {
+    var el = document.activeElement;
+    while (el && el !== document.body) {
+      if (el.hasAttribute && el.hasAttribute("data-item") && itemList.contains(el)) return el;
+      el = el.parentNode;
+    }
+    if (lastShotItem && itemList.contains(lastShotItem)) return lastShotItem;
+    var list = itemNodes();
+    return list.length === 1 ? list[0] : null;
+  }
+
+  document.addEventListener("paste", function (event) {
+    if (event.__bslShotTaken) return;
+    var target = pasteTargetItem();
+    if (target && target.__takePastedImage) target.__takePastedImage(event);
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function () {
+    itemList.innerHTML = "";
+    addItem(false);
+    form.reset();
+    document.getElementById("r-channel").value = "전화";
+    if (CONFIG.clientName) document.getElementById("r-name").value = String(CONFIG.clientName).slice(0, 40);
+    ["f-name", "f-contact"].forEach(function (id) { mark(document.getElementById(id), false); });
+    document.getElementById("consentRow").classList.remove("is-invalid");
+    doneCard.classList.remove("is-open");
+    form.hidden = false;
+    setStatus("", "");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "수정 요청 보내기";
+    try { itemList.querySelector('[data-k="screen"]').focus(); } catch (e) {}
+  });
+
+  applyTheme(readTheme());
+  paint();
+  addItem(false);
+})();
+</script>
+</body>
+</html>
