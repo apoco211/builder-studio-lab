@@ -12,6 +12,7 @@
 index.html                     홈페이지 본문 (모든 섹션)
 assets/styles.css              디자인
 assets/app.js                  모바일 메뉴 · 스크롤 등장 · 포트폴리오 자동 채우기
+assets/track.js                방문·이탈 추적 (page_view · funnel_step · funnel_drop · kakao_click · lead_submit)
 assets/og-image.png            카카오톡·메신저 등에 공유될 때 보이는 이미지 (1200×630)
 assets/ebook-client-checklist.pdf  사장님용 무료 전자책 (6쪽, 리드 마그넷)
 assets/logo-mark.png           로고(다크 타일) 512px 원본 — 아래 아이콘들의 바탕
@@ -28,6 +29,45 @@ scripts/make_ebook.py          무료 전자책 PDF 다시 만들기 (reportlab 
 .github/scripts/worker_answer.py @worker: 이슈에 답변 댓글을 다는 스크립트
 .github/scripts/worker_pr.py   @worker-pr: 이슈 내용대로 코드를 고쳐 PR을 만드는 스크립트
 ```
+
+## 방문·이탈 추적 (`assets/track.js`)
+
+유입 → 퍼널 4단계 → 카톡 클릭 → 신청 완료까지 어디서 빠지는지 보려고
+`index.html`·`funnel.html`이 함께 쓰는 기록 모듈입니다. 화면은 그대로이고
+`defer`로 붙어 사용자가 느끼는 지연은 없습니다. 연락처·이름 같은 개인정보는 보내지 않습니다.
+
+| 이벤트 | 언제 | 함께 남는 값 |
+|---|---|---|
+| `page_view` | 페이지 진입 | `src`·`utm_source`·`utm_medium`·`utm_campaign`·`page`·`referrer`·`sessionId` |
+| `funnel_step` | 퍼널 1~4단계 진입·이동 | `step` |
+| `funnel_drop` | 미완료 상태로 화면을 떠남(`visibilitychange`·`pagehide`) | `step`(마지막 도달 단계)·`reason`·`dwellMs` |
+| `kakao_click` | 카카오톡 채널(`pf.kakao.com/_NuxbDX`) 링크·버튼 클릭 | `href`·`label` |
+| `lead_submit` | 상담·퍼널 신청 완료 | `form`·`product` |
+
+보내는 곳은 상담 폼과 같은 Apps Script 웹앱(`assets/app.js`의 `ENDPOINT`) 하나입니다.
+`navigator.sendBeacon`을 먼저 쓰고, 안 되면 `fetch(…, { keepalive: true, mode: "no-cors" })`로
+보내며, 실패하면 조용히 버립니다.
+
+### 먼저 해 둘 일 — Apps Script가 추적 요청을 시트에 쓰지 않게
+
+추적 요청에는 모두 `eventType: "track"`이 붙습니다. 「📦 수주·포트폴리오 마스터 시트」에
+연결된 Apps Script(`bsl-consult-form`)의 `doPost` 맨 앞에서 이 값을 걸러야
+`상담접수` 탭에 빈 상담 행이 쌓이지 않습니다.
+
+```js
+function doPost(e) {
+  var d = JSON.parse(e.postData.contents);
+  // 방문·이탈 추적은 시트·메일과 무관하므로 바로 돌려보냅니다.
+  if (String(d.eventType || "") === "track") {
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  // … 이하 기존 상담접수 처리
+}
+```
+
+이 처리를 넣기 전에 `track.js`를 배포하면 `상담접수` 시트에 이름·연락처가 빈 행이
+쌓입니다. 순서를 지켜 주세요.
 
 ## 고칠 때
 

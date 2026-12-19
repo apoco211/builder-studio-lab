@@ -710,6 +710,7 @@
     }
   }
 </style>
+<script src="assets/track.js?v=1" defer></script>
 </head>
 <body>
 <div class="page">
@@ -1034,6 +1035,18 @@
   /* ── 3단계 4문항: 모두 선택 입력 ──
      · 업종·가게 이름 / 누가·어떤 상황 / 첫 화면·핵심 기능 / 참고·분위기 */
   var state = { step: 1, appType: "", pain: "", busy: false };
+
+  /* ── 방문·이탈 추적(assets/track.js) ─────────────────────────
+     화면·제출 흐름은 그대로 두고 기록만 남깁니다. 추적 모듈이 아직
+     실행되지 않았으면(defer) 대기열에 넣었다가 모듈이 비우고 보냅니다.
+     실패해도 조용히 넘어가 사용자는 아무 차이를 느끼지 못합니다. */
+  function track(name, data) {
+    if (window.bslTrack && window.bslTrack.event) {
+      window.bslTrack.event(name, data);
+      return;
+    }
+    (window.__bslTrackQueue = window.__bslTrackQueue || []).push([name, data]);
+  }
   var BIZ_MAX = 40;
   var WHO_MAX = 60;
   var SCREEN_MAX = 200;
@@ -1144,6 +1157,7 @@
 
   function showStep(n) {
     state.step = n;
+    track("funnel_step", { step: n });
     [1, 2, 3, 4].forEach(function (i) {
       document.getElementById("step" + i)
         .classList.toggle("active", i === n);
@@ -1241,6 +1255,7 @@
   function succeed() {
     state.busy = false;
     submitBtn.disabled = false;
+    track("lead_submit", { form: "funnel", step: state.step, choice: state.appType, pain: state.pain });
     document.getElementById("formArea").style.display = "none";
     var thanks = document.getElementById("thanksArea");
     thanks.classList.add("active");
@@ -1319,6 +1334,9 @@
 
   renderOptions("options1", APP_TYPES, "appType", "next1");
   renderOptions("options2", PAINS, "pain", "next2");
+
+  /* 1단계는 이미 열려 있으므로 진입으로 한 번 기록합니다. */
+  track("funnel_step", { step: 1, entry: 1 });
 
   document.getElementById("next1").addEventListener("click", function () {
     if (state.appType) { showStep(2); }
