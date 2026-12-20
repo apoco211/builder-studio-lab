@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>이벤트데이 — 팝업스토어·행사 게임기 맞춤 제작·렌탈 | 가챠머신·에어볼추첨기·룰렛돌림판·스톱워치</title>
+<meta name="description" content="더현대 서울·그랜드 하얏트 서울 현장을 만든 이벤트데이. 가챠머신·에어볼추첨기·룰렛돌림판·스톱워치 맞춤 제작·렌탈, 브랜드 랩핑 상담. 예상 견적을 바로 계산해 보세요.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23191423'/%3E%3Crect x='6' y='9' width='17' height='17' rx='2.5' fill='%23D9381E'/%3E%3Ccircle cx='28' cy='26' r='6' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#FFFFFF;
+  --gray:#F5F5F5;
+  --gray2:#F9F9F9;
+  --line:#E5E7EB;
+  --line-warm:#E8DFD6;
+  --ink:#191423;
+  --muted:#6B6575;
+  --vermilion:#D9381E;
+  --vermilion-dark:#B72C14;
+  --vermilion-tint:#FBEDE8;
+  --violet:#6C4CF1;
+  --violet-tint:#F5F2FF;
+  --radius:8px;
+  --radius-s:6px;
+  --radius-xs:4px;
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Nanum Gothic",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+@media(min-width:1040px){html{scroll-padding-top:82px}}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+p{margin:0 0 0}
+.container{width:min(1160px,100% - 40px);margin-left:auto;margin-right:auto}
+@media(max-width:340px){.container{width:calc(100% - 32px)}}
+.section{padding:52px 0}
+@media(min-width:960px){.section{padding:86px 0}}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.skip{position:absolute;left:0;top:0;z-index:200;background:var(--ink);color:#fff;padding:10px 14px;border-radius:0 0 6px 0;font-size:14px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;overflow:visible;clip-path:none;outline:2px solid var(--violet);outline-offset:2px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--radius-s);border:1px solid transparent;font-weight:700;font-size:15.5px;line-height:1.25;letter-spacing:-.01em;text-decoration:none;cursor:pointer;background:none;text-align:center;transition:background-color .15s,border-color .15s,color .15s}
+.btn svg{flex:none}
+.btn--primary{background:var(--vermilion);color:#fff}
+.btn--primary:hover{background:var(--vermilion-dark)}
+.btn--outline{background:#fff;border-color:var(--ink);color:var(--ink)}
+.btn--outline:hover{background:var(--gray)}
+.btn--ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn--lg{min-height:54px;padding:0 22px;font-size:16px}
+.btn--sm{min-height:44px;padding:0 14px;font-size:14px}
+@media(max-width:959px){.btn--sm{min-height:48px}}
+.btn[disabled]{opacity:.42;cursor:not-allowed}
+.btn__arrow{width:16px;height:16px}
+.only-wide{display:none}
+@media(min-width:960px){.only-wide{display:inline}}
+
+/* ---------- demo bar ---------- */
+.demo-bar{background:var(--gray2);border-top:3px solid var(--vermilion);border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--muted)}
+.demo-bar__in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;padding:8px 0;text-align:center}
+.demo-bar__tag{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:800}
+.demo-bar__tag::before{content:"";width:6px;height:6px;background:var(--vermilion);flex:none}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+@media(min-width:1040px){.header-inner{height:70px}}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
+.brand__logo{width:34px;height:34px;flex:none}
+@media(min-width:1040px){.brand__logo{width:38px;height:38px}}
+.brand__text{display:flex;flex-direction:column;line-height:1.1}
+.brand__name{font-size:17.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.brand__sub{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+.nav{display:none}
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-actions .btn{display:none}
+.menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:var(--radius-s);background:#fff;cursor:pointer}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:1px;transition:transform .18s,opacity .18s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(min-width:1040px){
+  .nav{display:flex;align-items:center;gap:22px}
+  .nav a{font-size:14.5px;font-weight:600;text-decoration:none;padding:8px 0;color:var(--ink);white-space:nowrap}
+  .nav a:hover{color:var(--vermilion)}
+  .header-actions .btn{display:inline-flex}
+  .menu-btn{display:none}
+}
+.mobile-menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:2px 20px 18px;box-shadow:0 18px 30px -24px rgba(25,20,35,.4)}
+.mobile-menu a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--line-warm);text-decoration:none;font-weight:700;font-size:16px;color:var(--ink)}
+.mobile-menu .btn{width:100%;margin-top:16px}
+@media(min-width:1040px){.mobile-menu{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:24px 0 0}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:30px}
+@media(min-width:960px){.hero{padding:50px 0 0}.hero__grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:48px;align-items:center;padding-bottom:54px}}
+.eyebrow{display:flex;align-items:flex-start;gap:8px;margin:0 0 14px;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.45}
+.eyebrow__sq{flex:none;width:8px;height:8px;background:var(--vermilion);margin-top:5px}
+.hero__q{position:relative;margin:0 0 12px;padding-left:14px;font-size:15px;font-weight:600;color:var(--muted);line-height:1.5}
+.hero__q::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;background:var(--vermilion)}
+.hero h1{margin:0 0 16px;font-size:clamp(28px,8.4vw,54px);line-height:1.17;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hl{color:var(--vermilion)}
+.hero__lead{margin:0 0 22px;font-size:15.5px;line-height:1.72;color:var(--ink)}
+@media(min-width:960px){.hero__lead{font-size:16.5px;max-width:560px}}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.hero__facts{display:grid;grid-template-columns:1fr;margin:0;border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;background:#fff}
+.hero__facts > div{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}
+.hero__facts > div:first-child{border-top:0}
+.hero__facts dt{flex:none;min-width:64px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.hero__facts dd{margin:0;font-size:13px;font-weight:700;line-height:1.4}
+@media(min-width:700px){
+  .hero__facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero__facts > div{flex-direction:column;gap:2px;padding:12px 14px;border-top:0;border-left:1px solid var(--line)}
+  .hero__facts > div:first-child{border-left:0}
+  .hero__facts dd{font-size:13.5px}
+}
+.hero-photo{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--gray2)}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media(min-width:960px){.hero-photo{margin-left:auto;max-width:500px}}
+.hero-photo figcaption{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;background:#fff;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--muted)}
+.tag{flex:none;display:inline-block;padding:2px 6px;border-radius:3px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.5;margin-top:1px}
+
+/* ---------- client band ---------- */
+.client-band{background:var(--gray2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 22px}
+.client-band__label{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.client-band__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff}
+.client-band__list li{display:flex;align-items:center;padding:9px 11px;min-height:46px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
+@media(min-width:760px){
+  .client-band{padding:22px 0 26px}
+  .client-band__list{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .client-band__list li{font-size:14.5px;padding:12px 16px;min-height:54px}
+}
+
+/* ---------- section head ---------- */
+.sec-head{margin-bottom:24px;max-width:760px}
+@media(min-width:960px){.sec-head{margin-bottom:34px}}
+.sec-label{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--vermilion)}
+.sec-label span{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 5px;border-radius:3px;background:var(--vermilion);color:#fff;font-size:11px;letter-spacing:.04em}
+.sec-head h2{margin:0 0 12px;font-size:clamp(23px,4.6vw,38px);line-height:1.24;letter-spacing:-.035em;font-weight:800}
+.sec-lead{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.fine-note{margin:16px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.section--gray{background:var(--gray)}
+.section--off{background:var(--gray2)}
+
+/* ---------- cases ---------- */
+.case-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.case-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.case-card{display:flex;flex-direction:column;gap:4px;min-height:112px;padding:12px 12px 11px;border:1px solid var(--line);border-radius:var(--radius-s);background:#fff}
+@media(min-width:760px){.case-card{min-height:132px;padding:16px 16px 14px}}
+.case-card__no{font-size:11.5px;font-weight:800;color:var(--vermilion);letter-spacing:.06em;line-height:1.2}
+.case-card__type{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.4}
+.case-card__name{margin-top:auto;font-size:15px;font-weight:800;line-height:1.34;letter-spacing:-.025em}
+@media(min-width:760px){.case-card__name{font-size:16.5px}}
+
+/* ---------- lineup ---------- */
+.machine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:860px){.machine-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.machine-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--radius-s);background:#fff;overflow:hidden}
+.machine-card__fig{margin:0;position:relative}
+.machine-card__fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.machine-card__cap{padding:4px 10px;border-top:1px solid var(--line-warm);border-bottom:1px solid var(--line);background:var(--gray2);font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.machine-card__body{display:flex;flex-direction:column;flex:1;padding:10px 10px 11px}
+@media(min-width:760px){.machine-card__body{padding:14px 14px 15px}}
+.machine-card__head{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+.machine-card__no{font-size:11px;font-weight:800;color:var(--vermilion);letter-spacing:.04em}
+.machine-card h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+@media(min-width:760px){.machine-card h3{font-size:18px}}
+.machine-card__use{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:var(--muted);min-height:3em}
+@media(min-width:760px){.machine-card__use{font-size:13.5px}}
+.spec-list{margin:0 0 12px;padding:0}
+.spec-list > div{padding:5px 0;border-top:1px solid var(--line-warm)}
+.spec-list dt{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.3}
+.spec-list dd{margin:1px 0 0;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+.spec-list dd.is-tbd{color:var(--muted);font-weight:600}
+@media(min-width:760px){
+  .spec-list > div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px;align-items:baseline;padding:7px 0}
+  .spec-list dt{font-size:12px}
+  .spec-list dd{margin:0;font-size:12.5px}
+}
+.machine-card__btn{width:100%;margin-top:auto;min-height:48px;padding:0 6px;font-size:13px}
+@media(min-width:760px){.machine-card__btn{min-height:48px;padding:0 10px;font-size:13.5px}}
+.machine-card__btn .short-hide{display:none}
+@media(min-width:760px){.machine-card__btn .short-hide{display:inline}}
+.machine-card__btn:hover{border-color:var(--violet);color:var(--violet)}
+
+/* ---------- simulator ---------- */
+.sim-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:960px){.sim-layout{grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}.sim-summary{position:sticky;top:88px}}
+.sim-form{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sim-step{padding:14px 14px 16px;border:1px solid var(--line);border-radius:var(--radius-s);background:#fff}
+@media(min-width:960px){.sim-step{padding:18px 20px 20px}}
+.sim-step__legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 12px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.sim-step__no{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 4px;border-radius:3px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em}
+.sim-step__legend small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.pick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.pick{display:flex;align-items:center;gap:8px;min-width:0;min-height:56px;padding:8px 9px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:#fff;cursor:pointer;text-align:left;transition:border-color .15s,background-color .15s}
+.pick:hover{border-color:#B9B4C2}
+.pick__box{flex:none;position:relative;width:18px;height:18px;border:1.5px solid #B9B4C2;border-radius:4px;background:#fff}
+.pick[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-tint)}
+.pick[aria-pressed="true"] .pick__box{border-color:var(--violet);background:var(--violet)}
+.pick[aria-pressed="true"] .pick__box::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pick__text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.pick__text strong{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.pick__text small{font-size:11.5px;color:var(--muted);font-weight:600}
+@media(min-width:960px){.pick__text strong{font-size:15px}.pick__text small{font-size:12px}}
+.pick.is-flash{animation:pickFlash 1.1s ease-out 1}
+@keyframes pickFlash{0%{box-shadow:0 0 0 0 rgba(108,76,241,.45)}100%{box-shadow:0 0 0 10px rgba(108,76,241,0)}}
+.days-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stepper{display:inline-flex;align-items:stretch;border:1px solid var(--ink);border-radius:var(--radius-s);overflow:hidden;background:#fff}
+.stepper__btn{width:46px;min-height:48px;padding:0;border:0;background:#fff;font-size:20px;font-weight:600;line-height:1;cursor:pointer}
+.stepper__btn:hover:not(:disabled){background:var(--gray)}
+.stepper__btn:disabled{color:#B9B4C2;cursor:not-allowed}
+.stepper__val{display:inline-flex;align-items:center;justify-content:center;min-width:56px;padding:0 6px;border-left:1px solid var(--line-warm);border-right:1px solid var(--line-warm);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quick-days{display:inline-flex;gap:6px}
+.quick{min-width:52px;min-height:48px;padding:0 12px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.quick[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-tint);color:var(--ink)}
+.qty-list{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.qty-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:4px 6px 4px 12px;border:1px solid var(--line-warm);border-radius:var(--radius-s);background:var(--gray2)}
+.qty-row__name{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.qty-row .stepper{border-color:var(--line);border-radius:4px}
+.qty-row .stepper__btn{width:40px;min-height:42px;font-size:18px}
+.qty-row .stepper__val{min-width:36px;font-size:14px}
+.sim-empty{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.opt-grid{display:grid;gap:8px}
+.opt-grid--3{grid-template-columns:1fr}
+.opt-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.opt-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{position:relative;display:block;min-width:0;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.opt__body{position:relative;display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:54px;padding:8px 10px 8px 38px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:#fff;line-height:1.35;transition:border-color .15s,background-color .15s}
+.opt__body::before{content:"";position:absolute;left:13px;top:50%;width:16px;height:16px;margin-top:-8px;border:1.5px solid #B9B4C2;border-radius:50%;background:#fff}
+.opt__body::after{content:"";position:absolute;left:18px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--violet);opacity:0}
+.opt input:checked + .opt__body{border-color:var(--violet);background:var(--violet-tint)}
+.opt input:checked + .opt__body::before{border-color:var(--violet)}
+.opt input:checked + .opt__body::after{opacity:1}
+.opt input:focus-visible + .opt__body{outline:2px solid var(--violet);outline-offset:2px}
+.opt strong{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.opt small{font-size:12px;font-weight:600;color:var(--muted);line-height:1.4}
+
+.sim-summary{border:1px solid var(--ink);border-radius:var(--radius-s);background:#fff;overflow:hidden}
+.sim-summary__head{padding:14px 16px 12px;border-bottom:1px solid var(--line);background:var(--gray2)}
+.sim-summary__eyebrow{margin:0 0 3px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--vermilion)}
+.sim-summary__head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.sum-list{margin:0;padding:4px 16px}
+.sum-list > div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-warm)}
+.sum-list > div:last-child{border-bottom:0}
+.sum-list dt{flex:none;font-size:12.5px;font-weight:700;color:var(--muted)}
+.sum-list dd{margin:0;font-size:13.5px;font-weight:700;text-align:right;line-height:1.45;letter-spacing:-.015em;min-width:0}
+.sum-list dd.is-empty{color:var(--muted);font-weight:600}
+.range-box{margin:2px 16px 0;padding:12px 14px 13px;border:1px solid var(--line-warm);border-radius:var(--radius-s);background:var(--vermilion-tint)}
+.range-box__title{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--vermilion)}
+.range-box__value{margin:0;font-size:clamp(22px,5.4vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.range-box__sub{margin:4px 0 10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.range-list{margin:0;padding:0}
+.range-list > div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid rgba(217,56,30,.18)}
+.range-list dt{flex:none;font-size:12.5px;font-weight:700;color:var(--ink)}
+.range-list dd{margin:0;font-size:12.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere}
+.range-list dd.is-tbd{color:var(--muted);font-weight:600}
+.range-note{margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(217,56,30,.18);font-size:12px;line-height:1.5;color:var(--muted);font-weight:600}
+.range-note strong{color:var(--ink);font-weight:800}
+.sim-connect{width:calc(100% - 32px);margin:12px 16px 14px}
+.price-panel{margin:0 16px 14px;border-top:1px solid var(--line);padding-top:10px}
+.price-panel summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;cursor:pointer;list-style:none;font-size:13px;font-weight:800;line-height:1.45;padding:4px 0}
+.price-panel summary::-webkit-details-marker{display:none}
+.price-panel summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;border:1px solid var(--line);border-radius:3px;color:var(--violet);font-size:14px;font-weight:700;line-height:1}
+.price-panel[open] summary::before{content:"−"}
+.price-panel summary span{font-size:11.5px;font-weight:600;color:var(--muted)}
+.price-panel__lead{margin:8px 0 10px;font-size:12px;line-height:1.55;color:var(--muted)}
+.price-grid{display:grid;gap:6px}
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:7px 0;border-top:1px solid var(--line-warm)}
+.price-row__lab{grid-column:1 / -1;display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:700;line-height:1.35}
+.price-row__lab small{font-size:11px;font-weight:600;color:var(--muted)}
+.price-field{display:flex;align-items:center;gap:5px;min-width:0}
+.price-field span{flex:none;font-size:11px;font-weight:700;color:var(--muted)}
+.price-field input{width:100%;min-width:0;height:40px;padding:0 7px;border:1px solid var(--line);border-radius:4px;background:#fff;font:inherit;font-size:12.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.price-field input:focus{border-color:var(--violet);outline:2px solid rgba(108,76,241,.3);outline-offset:0}
+@media(min-width:960px){
+  .price-row{grid-template-columns:104px 1fr 1fr;align-items:center}
+  .price-row__lab{grid-column:auto;flex-direction:column;gap:0}
+}
+.price-actions{display:flex;align-items:center;gap:10px;margin-top:10px}
+.price-saved{font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* ---------- process ---------- */
+.step-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:760px){.step-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(min-width:1100px){.step-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
+.step{height:100%;padding:14px 14px 13px;border:1px solid var(--line);border-radius:var(--radius-s);background:#fff;border-top:3px solid var(--vermilion)}
+.step__top{display:flex;align-items:baseline;gap:7px;margin-bottom:4px}
+.step__no{font-size:12px;font-weight:800;color:var(--vermilion);letter-spacing:.05em}
+.step h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+.step p{margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--ink)}
+.step__dur{display:inline-block;font-size:11.5px;font-weight:700;color:var(--muted);padding-top:5px;border-top:1px solid var(--line-warm);width:100%}
+
+/* ---------- faq ---------- */
+.faq-list{border-top:2px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 2px;cursor:pointer;list-style:none;font-size:15.5px;font-weight:800;line-height:1.5;letter-spacing:-.02em}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-icon{flex:none;position:relative;width:22px;height:22px;margin-top:1px;border:1px solid var(--line);border-radius:4px}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;left:50%;top:50%;background:var(--ink);transform:translate(-50%,-50%);transition:opacity .15s}
+.faq-icon::before{width:10px;height:1.5px}
+.faq-icon::after{width:1.5px;height:10px}
+.faq-item[open] .faq-icon::after{opacity:0}
+.faq-a{padding:0 2px 18px;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.faq-a p{margin:0}
+@media(min-width:760px){.faq-item summary{font-size:17px;padding:20px 4px}.faq-a{font-size:15.5px;padding:0 4px 22px 0}}
+
+/* ---------- contact ---------- */
+.cta-card{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:20px 18px;border:1px solid var(--line);border-top:4px solid var(--vermilion);border-radius:var(--radius-s);background:#fff}
+@media(min-width:960px){.cta-card{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px;padding:38px 40px 40px}}
+.cta-card h2{margin:0 0 12px;font-size:clamp(23px,4.4vw,34px);line-height:1.25;letter-spacing:-.035em;font-weight:800}
+.cta-card__copy > p:not(.sec-label){font-size:14.5px;line-height:1.7;color:var(--muted)}
+.cta-points{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.cta-points li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700}
+.cta-points li::before{content:"";flex:none;width:6px;height:6px;background:var(--vermilion)}
+.inq-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 7px;font-size:14px;font-weight:800}
+.inq-label span{font-size:12px;font-weight:600;color:var(--muted)}
+#inquiryMessage{display:block;width:100%;min-height:188px;padding:12px 12px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--gray2);font:inherit;font-size:13.5px;line-height:1.65;color:var(--ink);resize:vertical}
+#inquiryMessage:focus{border-color:var(--violet);outline:2px solid rgba(108,76,241,.3);outline-offset:0;background:#fff}
+.inq-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+@media(min-width:480px){.inq-actions{grid-template-columns:1fr 1fr}}
+.inq-actions .btn{width:100%}
+.inq-note{margin:9px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.cta-card.is-filled{animation:cardFlash 1.4s ease-out 1}
+@keyframes cardFlash{0%{box-shadow:0 0 0 0 rgba(217,56,30,.38)}100%{box-shadow:0 0 0 14px rgba(217,56,30,0)}}
+
+/* ---------- footer ---------- */
+.site-footer{padding:34px 0 24px;border-top:1px solid var(--line);background:#fff}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.footer-grid{grid-template-columns:1.25fr 1fr 1fr;gap:36px}}
+.footer-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);margin-bottom:10px}
+.footer-desc{font-size:13.5px;line-height:1.65;color:var(--muted)}
+.footer-title{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.footer-links a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);line-height:1.7}
+.footer-links a:hover{color:var(--vermilion)}
+.footer-small{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.footer-bottom{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--muted)}
+.footer-bottom p{margin:0 0 2px}
+
+/* ---------- mobile bar / toast ---------- */
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.mobile-bar .btn{padding:0 8px;font-size:14.5px;min-height:50px}
+@media(min-width:960px){.mobile-bar{display:none}}
+@media(max-width:959px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,8px);max-width:calc(100% - 32px);width:max-content;padding:10px 16px;border-radius:6px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:960px){.toast{bottom:28px}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- 무료 선시안 상단 안내 -->
+<div class="demo-bar" role="note" aria-label="무료 선시안 안내">
+  <div class="container demo-bar__in">
+    <strong class="demo-bar__tag">숨고 무료 선시안</strong>
+    <span>팝업스토어·행사 게임기 맞춤 제작·렌탈 B2B — 이벤트데이(EVENT DAY) 홈페이지 시안</span>
+    <span class="demo-bar__tail">클릭 체험용 · 실제 견적·계약 아님</span>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="이벤트데이 처음으로">
+      <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="7" fill="#191423"/>
+        <rect x="6" y="9" width="17" height="17" rx="2.5" fill="#D9381E"/>
+        <circle cx="28" cy="26" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="28" cy="26" r="1.8" fill="#FFFFFF"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">이벤트데이</span>
+        <span class="brand__sub">EVENT DAY</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#cases">납품 사례</a>
+      <a href="#lineup">기기 라인업</a>
+      <a href="#simulator">견적 시뮬레이터</a>
+      <a href="#process">진행 과정</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm header-kakao" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="btn btn--primary btn--sm header-quote" href="#simulator">예상 견적 계산</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-controls="mobileMenu" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴" hidden>
+    <a href="#cases">납품 사례</a>
+    <a href="#lineup">기기 라인업</a>
+    <a href="#simulator">견적 시뮬레이터</a>
+    <a href="#process">진행 과정</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a class="btn btn--primary" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ==================== Hero ==================== -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__sq" aria-hidden="true"></span>팝업스토어 · 행사 게임기 맞춤 제작 &amp; 렌탈 B2B</p>
+        <p class="hero__q">“사장님·담당자님은 방문객에게<br class="only-wide"> 어떤 순간을 선물하고 싶으십니까?”</p>
+        <h1 id="heroTitle">팝업스토어의 줄은,<br><span class="hl">게임기 앞에서</span> 시작됩니다.</h1>
+        <p class="hero__lead">가챠머신 · 에어볼추첨기 · 룰렛돌림판 · 스톱워치. 브랜드 로고와 컬러를 입힌 맞춤 제작·렌탈로 방문객이 직접 돌리고 뽑는 순간을 만듭니다. 브랜드 랩핑부터 운송·설치 상담까지, 더현대 서울과 그랜드 하얏트 서울 현장을 만든 이벤트데이가 함께합니다.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#simulator">예상 견적 계산하기
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--outline btn--lg" href="#cases">납품 사례 보기</a>
+        </div>
+        <dl class="hero__facts">
+          <div><dt>기기 라인업</dt><dd>가챠·에어볼·룰렛·스톱워치</dd></div>
+          <div><dt>맞춤 제작</dt><dd>브랜드 랩핑 · 로고 적용</dd></div>
+          <div><dt>행사 지역</dt><dd>서울·경기 · 지방 상담</dd></div>
+        </dl>
+      </div>
+      <div class="hero__visual">
+        <figure class="hero-photo">
+          <img src="./assets/hero-event.webp" width="864" height="1080" alt="백화점 아트리움 팝업스토어에서 브랜드 랩핑 가챠머신의 손잡이를 돌리는 방문객들" fetchpriority="high" decoding="async">
+          <figcaption><span class="tag">연출 이미지</span>팝업스토어 현장의 가챠머신 — 브랜드 랩핑 적용 예시</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="client-band" aria-label="이벤트데이 납품 현장">
+      <div class="container">
+        <p class="client-band__label">이벤트데이 게임기가 함께한 현장</p>
+        <ul class="client-band__list">
+          <li>더현대 서울 크리스마스 빌리지</li>
+          <li>성수동 올리브영N</li>
+          <li>성수동 29CM</li>
+          <li>성수동 EQL Insta360</li>
+          <li>그랜드 하얏트 서울</li>
+          <li>타임스퀘어 게스</li>
+          <li>경복궁 한글의날</li>
+          <li>하얏트호텔 삼성생명</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 01 납품 사례 ==================== -->
+  <section class="section" id="cases" aria-labelledby="casesTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>01</span>납품 사례</p>
+        <h2 id="casesTitle">이미 검증된 현장에서<br class="only-wide"> 돌아가고 있습니다</h2>
+        <p class="sec-lead">팝업스토어부터 백화점 연말 행사, 호텔 기업 행사까지. 이벤트데이의 게임기가 실제로 함께한 현장입니다.</p>
+      </div>
+      <ul class="case-grid">
+        <li class="case-card"><span class="case-card__no">01</span><span class="case-card__type">백화점 · 연말 팝업</span><strong class="case-card__name">더현대 서울 크리스마스 빌리지</strong></li>
+        <li class="case-card"><span class="case-card__no">02</span><span class="case-card__type">뷰티 스토어 팝업</span><strong class="case-card__name">성수동 올리브영N</strong></li>
+        <li class="case-card"><span class="case-card__no">03</span><span class="case-card__type">편집숍 · 성수 팝업</span><strong class="case-card__name">성수동 29CM</strong></li>
+        <li class="case-card"><span class="case-card__no">04</span><span class="case-card__type">테크 브랜드 팝업</span><strong class="case-card__name">성수동 EQL Insta360</strong></li>
+        <li class="case-card"><span class="case-card__no">05</span><span class="case-card__type">호텔 · 연회 행사</span><strong class="case-card__name">그랜드 하얏트 서울</strong></li>
+        <li class="case-card"><span class="case-card__no">06</span><span class="case-card__type">복합몰 · 광장 팝업</span><strong class="case-card__name">타임스퀘어 게스</strong></li>
+        <li class="case-card"><span class="case-card__no">07</span><span class="case-card__type">궁궐 · 공공 행사</span><strong class="case-card__name">경복궁 한글의날</strong></li>
+        <li class="case-card"><span class="case-card__no">08</span><span class="case-card__type">호텔 · 기업 행사</span><strong class="case-card__name">하얏트호텔 삼성생명</strong></li>
+      </ul>
+      <p class="fine-note">※ 실제 납품처 이름을 기준으로 정리한 카드입니다. 로고와 현장 사진은 사용 권한 확인 후 반영하며, 각 현장에 적용한 기기와 운영 내용은 상담 시 구체적으로 안내드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 02 기기 라인업 ==================== -->
+  <section class="section section--gray" id="lineup" aria-labelledby="lineupTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>02</span>기기 라인업</p>
+        <h2 id="lineupTitle">행사 목적에 맞는 기기 4종</h2>
+        <p class="sec-lead">캡슐 뽑기부터 무대 추첨까지. 행사 규모와 동선에 맞게 네 가지 게임기를 조합합니다. 카드의 버튼을 누르면 그 기기가 선택된 상태로 견적 시뮬레이터로 이동합니다.</p>
+      </div>
+      <div class="machine-grid">
+        <article class="machine-card" data-machine-card="gacha">
+          <figure class="machine-card__fig">
+            <img src="./assets/gacha-detail.webp" width="800" height="600" loading="lazy" decoding="async" alt="브랜드 랩핑 가챠머신의 손잡이를 돌리는 손과 캡슐 배출구 클로즈업">
+            <figcaption class="machine-card__cap">연출 이미지</figcaption>
+          </figure>
+          <div class="machine-card__body">
+            <div class="machine-card__head"><span class="machine-card__no">01</span><h3>가챠머신</h3></div>
+            <p class="machine-card__use">캡슐 경품을 뽑으며 줄이 자연스럽게 생기는 게임기</p>
+            <dl class="spec-list">
+              <div><dt>규격</dt><dd>W650×D500×H1750</dd></div>
+              <div><dt>전원</dt><dd>무동력 / LED 220V·100W</dd></div>
+              <div><dt>랩핑</dt><dd>전면 랩핑 가능</dd></div>
+            </dl>
+            <button class="btn btn--outline btn--sm machine-card__btn" type="button" data-pick="gacha" aria-label="가챠머신으로 견적 계산하기"><span class="short-hide">이 기기로 </span>견적 계산</button>
+          </div>
+        </article>
+
+        <article class="machine-card" data-machine-card="airball">
+          <figure class="machine-card__fig">
+            <img src="./assets/airball-lottery.webp" width="800" height="600" loading="lazy" decoding="async" alt="호텔 연회장 무대에서 대형 투명 추첨기로 당첨 공을 뽑아 보여주는 진행자">
+            <figcaption class="machine-card__cap">연출 이미지</figcaption>
+          </figure>
+          <div class="machine-card__body">
+            <div class="machine-card__head"><span class="machine-card__no">02</span><h3>에어볼추첨기</h3></div>
+            <p class="machine-card__use">행사장 무대에서 당첨자를 뽑는 대형 추첨기</p>
+            <dl class="spec-list">
+              <div><dt>규격</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+              <div><dt>전원</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+              <div><dt>랩핑</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+            </dl>
+            <button class="btn btn--outline btn--sm machine-card__btn" type="button" data-pick="airball" aria-label="에어볼추첨기로 견적 계산하기"><span class="short-hide">이 기기로 </span>견적 계산</button>
+          </div>
+        </article>
+
+        <article class="machine-card" data-machine-card="roulette">
+          <figure class="machine-card__fig">
+            <img src="./assets/roulette-wheel.webp" width="800" height="600" loading="lazy" decoding="async" alt="성수 팝업 매장에서 방문객이 돌리는 브랜드 랩핑 룰렛돌림판">
+            <figcaption class="machine-card__cap">연출 이미지</figcaption>
+          </figure>
+          <div class="machine-card__body">
+            <div class="machine-card__head"><span class="machine-card__no">03</span><h3>룰렛돌림판</h3></div>
+            <p class="machine-card__use">돌려서 멈추는 재미로 경품·순위를 정하는 룰렛</p>
+            <dl class="spec-list">
+              <div><dt>규격</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+              <div><dt>전원</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+              <div><dt>랩핑</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+            </dl>
+            <button class="btn btn--outline btn--sm machine-card__btn" type="button" data-pick="roulette" aria-label="룰렛돌림판으로 견적 계산하기"><span class="short-hide">이 기기로 </span>견적 계산</button>
+          </div>
+        </article>
+
+        <article class="machine-card" data-machine-card="stopwatch">
+          <figure class="machine-card__fig">
+            <img src="./assets/stopwatch-game.webp" width="800" height="600" loading="lazy" decoding="async" alt="쇼핑몰 행사 부스에서 스톱워치 게임기의 버튼을 누르는 참가자">
+            <figcaption class="machine-card__cap">연출 이미지</figcaption>
+          </figure>
+          <div class="machine-card__body">
+            <div class="machine-card__head"><span class="machine-card__no">04</span><h3>스톱워치</h3></div>
+            <p class="machine-card__use">목표 시간에 맞춰 버튼을 누르는 타이밍 게임기</p>
+            <dl class="spec-list">
+              <div><dt>규격</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+              <div><dt>전원</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+              <div><dt>랩핑</dt><dd class="is-tbd">[확인 후 반영]</dd></div>
+            </dl>
+            <button class="btn btn--outline btn--sm machine-card__btn" type="button" data-pick="stopwatch" aria-label="스톱워치로 견적 계산하기"><span class="short-hide">이 기기로 </span>견적 계산</button>
+          </div>
+        </article>
+      </div>
+      <p class="fine-note">※ 가챠머신 스펙은 이벤트데이 가챠머신 안내 기준입니다. 에어볼추첨기·룰렛돌림판·스톱워치의 세부 스펙은 [확인 후 반영] 항목이며, 상담 시 확정해 안내드립니다. 사진은 분위기를 보여 드리기 위한 연출 이미지입니다.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 03 견적 시뮬레이터 ==================== -->
+  <section class="section" id="simulator" aria-labelledby="simTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>03</span>견적 시뮬레이터</p>
+        <h2 id="simTitle">우리 행사는 얼마쯤 할까요?</h2>
+        <p class="sec-lead">기기와 대여 기간, 수량, 랩핑, 행사 지역을 고르면 항목별 구성과 예상 범위를 바로 정리해 드립니다. 최종 견적은 상담 후 확정됩니다.</p>
+      </div>
+
+      <div class="sim-layout">
+        <form class="sim-form" id="simForm" novalidate aria-label="견적 조건 선택">
+
+          <section class="sim-step" aria-labelledby="step1">
+            <h3 class="sim-step__legend" id="step1"><span class="sim-step__no">01</span>기기 선택<small>복수 선택 가능</small></h3>
+            <div class="pick-grid" role="group" aria-label="기기 선택">
+              <button type="button" class="pick" data-pick-toggle="gacha" aria-pressed="true">
+                <span class="pick__box" aria-hidden="true"></span>
+                <span class="pick__text"><strong>가챠머신</strong><small>캡슐 경품 · 줄 만들기</small></span>
+              </button>
+              <button type="button" class="pick" data-pick-toggle="airball" aria-pressed="false">
+                <span class="pick__box" aria-hidden="true"></span>
+                <span class="pick__text"><strong>에어볼추첨기</strong><small>무대 추첨 · 경품</small></span>
+              </button>
+              <button type="button" class="pick" data-pick-toggle="roulette" aria-pressed="false">
+                <span class="pick__box" aria-hidden="true"></span>
+                <span class="pick__text"><strong>룰렛돌림판</strong><small>부스 참여형 경품</small></span>
+              </button>
+              <button type="button" class="pick" data-pick-toggle="stopwatch" aria-pressed="false">
+                <span class="pick__box" aria-hidden="true"></span>
+                <span class="pick__text"><strong>스톱워치</strong><small>타이밍 도전 게임</small></span>
+              </button>
+            </div>
+          </section>
+
+          <section class="sim-step" aria-labelledby="step2">
+            <h3 class="sim-step__legend" id="step2"><span class="sim-step__no">02</span>대여 기간<small>1일 ~ 30일</small></h3>
+            <div class="days-row">
+              <div class="stepper" role="group" aria-label="대여 기간 일수 조절">
+                <button type="button" class="stepper__btn" data-days-act="dec" aria-label="대여 기간 하루 줄이기">−</button>
+                <output class="stepper__val" id="daysVal" aria-live="polite">1일</output>
+                <button type="button" class="stepper__btn" data-days-act="inc" aria-label="대여 기간 하루 늘리기">+</button>
+              </div>
+              <div class="quick-days" role="group" aria-label="대여 기간 빠른 선택">
+                <button type="button" class="quick" data-quick-days="1" aria-pressed="true">1일</button>
+                <button type="button" class="quick" data-quick-days="2" aria-pressed="false">2일</button>
+                <button type="button" class="quick" data-quick-days="3" aria-pressed="false">3일</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="sim-step" aria-labelledby="step3">
+            <h3 class="sim-step__legend" id="step3"><span class="sim-step__no">03</span>기기별 수량<small>기기당 1 ~ 10대</small></h3>
+            <div class="qty-list" id="qtyList">
+              <div class="qty-row" data-qty-row="gacha">
+                <span class="qty-row__name">가챠머신</span>
+                <div class="stepper" role="group" aria-label="가챠머신 수량">
+                  <button type="button" class="stepper__btn" data-qty-act="dec" data-machine="gacha" aria-label="가챠머신 수량 줄이기">−</button>
+                  <output class="stepper__val" data-qty-val="gacha">1</output>
+                  <button type="button" class="stepper__btn" data-qty-act="inc" data-machine="gacha" aria-label="가챠머신 수량 늘리기">+</button>
+                </div>
+              </div>
+              <div class="qty-row" data-qty-row="airball" hidden>
+                <span class="qty-row__name">에어볼추첨기</span>
+                <div class="stepper" role="group" aria-label="에어볼추첨기 수량">
+                  <button type="button" class="stepper__btn" data-qty-act="dec" data-machine="airball" aria-label="에어볼추첨기 수량 줄이기">−</button>
+                  <output class="stepper__val" data-qty-val="airball">1</output>
+                  <button type="button" class="stepper__btn" data-qty-act="inc" data-machine="airball" aria-label="에어볼추첨기 수량 늘리기">+</button>
+                </div>
+              </div>
+              <div class="qty-row" data-qty-row="roulette" hidden>
+                <span class="qty-row__name">룰렛돌림판</span>
+                <div class="stepper" role="group" aria-label="룰렛돌림판 수량">
+                  <button type="button" class="stepper__btn" data-qty-act="dec" data-machine="roulette" aria-label="룰렛돌림판 수량 줄이기">−</button>
+                  <output class="stepper__val" data-qty-val="roulette">1</output>
+                  <button type="button" class="stepper__btn" data-qty-act="inc" data-machine="roulette" aria-label="룰렛돌림판 수량 늘리기">+</button>
+                </div>
+              </div>
+              <div class="qty-row" data-qty-row="stopwatch" hidden>
+                <span class="qty-row__name">스톱워치</span>
+                <div class="stepper" role="group" aria-label="스톱워치 수량">
+                  <button type="button" class="stepper__btn" data-qty-act="dec" data-machine="stopwatch" aria-label="스톱워치 수량 줄이기">−</button>
+                  <output class="stepper__val" data-qty-val="stopwatch">1</output>
+                  <button type="button" class="stepper__btn" data-qty-act="inc" data-machine="stopwatch" aria-label="스톱워치 수량 늘리기">+</button>
+                </div>
+              </div>
+            </div>
+            <p class="sim-empty" id="qtyEmpty" hidden>선택한 기기가 없습니다. 위에서 기기를 먼저 골라 주세요.</p>
+          </section>
+
+          <section class="sim-step" aria-labelledby="step4">
+            <h3 class="sim-step__legend" id="step4"><span class="sim-step__no">04</span>브랜드 랩핑 커스텀</h3>
+            <div class="opt-grid opt-grid--3" role="radiogroup" aria-labelledby="step4">
+              <label class="opt"><input type="radio" name="wrap" value="none" checked><span class="opt__body"><strong>없음</strong><small>기본 컬러 그대로 운영</small></span></label>
+              <label class="opt"><input type="radio" name="wrap" value="logo"><span class="opt__body"><strong>로고 적용</strong><small>로고·문구를 기기 전면에 적용</small></span></label>
+              <label class="opt"><input type="radio" name="wrap" value="full"><span class="opt__body"><strong>전면 랩핑</strong><small>기기 전체를 브랜드 디자인으로 감쌈</small></span></label>
+            </div>
+          </section>
+
+          <section class="sim-step" aria-labelledby="step5">
+            <h3 class="sim-step__legend" id="step5"><span class="sim-step__no">05</span>행사 지역</h3>
+            <div class="opt-grid opt-grid--2" role="radiogroup" aria-labelledby="step5">
+              <label class="opt"><input type="radio" name="region" value="seoul" checked><span class="opt__body"><strong>서울·경기</strong><small>운송·설치 범위 상담</small></span></label>
+              <label class="opt"><input type="radio" name="region" value="local"><span class="opt__body"><strong>지방</strong><small>운송·설치 범위 상담</small></span></label>
+            </div>
+          </section>
+        </form>
+
+        <aside class="sim-summary" aria-label="선택 구성 요약">
+          <div class="sim-summary__head">
+            <p class="sim-summary__eyebrow">QUOTE SUMMARY</p>
+            <h3>선택 구성 요약</h3>
+          </div>
+          <dl class="sum-list">
+            <div><dt>기기</dt><dd id="sumMachines">가챠머신 ×1</dd></div>
+            <div><dt>대여 기간</dt><dd id="sumDays">1일</dd></div>
+            <div><dt>브랜드 랩핑</dt><dd id="sumWrap">없음</dd></div>
+            <div><dt>행사 지역</dt><dd id="sumRegion">서울·경기</dd></div>
+            <div><dt>총 구성</dt><dd id="sumMeta">1종 · 1대 · 1일 = 1대·일</dd></div>
+          </dl>
+          <div class="range-box">
+            <p class="range-box__title">예상 범위</p>
+            <p class="range-box__value" id="simRange" aria-live="polite">상담 후 확정</p>
+            <p class="range-box__sub" id="simRangeSub">단가 확정 전 — 금액은 상담에서 안내드립니다.</p>
+            <dl class="range-list">
+              <div><dt>기기 대여료</dt><dd data-range-row="rent" class="is-tbd">단가 입력 전</dd></div>
+              <div><dt>브랜드 랩핑</dt><dd data-range-row="wrap" class="is-tbd">선택 안 함</dd></div>
+              <div><dt>운송·설치</dt><dd data-range-row="region" class="is-tbd">단가 입력 전</dd></div>
+            </dl>
+            <p class="range-note"><strong id="priceStatus">단가 미입력</strong> · VAT 별도 · [사장님 실제 단가 입력 시 즉시 반영]</p>
+          </div>
+          <button class="btn btn--primary sim-connect" id="simConnectBtn" type="button">이 구성으로 상담 연결
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <details class="price-panel" id="pricePanel">
+            <summary>사장님용 — 실제 단가 입력 <span>(선택 · 방문객 화면에는 접혀 있음)</span></summary>
+            <p class="price-panel__lead">실제 단가를 입력하면 이 브라우저에서만 즉시 계산되고, 새로고침 후에도 유지됩니다. 비워 두면 금액은 ‘상담 후 확정’으로 표시됩니다.</p>
+            <div class="price-grid">
+              <div class="price-row">
+                <span class="price-row__lab">가챠머신<small>1일 · 1대</small></span>
+                <label class="price-field"><span>최소</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="gacha" data-bound="min" aria-label="가챠머신 1일 1대 최소 단가" placeholder="원"></label>
+                <label class="price-field"><span>최대</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="gacha" data-bound="max" aria-label="가챠머신 1일 1대 최대 단가" placeholder="원"></label>
+              </div>
+              <div class="price-row">
+                <span class="price-row__lab">에어볼추첨기<small>1일 · 1대</small></span>
+                <label class="price-field"><span>최소</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="airball" data-bound="min" aria-label="에어볼추첨기 1일 1대 최소 단가" placeholder="원"></label>
+                <label class="price-field"><span>최대</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="airball" data-bound="max" aria-label="에어볼추첨기 1일 1대 최대 단가" placeholder="원"></label>
+              </div>
+              <div class="price-row">
+                <span class="price-row__lab">룰렛돌림판<small>1일 · 1대</small></span>
+                <label class="price-field"><span>최소</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="roulette" data-bound="min" aria-label="룰렛돌림판 1일 1대 최소 단가" placeholder="원"></label>
+                <label class="price-field"><span>최대</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="roulette" data-bound="max" aria-label="룰렛돌림판 1일 1대 최대 단가" placeholder="원"></label>
+              </div>
+              <div class="price-row">
+                <span class="price-row__lab">스톱워치<small>1일 · 1대</small></span>
+                <label class="price-field"><span>최소</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="stopwatch" data-bound="min" aria-label="스톱워치 1일 1대 최소 단가" placeholder="원"></label>
+                <label class="price-field"><span>최대</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="stopwatch" data-bound="max" aria-label="스톱워치 1일 1대 최대 단가" placeholder="원"></label>
+              </div>
+              <div class="price-row">
+                <span class="price-row__lab">로고 적용 랩핑<small>1대당</small></span>
+                <label class="price-field"><span>최소</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="wrapLogo" data-bound="min" aria-label="로고 적용 랩핑 1대당 최소 단가" placeholder="원"></label>
+                <label class="price-field"><span>최대</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="wrapLogo" data-bound="max" aria-label="로고 적용 랩핑 1대당 최대 단가" placeholder="원"></label>
+              </div>
+              <div class="price-row">
+                <span class="price-row__lab">전면 랩핑<small>1대당</small></span>
+                <label class="price-field"><span>최소</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="wrapFull" data-bound="min" aria-label="전면 랩핑 1대당 최소 단가" placeholder="원"></label>
+                <label class="price-field"><span>최대</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="wrapFull" data-bound="max" aria-label="전면 랩핑 1대당 최대 단가" placeholder="원"></label>
+              </div>
+              <div class="price-row">
+                <span class="price-row__lab">운송·설치 서울·경기<small>1회</small></span>
+                <label class="price-field"><span>최소</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="regionSeoul" data-bound="min" aria-label="운송·설치 서울·경기 1회 최소 단가" placeholder="원"></label>
+                <label class="price-field"><span>최대</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="regionSeoul" data-bound="max" aria-label="운송·설치 서울·경기 1회 최대 단가" placeholder="원"></label>
+              </div>
+              <div class="price-row">
+                <span class="price-row__lab">운송·설치 지방<small>1회</small></span>
+                <label class="price-field"><span>최소</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="regionLocal" data-bound="min" aria-label="운송·설치 지방 1회 최소 단가" placeholder="원"></label>
+                <label class="price-field"><span>최대</span><input type="text" inputmode="numeric" autocomplete="off" data-price-key="regionLocal" data-bound="max" aria-label="운송·설치 지방 1회 최대 단가" placeholder="원"></label>
+              </div>
+            </div>
+            <div class="price-actions">
+              <button type="button" class="btn btn--ghost btn--sm" id="priceClearBtn">입력값 비우기</button>
+              <span class="price-saved" id="priceSaved" aria-live="polite"></span>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04 진행 과정 ==================== -->
+  <section class="section section--off" id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>04</span>진행 과정</p>
+        <h2 id="processTitle">상담부터 철거까지, 다섯 단계</h2>
+        <p class="sec-lead">행사 일정과 원하는 순간을 알려 주시면, 기기 구성과 랩핑 시안을 확인한 뒤 현장까지 책임지고 진행합니다.</p>
+      </div>
+      <ol class="step-grid">
+        <li class="step">
+          <div class="step__top"><span class="step__no">01</span><h3>문의·구성 확정</h3></div>
+          <p>행사 일정·장소·필요 기기를 알려주시면 구성과 예상 견적을 회신드립니다.</p>
+          <span class="step__dur">소요 기간 [확인 후 반영]</span>
+        </li>
+        <li class="step">
+          <div class="step__top"><span class="step__no">02</span><h3>랩핑 시안 확인</h3></div>
+          <p>브랜드 로고·컬러를 기기 전면에 어떻게 입힐지 시안으로 확인합니다.</p>
+          <span class="step__dur">소요 기간 [확인 후 반영]</span>
+        </li>
+        <li class="step">
+          <div class="step__top"><span class="step__no">03</span><h3>제작·준비</h3></div>
+          <p>랩핑 제작과 기기 점검, 행사장으로 보낼 운송 준비를 진행합니다.</p>
+          <span class="step__dur">소요 기간 [확인 후 반영]</span>
+        </li>
+        <li class="step">
+          <div class="step__top"><span class="step__no">04</span><h3>운송·설치</h3></div>
+          <p>행사장에 설치하고 작동 상태를 현장에서 확인합니다.</p>
+          <span class="step__dur">소요 기간 [확인 후 반영]</span>
+        </li>
+        <li class="step">
+          <div class="step__top"><span class="step__no">05</span><h3>행사·철거</h3></div>
+          <p>행사 종료 후 철거와 회수까지 마무리합니다.</p>
+          <span class="step__dur">소요 기간 [확인 후 반영]</span>
+        </li>
+      </ol>
+      <p class="fine-note">※ 단계별 소요 기간(리드타임)과 운송·설치·철거 포함 범위는 상담 시 확정해 안내드립니다. 위 최소 대여 기간·제작 기간 표기는 [확인 후 반영] 항목입니다.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 05 자주 묻는 질문 ==================== -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>05</span>자주 묻는 질문</p>
+        <h2 id="faqTitle">상담 전에 많이 묻는 것들</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><span>어떤 행사에 어떤 기기가 어울리나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>줄을 만들고 싶은 팝업에는 가챠머신, 무대 위 당첨자 추첨에는 에어볼추첨기, 부스 방문객이 직접 참여하는 경품 이벤트에는 룰렛돌림판, 체험형 타이밍 게임에는 스톱워치가 어울립니다. 행사 동선과 경품 구성을 알려주시면 조합을 제안드립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>가챠머신 설치 공간과 전력은 얼마나 필요한가요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>가챠머신은 W650 × D500 × H1750(mm) 크기이며 무동력으로 운용됩니다. LED 조명을 함께 켤 때는 220V·100W 전원이 필요합니다. 실제 설치 공간의 여유 폭과 동선은 상담 시 함께 확인합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>브랜드 랩핑은 어떻게 진행되나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>가챠머신은 전면 랩핑이 가능합니다. 로고·컬러 시안을 확인한 뒤 제작에 들어갑니다. 에어볼추첨기·룰렛돌림판·스톱워치의 랩핑 가능 범위는 [확인 후 반영]이며 상담 시 안내드립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>최소 대여 기간과 제작 리드타임은 얼마나 되나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>행사 일정과 기기 수량에 따라 달라집니다. 최소 대여 기간과 랩핑 제작 소요 기간은 [확인 후 반영]이며, 행사일을 알려주시면 가능 여부와 함께 확정해 안내드립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>경품 캡슐·세금계산서·야외 운영은 어떻게 되나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>경품 캡슐 준비 주체, 세금계산서 발행, 우천·야외 운영 가능 여부는 [확인 후 반영]입니다. 행사 조건을 알려주시면 상담에서 하나씩 확인해 안내드립니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 06 상담 연결 ==================== -->
+  <section class="section section--gray" id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="cta-card" id="ctaCard">
+        <div class="cta-card__copy">
+          <p class="sec-label"><span>06</span>상담 연결</p>
+          <h2 id="contactTitle">행사 일정만 알려 주세요.<br>기기 구성과 예상 견적을 회신드립니다.</h2>
+          <p>상담은 카카오톡 채널로 받습니다. 시뮬레이터에서 고른 구성을 아래 문의 요약에 채운 뒤, 복사해서 카카오톡 대화창에 붙여넣어 주시면 확인이 빠릅니다.</p>
+          <ul class="cta-points">
+            <li>기기 4종 · 맞춤 제작·렌탈 상담</li>
+            <li>브랜드 랩핑 시안 확인</li>
+            <li>서울·경기 / 지방 운송·설치 상담</li>
+          </ul>
+        </div>
+        <div class="cta-card__form">
+          <label class="inq-label" for="inquiryMessage">문의 요약 <span>시뮬레이터에서 구성을 고르면 자동으로 채워집니다.</span></label>
+          <textarea id="inquiryMessage" rows="9" placeholder="[예상 견적 계산하기]에서 기기를 고른 뒤 ‘이 구성으로 상담 연결’을 누르면 여기에 선택 내역이 채워집니다."></textarea>
+          <div class="inq-actions">
+            <a class="btn btn--primary" id="kakaoSendBtn" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+            <button class="btn btn--outline" type="button" id="copyBtn">문의 요약 복사</button>
+          </div>
+          <p class="inq-note">‘카카오톡으로 문의하기’를 누르면 문의 요약이 클립보드에 복사되고 카카오톡 채널이 새 창으로 열립니다. 대화창에 붙여넣어 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="footer-brand" href="#top" aria-label="이벤트데이 맨 위로">
+        <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="7" fill="#191423"/>
+          <rect x="6" y="9" width="17" height="17" rx="2.5" fill="#D9381E"/>
+          <circle cx="28" cy="26" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="28" cy="26" r="1.8" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand__text"><span class="brand__name">이벤트데이</span><span class="brand__sub">EVENT DAY</span></span>
+      </a>
+      <p class="footer-desc">팝업스토어·행사 게임기 맞춤 제작·렌탈<br>가챠머신 · 에어볼추첨기 · 룰렛돌림판 · 스톱워치</p>
+    </div>
+    <div>
+      <p class="footer-title">바로가기</p>
+      <ul class="footer-links">
+        <li><a href="#cases">납품 사례</a></li>
+        <li><a href="#lineup">기기 라인업</a></li>
+        <li><a href="#simulator">견적 시뮬레이터</a></li>
+        <li><a href="#process">진행 과정</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#contact">상담 연결</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">상담 채널</p>
+      <a class="btn btn--primary btn--sm" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡 채널 상담</a>
+      <p class="footer-small">상담은 카카오톡 채널에서 받습니다.</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© EVENT DAY 이벤트데이. 본 페이지는 빌더스튜디오랩이 제작한 무료 선시안이며, 실제 견적·계약은 카카오톡 상담 후 확정됩니다.</p>
+    <p>사업자 정보·이용약관·개인정보처리방침은 정식 오픈 시 대표님 확인 후 반영합니다.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="group" aria-label="빠른 상담">
+  <a class="btn btn--outline" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+  <a class="btn btn--primary" href="#simulator">예상 견적 계산</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var KAKAO = 'https://pf.kakao.com/_NuxbDX/chat';
+  var STORE_KEY = 'eventday_price_table_v1';
+  var MACHINES = [
+    {id:'gacha', name:'가챠머신'},
+    {id:'airball', name:'에어볼추첨기'},
+    {id:'roulette', name:'룰렛돌림판'},
+    {id:'stopwatch', name:'스톱워치'}
+  ];
+  var WRAP_LABEL = {none:'없음', logo:'로고 적용', full:'전면 랩핑'};
+  var REGION_LABEL = {seoul:'서울·경기', local:'지방'};
+  var MIN_DAYS = 1, MAX_DAYS = 30, MIN_QTY = 1, MAX_QTY = 10;
+
+  var state = {
+    selected: {gacha:true, airball:false, roulette:false, stopwatch:false},
+    qty: {gacha:1, airball:1, roulette:1, stopwatch:1},
+    days: 1,
+    wrap: 'none',
+    region: 'seoul'
+  };
+  var priceRaw = {};
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2800);
+  }
+
+  /* ---------- price table (owner input) ---------- */
+  function loadPrices(){
+    priceRaw = {};
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object') return;
+      Object.keys(obj).forEach(function(k){
+        var d = String(obj[k] == null ? '' : obj[k]).replace(/[^\d]/g, '').slice(0, 12);
+        if (d) priceRaw[k] = d;
+      });
+    } catch (e) { priceRaw = {}; }
+  }
+  function savePrices(){
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(priceRaw)); } catch (e) {}
+  }
+  function formatDigits(d){ return d ? Number(d).toLocaleString('ko-KR') : ''; }
+  function getPrice(key, bound){
+    var d = priceRaw[key + '.' + bound];
+    if (!d) return null;
+    var n = parseInt(d, 10);
+    return (isFinite(n) && n > 0) ? n : null;
+  }
+  function pricePair(key){
+    var a = getPrice(key, 'min'), b = getPrice(key, 'max');
+    if (a === null || b === null) return null;
+    return [Math.min(a, b), Math.max(a, b)];
+  }
+  function fmtWon(n){ return n.toLocaleString('ko-KR') + '원'; }
+  function fmtRange(lo, hi){ return lo === hi ? fmtWon(lo) : fmtWon(lo) + ' ~ ' + fmtWon(hi); }
+
+  function hydratePriceInputs(){
+    $all('[data-price-key]').forEach(function(inp){
+      var key = inp.getAttribute('data-price-key') + '.' + inp.getAttribute('data-bound');
+      inp.value = formatDigits(priceRaw[key] || '');
+    });
+  }
+
+  /* ---------- calculator ---------- */
+  function selectedMachines(){
+    return MACHINES.filter(function(m){ return !!state.selected[m.id]; });
+  }
+
+  function compute(){
+    var sel = selectedMachines();
+    var qtyTotal = sel.reduce(function(s, m){ return s + state.qty[m.id]; }, 0);
+    var unitDays = qtyTotal * state.days;
+
+    var rentOk = sel.length > 0, rentMin = 0, rentMax = 0;
+    for (var i = 0; i < sel.length; i++){
+      var pair = pricePair(sel[i].id);
+      if (!pair){ rentOk = false; break; }
+      rentMin += pair[0] * state.qty[sel[i].id] * state.days;
+      rentMax += pair[1] * state.qty[sel[i].id] * state.days;
+    }
+
+    var wrapOk = true, wrapMin = 0, wrapMax = 0;
+    if (state.wrap !== 'none'){
+      if (sel.length === 0){ wrapOk = false; }
+      else {
+        var wp = pricePair(state.wrap === 'logo' ? 'wrapLogo' : 'wrapFull');
+        if (!wp){ wrapOk = false; }
+        else { wrapMin = wp[0] * qtyTotal; wrapMax = wp[1] * qtyTotal; }
+      }
+    }
+
+    var rp = pricePair(state.region === 'seoul' ? 'regionSeoul' : 'regionLocal');
+    var regOk = !!rp, regMin = rp ? rp[0] : 0, regMax = rp ? rp[1] : 0;
+
+    var allOk = sel.length > 0 && rentOk && wrapOk && regOk;
+    return {
+      sel: sel, qtyTotal: qtyTotal, unitDays: unitDays,
+      rentOk: rentOk, rentMin: rentMin, rentMax: rentMax,
+      wrapOk: wrapOk, wrapMin: wrapMin, wrapMax: wrapMax,
+      regOk: regOk, regMin: regMin, regMax: regMax,
+      allOk: allOk,
+      totalMin: rentMin + wrapMin + regMin,
+      totalMax: rentMax + wrapMax + regMax
+    };
+  }
+
+  function setRangeRow(name, text, tbd){
+    var el = $('[data-range-row="' + name + '"]');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('is-tbd', !!tbd);
+  }
+
+  function render(){
+    var c = compute();
+
+    // 01 machine toggles
+    $all('[data-pick-toggle]').forEach(function(btn){
+      var id = btn.getAttribute('data-pick-toggle');
+      btn.setAttribute('aria-pressed', state.selected[id] ? 'true' : 'false');
+    });
+
+    // 03 qty rows
+    MACHINES.forEach(function(m){
+      var row = $('[data-qty-row="' + m.id + '"]');
+      if (!row) return;
+      row.hidden = !state.selected[m.id];
+      var out = $('[data-qty-val="' + m.id + '"]', row);
+      if (out) out.textContent = String(state.qty[m.id]);
+      var dec = $('[data-qty-act="dec"]', row);
+      var inc = $('[data-qty-act="inc"]', row);
+      if (dec) dec.disabled = state.qty[m.id] <= MIN_QTY;
+      if (inc) inc.disabled = state.qty[m.id] >= MAX_QTY;
+    });
+    var qtyEmpty = $('#qtyEmpty');
+    if (qtyEmpty) qtyEmpty.hidden = c.sel.length > 0;
+
+    // 02 days
+    var daysVal = $('#daysVal');
+    if (daysVal) daysVal.textContent = state.days + '일';
+    var daysDec = $('[data-days-act="dec"]'), daysInc = $('[data-days-act="inc"]');
+    if (daysDec) daysDec.disabled = state.days <= MIN_DAYS;
+    if (daysInc) daysInc.disabled = state.days >= MAX_DAYS;
+    $all('[data-quick-days]').forEach(function(b){
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-quick-days')) === state.days ? 'true' : 'false');
+    });
+
+    // radio groups (keep DOM in sync if restored)
+    $all('input[name="wrap"]').forEach(function(r){ r.checked = r.value === state.wrap; });
+    $all('input[name="region"]').forEach(function(r){ r.checked = r.value === state.region; });
+
+    // summary
+    var sumMachines = $('#sumMachines');
+    sumMachines.textContent = c.sel.length
+      ? c.sel.map(function(m){ return m.name + ' ×' + state.qty[m.id]; }).join(', ')
+      : '선택 전';
+    sumMachines.classList.toggle('is-empty', c.sel.length === 0);
+    $('#sumDays').textContent = state.days + '일';
+    $('#sumWrap').textContent = state.wrap === 'none'
+      ? WRAP_LABEL.none
+      : WRAP_LABEL[state.wrap] + (c.sel.length ? ' (' + c.qtyTotal + '대)' : '');
+    $('#sumRegion').textContent = REGION_LABEL[state.region];
+    var sumMeta = $('#sumMeta');
+    sumMeta.textContent = c.sel.length
+      ? c.sel.length + '종 · ' + c.qtyTotal + '대 · ' + state.days + '일 = ' + c.unitDays + '대·일'
+      : '기기를 선택해 주세요';
+    sumMeta.classList.toggle('is-empty', c.sel.length === 0);
+
+    // range rows
+    if (c.sel.length === 0) setRangeRow('rent', '기기 선택 전', true);
+    else if (c.rentOk) setRangeRow('rent', fmtRange(c.rentMin, c.rentMax), false);
+    else setRangeRow('rent', '단가 입력 전', true);
+
+    if (state.wrap === 'none') setRangeRow('wrap', '선택 안 함', true);
+    else if (c.sel.length === 0) setRangeRow('wrap', '기기 선택 전', true);
+    else if (c.wrapOk) setRangeRow('wrap', fmtRange(c.wrapMin, c.wrapMax), false);
+    else setRangeRow('wrap', '단가 입력 전', true);
+
+    if (c.regOk) setRangeRow('region', fmtRange(c.regMin, c.regMax), false);
+    else setRangeRow('region', '단가 입력 전', true);
+
+    var rangeEl = $('#simRange'), subEl = $('#simRangeSub');
+    if (c.allOk){
+      rangeEl.textContent = fmtRange(c.totalMin, c.totalMax);
+      subEl.textContent = '입력하신 단가 기준 예상 범위입니다. 최종 견적은 상담 후 확정됩니다.';
+    } else if (c.sel.length === 0){
+      rangeEl.textContent = '상담 후 확정';
+      subEl.textContent = '기기를 선택하면 예상 범위를 안내드립니다.';
+    } else {
+      rangeEl.textContent = '상담 후 확정';
+      subEl.textContent = '단가 확정 전 — 금액은 상담에서 안내드립니다.';
+    }
+
+    var anyEntered = Object.keys(priceRaw).some(function(k){ return !!priceRaw[k]; });
+    $('#priceStatus').textContent = anyEntered ? '입력 단가 반영' : '단가 미입력';
+
+    var connectBtn = $('#simConnectBtn');
+    connectBtn.disabled = c.sel.length === 0;
+    return c;
+  }
+
+  /* ---------- inquiry message ---------- */
+  function buildMessage(){
+    var c = compute();
+    if (!c.sel.length) return '';
+    var lines = [];
+    lines.push('[이벤트데이 게임기 견적 문의]');
+    lines.push('· 희망 기기: ' + c.sel.map(function(m){ return m.name + ' ' + state.qty[m.id] + '대'; }).join(', '));
+    lines.push('· 대여 기간: ' + state.days + '일');
+    lines.push('· 브랜드 랩핑: ' + WRAP_LABEL[state.wrap]);
+    lines.push('· 행사 지역: ' + REGION_LABEL[state.region]);
+    lines.push('· 총 구성: ' + c.sel.length + '종 ' + c.qtyTotal + '대 · ' + state.days + '일 (' + c.unitDays + '대·일)');
+    if (c.allOk){
+      lines.push('· 예상 범위: ' + fmtRange(c.totalMin, c.totalMax) + ' (VAT 별도)');
+    } else {
+      lines.push('· 예상 범위: 상담 후 확정');
+    }
+    lines.push('');
+    lines.push('※ 위 구성으로 가능 여부와 최종 견적을 문의드립니다.');
+    return lines.join('\n');
+  }
+
+  /* ---------- events: simulator ---------- */
+  $all('[data-pick-toggle]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-pick-toggle');
+      state.selected[id] = !state.selected[id];
+      if (state.selected[id] && state.qty[id] < MIN_QTY) state.qty[id] = MIN_QTY;
+      render();
+    });
+  });
+
+  $all('[data-qty-act]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-machine');
+      var act = btn.getAttribute('data-qty-act');
+      var next = state.qty[id] + (act === 'inc' ? 1 : -1);
+      state.qty[id] = Math.max(MIN_QTY, Math.min(MAX_QTY, next));
+      render();
+    });
+  });
+
+  $all('[data-days-act]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var act = btn.getAttribute('data-days-act');
+      var next = state.days + (act === 'inc' ? 1 : -1);
+      state.days = Math.max(MIN_DAYS, Math.min(MAX_DAYS, next));
+      render();
+    });
+  });
+  $all('[data-quick-days]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.days = Math.max(MIN_DAYS, Math.min(MAX_DAYS, Number(btn.getAttribute('data-quick-days'))));
+      render();
+    });
+  });
+
+  $all('input[name="wrap"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      if (r.checked){ state.wrap = r.value; render(); }
+    });
+  });
+  $all('input[name="region"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      if (r.checked){ state.region = r.value; render(); }
+    });
+  });
+
+  // lineup "이 기기로 견적 계산"
+  $all('[data-pick]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-pick');
+      state.selected[id] = true;
+      if (state.qty[id] < MIN_QTY) state.qty[id] = MIN_QTY;
+      render();
+      var sim = document.getElementById('simulator');
+      if (sim) sim.scrollIntoView({behavior:'smooth', block:'start'});
+      var toggle = $('[data-pick-toggle="' + id + '"]');
+      if (toggle){
+        toggle.classList.remove('is-flash');
+        void toggle.offsetWidth;
+        toggle.classList.add('is-flash');
+        setTimeout(function(){ toggle.classList.remove('is-flash'); }, 1200);
+      }
+      var name = '';
+      MACHINES.forEach(function(m){ if (m.id === id) name = m.name; });
+      toast(name + '을 선택했습니다. 구성을 확인해 보세요.');
+    });
+  });
+
+  // owner price inputs
+  $all('[data-price-key]').forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var digits = inp.value.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+      inp.value = formatDigits(digits);
+      var k = inp.getAttribute('data-price-key') + '.' + inp.getAttribute('data-bound');
+      if (digits) priceRaw[k] = digits; else delete priceRaw[k];
+      savePrices();
+      render();
+      var saved = $('#priceSaved');
+      saved.textContent = '저장됨 · 이 브라우저에만 보관';
+      if (toastTimerSaved) clearTimeout(toastTimerSaved);
+      toastTimerSaved = setTimeout(function(){ saved.textContent = ''; }, 2200);
+    });
+  });
+  var toastTimerSaved = null;
+  var clearBtn = $('#priceClearBtn');
+  if (clearBtn){
+    clearBtn.addEventListener('click', function(){
+      priceRaw = {};
+      try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
+      hydratePriceInputs();
+      render();
+      toast('입력한 단가를 비웠습니다. 예상 범위는 상담 후 확정으로 표시됩니다.');
+    });
+  }
+
+  // connect from simulator to contact
+  var simConnectBtn = $('#simConnectBtn');
+  simConnectBtn.addEventListener('click', function(){
+    var msg = buildMessage();
+    if (!msg) return;
+    var ta = $('#inquiryMessage');
+    ta.value = msg;
+    var card = $('#ctaCard');
+    card.classList.remove('is-filled');
+    void card.offsetWidth;
+    card.classList.add('is-filled');
+    var contact = $('#contact');
+    if (contact) contact.scrollIntoView({behavior:'smooth', block:'start'});
+    try { ta.focus({preventScroll:true}); } catch (e) { try { ta.focus(); } catch (e2) {} }
+    toast('선택한 구성을 문의 칸에 채웠습니다. 복사해서 카카오톡에 붙여넣어 주세요.');
+  });
+
+  /* ---------- copy / kakao send ---------- */
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text){
+    return new Promise(function(resolve){
+      var done = function(ok){ resolve(ok); };
+      try {
+        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+          return;
+        }
+      } catch (e) {}
+      done(fallbackCopy(text));
+    });
+  }
+  function inquiryText(){
+    var ta = $('#inquiryMessage');
+    var v = ta && ta.value ? ta.value.trim() : '';
+    if (v) return v;
+    return '안녕하세요, 이벤트데이 게임기 맞춤 제작·렌탈 견적 문의드립니다.';
+  }
+  var copyBtn = $('#copyBtn');
+  if (copyBtn){
+    copyBtn.addEventListener('click', function(){
+      copyText(inquiryText()).then(function(ok){
+        toast(ok ? '문의 요약을 복사했습니다.' : '복사가 막혀 있습니다. 문의 칸의 내용을 길게 눌러 복사해 주세요.');
+      });
+    });
+  }
+  var kakaoSendBtn = $('#kakaoSendBtn');
+  if (kakaoSendBtn){
+    kakaoSendBtn.setAttribute('href', KAKAO);
+    kakaoSendBtn.addEventListener('click', function(){
+      copyText(inquiryText()).then(function(ok){
+        toast(ok ? '문의 요약을 복사했습니다. 카카오톡 대화창에 붙여넣어 주세요.' : '카카오톡 채널로 이동합니다.');
+      });
+    });
+  }
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
+  function setMenu(open){
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    mobileMenu.hidden = !open;
+  }
+  if (menuBtn && mobileMenu){
+    menuBtn.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      setMenu(mobileMenu.hidden);
+    });
+    $all('a', mobileMenu).forEach(function(a){
+      a.addEventListener('click', function(){ setMenu(false); });
+    });
+    document.addEventListener('click', function(ev){
+      if (mobileMenu.hidden) return;
+      if (mobileMenu.contains(ev.target) || menuBtn.contains(ev.target)) return;
+      setMenu(false);
+    });
+    document.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape' && !mobileMenu.hidden){ setMenu(false); menuBtn.focus(); }
+    });
+    window.addEventListener('resize', function(){
+      if (window.innerWidth >= 1040 && !mobileMenu.hidden) setMenu(false);
+    });
+  }
+
+  /* ---------- init ---------- */
+  loadPrices();
+  hydratePriceInputs();
+  render();
+})();
+</script>
+</body>
+</html>
