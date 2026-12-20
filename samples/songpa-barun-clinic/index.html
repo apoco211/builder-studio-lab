@@ -1,0 +1,2179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>송파바른의원 — 송파구 내과·가정의학과·통증클리닉·건강검진 | 온라인 예약</title>
+<meta name="description" content="서울 송파구 잠실·석촌·송파역 생활권 종합의원 송파바른의원. 내과·가정의학과·통증클리닉·건강검진, 화·목 야간진료, 토요일 오전 진료. 증상별 진료과 안내와 온라인 예약 체험을 제공합니다. (무료 선시안 시연용)"> 
+<meta name="theme-color" content="#0F5C54">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230F5C54'/%3E%3Cpath d='M20 11v18M11 20h18' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='10' r='4' fill='%23E39A3B'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   송파바른의원 — 무료 선시안 (모바일 퍼스트 · 단일 파일)
+   ============================================================ */
+:root{
+  --ink:#14312C;
+  --ink-2:#2C4742;
+  --muted:#5D736D;
+  --teal-900:#0A3B36;
+  --teal-800:#0D4E47;
+  --teal-700:#0F5C54;
+  --teal-600:#147168;
+  --teal-500:#1E8A7E;
+  --mint-100:#E4F2EE;
+  --mint-50:#F0F7F5;
+  --ivory:#F8F5EE;
+  --paper:#FFFFFF;
+  --line:#DCE8E4;
+  --line-2:#E9F0ED;
+  --amber:#E39A3B;
+  --amber-50:#FDF4E6;
+  --coral:#D66A55;
+  --coral-50:#FDF0ED;
+  --danger:#B23A2E;
+  --danger-line:#EBC5BF;
+  --radius:24px;
+  --radius-m:18px;
+  --radius-s:12px;
+  --shadow:0 22px 50px -26px rgba(10,59,54,.38);
+  --shadow-s:0 10px 26px -16px rgba(10,59,54,.30);
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Nanum Gothic",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.65;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.container{width:min(1180px,100% - 40px);margin-inline:auto}
+@media (min-width:720px){ .container{width:min(1180px,100% - 48px)} }
+
+/* ---------- 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:15px;line-height:1.2;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease;background:#fff;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(30,138,126,.45);outline-offset:2px}
+.btn--primary{background:var(--teal-700);color:#fff;box-shadow:0 14px 26px -14px rgba(15,92,84,.7)}
+.btn--primary:hover{background:var(--teal-800)}
+.btn--outline{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn--outline:hover{border-color:var(--teal-500);color:var(--teal-700)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--lg{padding:16px 26px;font-size:16px}
+.btn--sm{padding:10px 16px;font-size:14px}
+.btn--block{width:100%}
+.btn--danger{background:var(--danger);color:#fff}
+.btn--danger-ghost{background:#fff;border-color:var(--danger-line);color:var(--danger)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn__arrow{width:16px;height:16px;flex:none}
+
+/* ---------- 상단 선시안 배지 ---------- */
+.demo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:9px 18px;background:var(--teal-900);color:#D7EAE5;font-size:12.5px;line-height:1.5;text-align:center}
+.demo-bar strong{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;letter-spacing:.02em}
+.demo-bar strong::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+.demo-bar span{opacity:.92}
+.demo-bar .demo-bar__tail{opacity:.65}
+
+/* ---------- 헤더 ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-2)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand__logo{width:36px;height:36px;flex:none}
+.brand__text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand__name{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand__sub{font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.nav{display:none;align-items:center;gap:2px}
+.nav a{padding:9px 12px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--mint-50);color:var(--teal-700)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-actions .btn--sm{padding:9px 14px;font-size:13.5px;white-space:nowrap}
+.header-kakao{display:none}
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.menu-btn span{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(10,59,54,.35);padding:10px 20px 18px}
+.mobile-menu a{display:flex;align-items:center;justify-content:space-between;padding:13px 6px;border-bottom:1px solid var(--line-2);font-weight:700;font-size:16px;text-decoration:none;color:var(--ink)}
+.mobile-menu a:last-of-type{border-bottom:0}
+.mobile-menu a::after{content:"→";color:var(--teal-500);font-weight:700}
+@media (min-width:600px){ .header-kakao{display:inline-flex} }
+@media (min-width:1040px){
+  .nav{display:flex}
+  .menu-btn{display:none}
+  .mobile-menu{display:none !important}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:linear-gradient(180deg,#EEF6F3 0%,#F7F4ED 100%);overflow:hidden}
+.hero__deco{position:absolute;inset:0;pointer-events:none}
+.hero__deco svg{position:absolute;right:-120px;top:-60px;width:520px;height:520px;opacity:.55}
+.hero__deco .plus1,.hero__deco .plus2{position:absolute;color:rgba(15,92,84,.14);font-weight:800;line-height:1}
+.hero__deco .plus1{left:-6px;top:150px;font-size:110px}
+.hero__deco .plus2{right:24px;bottom:26px;font-size:80px}
+.hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:30px;padding:34px 0 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--teal-700);letter-spacing:.01em;line-height:1.4}
+.eyebrow__dot{width:7px;height:7px;border-radius:50%;background:var(--teal-500);flex:none}
+.hero__quote{margin-top:16px;font-size:14px;font-weight:700;color:var(--teal-700);line-height:1.5}
+.hero__quote span{display:inline-block;border-bottom:2px solid rgba(227,154,59,.55);padding-bottom:2px}
+.hero h1{margin-top:10px;font-size:clamp(30px,8.6vw,46px);font-weight:800;line-height:1.24;letter-spacing:-.035em;color:var(--teal-900)}
+.hero h1 .hl{position:relative;display:inline-block;color:var(--teal-700)}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:11px;background:rgba(227,154,59,.30);border-radius:4px;z-index:-1}
+.hero h1 .hl{isolation:isolate}
+.hero__lead{margin-top:16px;max-width:560px;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero__chips{display:flex;flex-wrap:wrap;gap:8px 8px;margin-top:22px}
+.hero__chips li{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.3}
+.hero__chips li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);flex:none}
+
+.hero__visual{position:relative}
+.today-card{position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;box-shadow:var(--shadow)}
+.today-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.today-card__badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--mint-100);color:var(--teal-700);font-size:12px;font-weight:800}
+.today-card__badge.is-closed{background:var(--amber-50);color:#9A6415}
+.today-card__badge.is-open{background:var(--mint-100);color:var(--teal-700)}
+.today-card__date{font-size:12.5px;font-weight:600;color:var(--muted)}
+.today-card__title{margin-top:12px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.today-card__desc{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.6}
+.today-card__next{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--mint-50);border:1px solid var(--line-2)}
+.today-card__next span{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.today-card__next strong{font-size:14px;font-weight:800;color:var(--teal-800);text-align:right}
+.today-card__hours{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:7px}
+.today-card__hours>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px}
+.today-card__hours span{color:var(--muted);font-weight:600}
+.today-card__hours b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.today-card__link{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:800;color:var(--teal-700);text-decoration:none}
+.today-card__link:hover{text-decoration:underline}
+.float-card{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s);font-size:12.5px;font-weight:600;line-height:1.4;color:var(--ink-2);min-width:0}
+.float-card b{display:block;font-size:13.5px;font-weight:800;color:var(--teal-800)}
+.float-card__icon{width:32px;height:32px;border-radius:10px;background:var(--mint-100);display:grid;place-items:center;flex:none;color:var(--teal-700)}
+.hero__mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+@media (min-width:1040px){
+  .hero__grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.82fr);gap:48px;align-items:center;padding:58px 0 70px}
+  .hero__visual{padding:6px 0 6px 26px}
+}
+
+/* ---------- 신뢰 원칙 3줄 ---------- */
+.trust{background:var(--teal-900);color:#fff;padding:34px 0}
+.trust__grid{display:grid;gap:20px}
+.trust__item{display:flex;gap:14px;align-items:flex-start}
+.trust__num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:800;color:var(--amber);letter-spacing:.02em}
+.trust__item h3{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.trust__item p{margin-top:3px;font-size:13.5px;line-height:1.6;color:#BFD8D2}
+@media (min-width:900px){ .trust__grid{grid-template-columns:repeat(3,1fr);gap:34px} }
+
+/* ---------- 공용 섹션 ---------- */
+.section{padding:62px 0}
+.section--mint{background:var(--mint-50)}
+.section--ivory{background:var(--ivory)}
+@media (min-width:960px){ .section{padding:92px 0} }
+.section-head{max-width:760px;margin-bottom:28px}
+.section-head .eyebrow{background:#fff}
+.section-title{margin-top:14px;font-size:clamp(25px,5.6vw,40px);font-weight:800;line-height:1.25;letter-spacing:-.03em;color:var(--teal-900)}
+.section-lead{margin-top:12px;font-size:15.5px;line-height:1.75;color:var(--muted)}
+.section-note{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- 증상별 진료과 안내 + 모의 문진 ---------- */
+.symptom-chips{display:flex;flex-wrap:wrap;gap:8px}
+.symptom-chip{display:inline-flex;align-items:center;gap:7px;padding:11px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;line-height:1.3;transition:border-color .15s,background .15s,color .15s,transform .15s}
+.symptom-chip:hover{border-color:var(--teal-500);color:var(--teal-700)}
+.symptom-chip[aria-pressed="true"]{background:var(--teal-700);border-color:var(--teal-700);color:#fff;box-shadow:0 10px 20px -12px rgba(15,92,84,.7)}
+.symptom-chip__dot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+.symptom-chip[aria-pressed="true"] .symptom-chip__dot{background:#FFD28A}
+.symptom-placeholder{margin-top:18px;padding:22px 18px;border:1.5px dashed var(--line);border-radius:var(--radius-m);background:#fff;color:var(--muted);font-size:14px;text-align:center;line-height:1.6}
+.symptom-result{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-s);overflow:hidden}
+.symptom-result.pop{animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sr-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:18px 18px 0}
+.pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+.pill--teal{background:var(--mint-100);color:var(--teal-700)}
+.pill--amber{background:var(--amber-50);color:#95600F}
+.pill--coral{background:var(--coral-50);color:#A84A36}
+.sr-head h3{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--teal-900)}
+.sr-head h3 small{font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.sr-summary{padding:8px 18px 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.sr-grid{display:grid;gap:16px;padding:18px;margin-top:16px;border-top:1px solid var(--line-2)}
+.sr-block h4{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--teal-800);letter-spacing:-.01em}
+.sr-block h4::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--amber)}
+.sr-block ul,.sr-block ol{margin-top:8px;display:grid;gap:6px}
+.sr-block li{position:relative;padding-left:15px;font-size:13.8px;line-height:1.6;color:var(--ink-2)}
+.sr-block li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--teal-500)}
+.sr-block ol{counter-reset:flow}
+.sr-block ol li{counter-increment:flow;padding-left:24px}
+.sr-block ol li::before{content:counter(flow);width:17px;height:17px;top:2px;left:0;border-radius:50%;background:var(--mint-100);color:var(--teal-700);font-size:10.5px;font-weight:800;display:grid;place-items:center}
+.sr-duration{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:var(--mint-50);font-size:13.5px;font-weight:700;color:var(--teal-800)}
+.sr-actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 18px}
+@media (min-width:760px){
+  .sr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px}
+  .sr-head,.sr-summary{padding-inline:26px}
+  .sr-actions{padding-inline:26px}
+}
+/* 모의 문진 */
+.consult{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-s)}
+.consult__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.consult__head h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.consult__hint{margin-top:4px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.consult__thread{margin-top:14px;display:flex;flex-direction:column;gap:10px;max-height:480px;overflow-y:auto;padding-right:2px}
+.consult__empty{padding:16px;border-radius:14px;background:var(--mint-50);border:1px dashed var(--line);font-size:13.5px;color:var(--muted);line-height:1.6}
+.msg{max-width:100%;font-size:13.8px;line-height:1.65;animation:pop .24s ease}
+.msg--user{align-self:flex-end;background:var(--teal-700);color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;font-weight:600;max-width:88%}
+.msg--bot{align-self:flex-start;background:var(--mint-50);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:13px 14px;max-width:100%}
+.msg--urgent{align-self:flex-start;background:var(--coral-50);border:1px solid #F0C7BE;border-radius:16px;padding:14px;max-width:100%}
+.msg__kicker{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--teal-600);margin-bottom:2px}
+.msg--urgent .msg__kicker{color:var(--danger)}
+.msg__title{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.4;color:var(--teal-900)}
+.msg--urgent .msg__title{color:var(--danger)}
+.msg__title small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.msg p{margin-top:5px}
+.msg__label{display:block;margin-top:9px;font-size:12px;font-weight:800;color:var(--teal-700)}
+.msg__lines{display:grid;gap:3px;margin-top:3px}
+.msg__lines li{position:relative;padding-left:12px;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.msg__lines li::before{content:"·";position:absolute;left:2px;top:-1px;font-weight:800;color:var(--teal-500)}
+.msg__flow{margin-top:4px;font-size:12.8px;line-height:1.6;color:var(--ink-2)}
+.msg__cta{display:inline-flex;margin-top:10px;font-size:13px;font-weight:800;color:var(--teal-700)}
+.msg__note{margin-top:8px;font-size:11.5px;color:var(--muted)}
+.consult__form{display:flex;gap:8px;margin-top:12px}
+.consult__form input{flex:1;min-width:0;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);font:inherit;font-size:14.5px;color:var(--ink);background:#fff}
+.consult__form input::placeholder{color:#9AAEA9}
+.consult__form .btn{flex:none;padding:0 18px;border-radius:14px}
+.consult__samples{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.consult__samples span{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
+.sample-q{font-size:12px;font-weight:600;color:var(--teal-700);background:var(--mint-50);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;line-height:1.3;text-align:left}
+.sample-q:hover{border-color:var(--teal-500);background:#fff}
+.consult__disclaimer{margin-top:12px;font-size:11.8px;line-height:1.55;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+@media (min-width:720px){
+  .consult{padding:24px 26px}
+  .consult__form input{font-size:15px}
+}
+@media (max-width:480px){
+  .consult__form{flex-wrap:wrap}
+  .consult__form .btn{width:100%;padding:13px 16px}
+}
+
+/* ---------- 예약 시뮬레이터 ---------- */
+.booking-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media (min-width:1024px){ .booking-layout{grid-template-columns:minmax(0,1fr) 322px;gap:24px} }
+.booking-layout.is-resv{grid-template-columns:minmax(0,1fr)}
+.booking-layout.is-resv .booking-card{max-width:760px;margin-inline:auto;width:100%}
+.booking-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-s)}
+@media (min-width:720px){ .booking-card{padding:26px 28px} }
+.steps{display:flex;gap:4px;margin-bottom:20px}
+.step{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.2}
+.step::before{content:"";position:absolute;top:13px;left:calc(-50% + 17px);right:calc(50% + 17px);height:2px;background:var(--line);border-radius:2px}
+.step:first-child::before{display:none}
+.step__num{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:12px;font-weight:800;color:var(--muted);transition:background .2s,border-color .2s,color .2s}
+.step.is-active .step__num{border-color:var(--teal-600);color:var(--teal-700);box-shadow:0 0 0 4px rgba(20,113,104,.12)}
+.step.is-active .step__label{color:var(--teal-700)}
+.step.is-done .step__num{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
+.step.is-done .step__label{color:var(--teal-700)}
+.step.is-done::before{background:var(--teal-500)}
+@media (min-width:720px){ .step{flex-direction:row;justify-content:center;gap:8px;font-size:13px} .step::before{left:calc(-50% + 58px);right:calc(50% + 58px);top:14px} }
+
+.bfield{border:0;padding:0;margin:0 0 22px;min-width:0}
+.bfield:last-of-type{margin-bottom:0}
+.bfield legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;padding:0;margin-bottom:10px;font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.bfield legend small{font-size:12px;font-weight:600;color:var(--muted)}
+.bfield__num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mint-100);color:var(--teal-700);font-size:11.5px;font-weight:800;flex:none}
+.bfield__note{margin-top:8px;font-size:12px;line-height:1.55;color:var(--muted)}
+.dept-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:480px){ .dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.dept-btn{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:15px;border:1.5px solid var(--line);background:#fff;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;min-width:0}
+.dept-btn:hover{border-color:var(--teal-500)}
+.dept-btn[aria-pressed="true"]{border-color:var(--teal-600);background:var(--mint-50);box-shadow:0 0 0 3px rgba(20,113,104,.10)}
+.dept-btn__icon{width:38px;height:38px;border-radius:12px;background:var(--mint-100);color:var(--teal-700);display:grid;place-items:center;flex:none}
+.dept-btn__icon svg{width:21px;height:21px}
+.dept-btn__text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.dept-btn__text strong{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.dept-btn__text small{font-size:11.8px;font-weight:600;color:var(--muted);margin-top:2px}
+.dept-btn[aria-pressed="true"] .dept-btn__icon{background:var(--teal-700);color:#fff}
+
+.date-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+@media (min-width:720px){ .date-row{grid-template-columns:repeat(7,minmax(0,1fr))} }
+.date-btn{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 2px 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;line-height:1.25;min-width:0;transition:border-color .15s,background .15s,box-shadow .15s}
+.date-btn:hover:not([disabled]){border-color:var(--teal-500)}
+.date-btn__top{display:flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.date-btn__top em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--amber);letter-spacing:-.01em}
+.date-btn__day{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.date-btn__tag{font-size:10px;font-weight:700;color:var(--teal-600);white-space:nowrap}
+.date-btn[aria-pressed="true"]{border-color:var(--teal-700);background:var(--teal-700);box-shadow:0 12px 22px -14px rgba(15,92,84,.8)}
+.date-btn[aria-pressed="true"] .date-btn__top,.date-btn[aria-pressed="true"] .date-btn__day{color:#fff}
+.date-btn[aria-pressed="true"] .date-btn__top em{color:#FFD28A}
+.date-btn[aria-pressed="true"] .date-btn__tag{color:#CBE8E2}
+.date-btn[disabled]{background:#F3F5F4;border-color:#EEF1F0;cursor:not-allowed;opacity:.72}
+.date-btn[disabled] .date-btn__day{color:#A9B6B2}
+.date-btn[disabled] .date-btn__tag{color:#A0AEAA}
+
+.slot-groups{display:grid;gap:14px}
+.slot-group__title{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--teal-800);margin-bottom:7px}
+.slot-group__title::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--amber)}
+.slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+@media (min-width:480px){ .slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (min-width:720px){ .slot-grid{grid-template-columns:repeat(5,minmax(0,1fr))} }
+.slot-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:46px;padding:6px 2px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:14.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer;line-height:1.2;transition:border-color .15s,background .15s}
+.slot-btn:hover:not([disabled]){border-color:var(--teal-500)}
+.slot-btn small{font-size:10px;font-weight:700;color:#A0AEAA;line-height:1.1}
+.slot-btn[aria-pressed="true"]{background:var(--teal-700);border-color:var(--teal-700);color:#fff;box-shadow:0 10px 20px -12px rgba(15,92,84,.8)}
+.slot-btn[aria-pressed="true"] small{color:#CBE8E2}
+.slot-btn[disabled]{background:#F3F5F4;border-color:#EEF1F0;color:#ACB9B5;cursor:not-allowed;text-decoration:line-through}
+.slot-empty{padding:16px;border-radius:14px;background:var(--mint-50);border:1px dashed var(--line);font-size:13.3px;color:var(--muted);line-height:1.6}
+
+.visit-toggle{display:inline-flex;padding:4px;border-radius:999px;background:var(--mint-50);border:1px solid var(--line)}
+.visit-toggle button{border:0;background:transparent;padding:8px 22px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.2}
+.visit-toggle button[aria-pressed="true"]{background:var(--teal-700);color:#fff;box-shadow:0 8px 16px -10px rgba(15,92,84,.7)}
+.input-row{position:relative;margin-top:12px}
+.input-row label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.input-row label small{font-weight:600;color:var(--muted)}
+.input-row input,.input-row textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);font:inherit;font-size:14.5px;color:var(--ink);background:#fff;resize:vertical}
+.input-row textarea{min-height:76px;line-height:1.55}
+.input-row input::placeholder,.input-row textarea::placeholder{color:#9AAEA9}
+.char-count{position:absolute;right:10px;bottom:7px;font-size:11px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.92);padding:0 3px;font-variant-numeric:tabular-nums}
+.input-row--memo textarea{padding-bottom:22px}
+.memo-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.memo-quick button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--mint-50);color:var(--teal-700);font-size:12px;font-weight:700;cursor:pointer;line-height:1.3}
+.memo-quick button:hover{border-color:var(--teal-500);background:#fff}
+.demo-notice{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--amber-50);color:#7C5415;font-size:12px;line-height:1.55;font-weight:600}
+.edit-banner{margin-bottom:14px;padding:11px 14px;border-radius:14px;background:var(--mint-100);border:1px solid #CBE5DF;color:var(--teal-800);font-size:13px;font-weight:700;line-height:1.5}
+.submit-wrap{margin-top:16px}
+.submit-wrap .btn + .btn{margin-top:8px}
+.submit-hint{margin-top:9px;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.submit-hint.is-ready{color:var(--teal-700)}
+
+.summary-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-s)}
+@media (min-width:1024px){ .summary-card{position:sticky;top:84px} }
+.summary-card h3{font-size:16px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.summary-card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.summary-card dl{margin:14px 0 0;display:grid;gap:9px}
+.summary-card dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px dashed var(--line-2);font-size:13.5px}
+.summary-card dt{color:var(--muted);font-weight:600;white-space:nowrap}
+.summary-card dd{margin:0;font-weight:700;color:var(--ink);text-align:right;min-width:0}
+.summary-card dd.is-empty{color:#A8B6B2;font-weight:600}
+.summary-card__status{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--mint-50);font-size:12.5px;font-weight:700;color:var(--teal-800);line-height:1.5}
+.summary-card__status.is-ready{background:var(--teal-700);color:#fff}
+.summary-card__tip{margin-top:10px;font-size:11.8px;color:var(--muted);line-height:1.55}
+
+.resv-card{background:#fff}
+.resv-card__head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.resv-card__head h3{margin-top:8px;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.resv-card__num{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.resv-card__num small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.resv-card__num strong{font-size:18px;font-weight:800;color:var(--teal-800);letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.resv-grid{margin:18px 0 0;display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.resv-grid>div{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:11px 14px;font-size:13.8px;border-bottom:1px solid var(--line-2)}
+.resv-grid>div:last-child{border-bottom:0}
+.resv-grid>div:nth-child(odd){background:var(--mint-50)}
+.resv-grid dt{flex:none;color:var(--muted);font-weight:600;white-space:nowrap}
+.resv-grid dd{margin:0;font-weight:700;text-align:right;min-width:0;overflow-wrap:anywhere}
+.resv-card__note{margin-top:14px;padding:11px 13px;border-radius:12px;background:var(--mint-50);border:1px solid var(--line-2);font-size:12.8px;color:var(--ink-2);line-height:1.55}
+.resv-card__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.resv-card__actions .btn{flex:1;min-width:120px}
+.cancel-panel{margin-top:14px;padding:14px;border-radius:16px;background:var(--coral-50);border:1px solid #F0C7BE}
+.cancel-panel p{font-size:14px;font-weight:700;color:#7E2F21;line-height:1.5}
+.cancel-panel>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.book-another{display:flex;justify-content:center;margin-top:10px}
+
+/* ---------- 진료과 ---------- */
+.depts-grid{display:grid;gap:14px}
+@media (min-width:760px){ .depts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} }
+.dept-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-s)}
+.dept-card__top{display:flex;align-items:center;gap:13px}
+.dept-card__icon{width:48px;height:48px;border-radius:15px;background:var(--mint-100);color:var(--teal-700);display:grid;place-items:center;flex:none}
+.dept-card__icon svg{width:25px;height:25px}
+.dept-card h3{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.dept-card__role{font-size:12.5px;font-weight:700;color:var(--teal-600)}
+.dept-card__desc{margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.dept-card__list{margin-top:12px;display:grid;gap:6px}
+.dept-card__list li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.dept-card__list li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--amber);transform:rotate(45deg)}
+.dept-card__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:auto;padding-top:16px}
+.dept-card__doc{font-size:12.5px;font-weight:700;color:var(--muted)}
+.dept-card__book{font-size:13.5px;font-weight:800;color:var(--teal-700);text-decoration:none;white-space:nowrap}
+.dept-card__book:hover{text-decoration:underline}
+
+/* ---------- 의료진 ---------- */
+.docs-grid{display:grid;gap:16px}
+@media (min-width:900px){ .docs-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px} }
+.doc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-s)}
+.doc-card__top{display:flex;align-items:center;gap:14px}
+.doc-avatar{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800;letter-spacing:-.02em;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.doc-avatar--a{background:linear-gradient(140deg,#147168,#0A3B36)}
+.doc-avatar--b{background:linear-gradient(140deg,#D08A2F,#9A6415)}
+.doc-avatar--c{background:linear-gradient(140deg,#3F7F8F,#1F4E5A)}
+.doc-card__name{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.doc-card__role{font-size:12.8px;font-weight:700;color:var(--teal-600);margin-top:2px}
+.doc-card__quote{margin-top:14px;padding:11px 13px;border-left:3px solid var(--amber);background:var(--mint-50);border-radius:0 12px 12px 0;font-size:13.5px;font-weight:600;line-height:1.6;color:var(--teal-800)}
+.doc-card__label{margin-top:15px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.doc-card__career{margin-top:6px;display:grid;gap:5px}
+.doc-card__career li{position:relative;padding-left:13px;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.doc-card__career li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--teal-500)}
+.doc-card__fields{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.doc-card__fields span{padding:5px 10px;border-radius:999px;background:var(--mint-50);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--teal-800)}
+
+/* ---------- 진료시간 ---------- */
+.hours-layout{display:grid;gap:18px}
+@media (min-width:900px){ .hours-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start} }
+.hours-status{background:var(--teal-900);color:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.hours-status__row{display:flex;align-items:center;gap:9px}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#54D6B6;flex:none;box-shadow:0 0 0 4px rgba(84,214,182,.18)}
+.status-dot.is-closed{background:var(--amber);box-shadow:0 0 0 4px rgba(227,154,59,.2)}
+.hours-status__row strong{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.hours-status p{margin-top:8px;font-size:13.5px;line-height:1.65;color:#BFD8D2}
+.hours-status__time{margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.09);font-size:12.5px;font-weight:700;color:#E7F4F1;font-variant-numeric:tabular-nums}
+.hours-status__note{margin-top:14px;font-size:12px;line-height:1.6;color:#9FC2BA;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.hours-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px 18px;box-shadow:var(--shadow-s)}
+.hours-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.hours-row:last-child{border-bottom:0}
+.hours-row__label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hours-row__label strong{font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.hours-row__label small{font-size:11.8px;font-weight:600;color:var(--muted);line-height:1.4}
+.hours-row__time{font-size:14.5px;font-weight:800;color:var(--teal-800);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;line-height:1.35}
+.hours-row__time small{display:block;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.hours-row.is-closed .hours-row__time{color:var(--coral)}
+@media (min-width:480px){ .hours-card{padding:12px 24px} .hours-row__label strong,.hours-row__time{font-size:15.5px} }
+
+/* ---------- 오시는 길 ---------- */
+.loc-layout{display:grid;gap:18px}
+@media (min-width:900px){ .loc-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:stretch} }
+.map-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow-s);display:flex;align-items:center}
+.map-card svg{width:100%;height:auto;border-radius:16px}
+.loc-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-s)}
+.loc-address{display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.loc-address__pin{width:38px;height:38px;border-radius:12px;background:var(--mint-100);color:var(--teal-700);display:grid;place-items:center;flex:none}
+.loc-address strong{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.45}
+.loc-address span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.loc-group{margin-top:15px}
+.loc-group h4{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-bottom:7px}
+.loc-list{display:grid;gap:8px}
+.loc-list li{display:flex;align-items:flex-start;gap:9px;font-size:13.8px;line-height:1.55;color:var(--ink-2)}
+.loc-list li b{font-weight:800;color:var(--ink)}
+.loc-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding:3px 7px;border-radius:8px;font-size:10.5px;font-weight:800;color:#fff;line-height:1.3;margin-top:1px}
+.loc-badge--8{background:#C9436F}
+.loc-badge--9{background:#9C8546}
+.loc-badge--2{background:#3A934B}
+.floor-list{display:grid;gap:6px}
+.floor-list li{display:flex;gap:9px;font-size:13.3px;line-height:1.5;color:var(--ink-2)}
+.floor-list b{flex:none;display:inline-grid;place-items:center;width:28px;height:22px;border-radius:7px;background:var(--mint-100);color:var(--teal-700);font-size:11px;font-weight:800;margin-top:1px}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:9px;max-width:860px}
+.faq__item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s}
+.faq__item.is-open{border-color:#BFDCD5}
+.faq__q{display:flex;align-items:center;gap:11px;width:100%;padding:15px 16px;border:0;background:transparent;text-align:left;font-family:inherit;font-size:14.8px;font-weight:700;letter-spacing:-.01em;line-height:1.45;color:var(--ink);cursor:pointer}
+.faq__q .q-mark{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--mint-100);color:var(--teal-700);font-size:12px;font-weight:800}
+.faq__q .faq__text{flex:1;min-width:0}
+.faq__q .faq__icon{flex:none;width:20px;height:20px;color:var(--teal-600);transition:transform .2s ease}
+.faq__item.is-open .faq__icon{transform:rotate(45deg)}
+.faq__a{padding:0 16px 16px 51px;font-size:13.8px;line-height:1.75;color:var(--ink-2)}
+.faq__a b{color:var(--ink);font-weight:800}
+@media (min-width:720px){ .faq__q{font-size:16px;padding:18px 20px} .faq__a{padding:0 20px 20px 55px;font-size:14.5px} }
+
+/* ---------- 하단 CTA ---------- */
+.cta-band{position:relative;overflow:hidden;background:linear-gradient(135deg,#0D4E47 0%,#0A3B36 100%);color:#fff;padding:56px 0}
+.cta-band::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(227,154,59,.28),transparent 65%);pointer-events:none}
+.cta-band__inner{position:relative;display:flex;flex-direction:column;gap:22px}
+.cta-band h2{font-size:clamp(24px,5.4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.cta-band p{margin-top:10px;font-size:14.5px;line-height:1.7;color:#BFD8D2;max-width:560px}
+.cta-band__actions{display:flex;flex-wrap:wrap;gap:10px}
+.cta-band .btn--primary{background:#fff;color:var(--teal-800)}
+.cta-band .btn--primary:hover{background:#EAF4F1}
+.cta-band .btn--outline{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.cta-band .btn--outline:hover{border-color:#fff}
+@media (min-width:960px){ .cta-band{padding:74px 0} .cta-band__inner{flex-direction:row;align-items:center;justify-content:space-between;gap:40px} .cta-band__actions{flex:none} }
+
+/* ---------- 푸터 ---------- */
+.site-footer{background:#0A2E2A;color:#B7CEC8;padding:40px 0 26px;font-size:13px;line-height:1.65}
+.footer-grid{display:grid;gap:24px}
+@media (min-width:760px){ .footer-grid{grid-template-columns:1.3fr 1fr 1fr;gap:32px} }
+.footer-brand{display:flex;align-items:center;gap:10px;color:#fff}
+.footer-brand .brand__name{font-size:17px}
+.footer-brand .brand__sub{color:#7FA39B}
+.footer-desc{margin-top:12px;font-size:12.8px;color:#9BB8B1;line-height:1.7}
+.footer-col h4{color:#fff;font-size:13.5px;font-weight:800;margin-bottom:9px;letter-spacing:.01em}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{color:#B7CEC8;text-decoration:none;font-size:13px}
+.footer-col a:hover{color:#fff;text-decoration:underline}
+.footer-col p{font-size:12.8px;line-height:1.7;color:#9BB8B1}
+.footer-col .btn{margin-top:10px}
+.footer-col .btn--outline{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.footer-col .btn--outline:hover{border-color:#fff}
+.footer-legal{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);font-size:11.8px;line-height:1.65;color:#7FA39B}
+.footer-legal strong{color:#A9C5BE;font-weight:700}
+.footer-legal p + p{margin-top:4px}
+
+/* ---------- 모바일 하단 CTA 바 ---------- */
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -12px 30px -20px rgba(10,59,54,.45)}
+.mobile-bar .btn{flex:1;padding:13px 8px;font-size:14.5px;white-space:nowrap}
+.mobile-bar .btn--primary{box-shadow:none}
+@media (max-width:959px){ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))} }
+@media (min-width:960px){ .mobile-bar{display:none} }
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed;left:50%;bottom:92px;z-index:120;transform:translate(-50%,10px);max-width:calc(100vw - 32px);padding:12px 20px;border-radius:999px;background:#0A2E2A;color:#fff;font-size:13.5px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:960px){ .toast{bottom:28px} }
+
+/* ---------- 완료 모달 ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(7,34,31,.56);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:0}
+.modal{position:relative;width:100%;max-height:90vh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px -20px rgba(0,0,0,.4);animation:sheetUp .3s cubic-bezier(.2,.8,.25,1)}
+@keyframes sheetUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.modal__close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.modal__close:hover{border-color:var(--teal-500);color:var(--teal-700)}
+.modal__icon{width:62px;height:62px;border-radius:50%;background:var(--mint-100);color:var(--teal-700);display:grid;place-items:center;margin:2px auto 12px;animation:checkPop .4s cubic-bezier(.2,1.4,.4,1) both}
+.modal__icon svg{width:30px;height:30px}
+@keyframes checkPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.modal__eyebrow{text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--teal-600)}
+.modal__title{margin-top:4px;text-align:center;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--teal-900)}
+.receipt{margin-top:15px;padding:14px 15px;border-radius:16px;background:var(--mint-50);border:1px dashed #BFDCD5}
+.receipt__num{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:8px;border-bottom:1px dashed #BFDCD5}
+.receipt__num small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.receipt__num strong{font-size:19px;font-weight:800;letter-spacing:.04em;color:var(--teal-800);font-variant-numeric:tabular-nums}
+.receipt dl{margin:0;display:grid;gap:7px}
+.receipt dl>div{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:13.3px}
+.receipt dt{flex:none;color:var(--muted);font-weight:600;white-space:nowrap}
+.receipt dd{margin:0;font-weight:700;text-align:right;min-width:0;overflow-wrap:anywhere}
+.modal__notice{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--ink-2);text-align:center}
+.modal__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.modal__actions .btn{flex:1;min-width:100px;padding:13px 12px;font-size:14px}
+.modal__cancel{margin-top:14px;padding:14px;border-radius:16px;background:var(--coral-50);border:1px solid #F0C7BE}
+.modal__cancel p{font-size:13.5px;font-weight:700;color:#7E2F21;line-height:1.5;text-align:center}
+.modal__cancel>div{display:flex;gap:8px;margin-top:10px}
+.modal__cancel .btn{flex:1;padding:12px 10px;font-size:13.5px}
+@media (min-width:720px){
+  .modal-backdrop{align-items:center;padding:24px}
+  .modal{max-width:460px;border-radius:26px;padding:30px 28px 26px}
+}
+body.modal-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- 상단 무료 선시안 배지 -->
+<div class="demo-bar" role="note" aria-label="무료 선시안 안내">
+  <strong>숨고 무료 선시안</strong>
+  <span>원장님 요청서 맞춤 — 송파구 병원 홈페이지 신규 제작 · 가칭 “송파바른의원”</span>
+  <span class="demo-bar__tail">실제 진료·접수가 아닌 클릭 체험용 시안입니다</span>
+</div>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="송파바른의원 처음으로">
+      <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0F5C54"/><path d="M20 11v18M11 20h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="10" r="4" fill="#E39A3B"/></svg>
+      <span class="brand__text"><span class="brand__name">송파바른의원</span><span class="brand__sub">SONGPA BAREUN CLINIC</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#symptom">증상 안내</a>
+      <a href="#booking">온라인 예약</a>
+      <a href="#depts">진료과</a>
+      <a href="#doctors">의료진</a>
+      <a href="#hours">진료시간</a>
+      <a href="#location">오시는 길</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm header-kakao" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="btn btn--primary btn--sm" href="#booking">온라인 예약</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-controls="mobileMenu" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴" hidden>
+    <a href="#symptom">증상별 진료과 안내</a>
+    <a href="#booking">온라인 예약 체험</a>
+    <a href="#depts">진료과</a>
+    <a href="#doctors">의료진</a>
+    <a href="#hours">진료시간</a>
+    <a href="#location">오시는 길</a>
+    <a href="#faq">자주 묻는 질문</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== Hero ==================== -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="hero__deco" aria-hidden="true">
+      <svg viewBox="0 0 520 520" fill="none"><circle cx="300" cy="230" r="230" fill="#DCEFE9"/><circle cx="390" cy="150" r="150" fill="#EAF4F1"/><circle cx="120" cy="390" r="90" fill="#F4E8D3"/></svg>
+      <span class="plus1">+</span>
+      <span class="plus2">+</span>
+    </div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>서울 송파구 · 잠실·석촌·송파역 생활권 종합의원</p>
+        <p class="hero__quote"><span>“환자분께 어떤 신뢰와 편안함을 먼저 전하고 싶으십니까?”</span></p>
+        <h1 id="heroTitle">환자분께 가장 먼저 전하는 것,<br><span class="hl">신뢰와 편안함</span>입니다.</h1>
+        <p class="hero__lead">그 질문에서 송파바른의원은 출발했습니다. 잠실·석촌·송파역에서 걸어올 수 있는 동네 주치의로, 기다림은 짧게 · 설명은 충분히 · 치료는 꼭 필요한 만큼만. 내과·가정의학과·통증클리닉·건강검진을 한 곳에서 편안하게 받으세요.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#booking">온라인 예약 체험하기
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--outline btn--lg" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+        </div>
+        <ul class="hero__chips">
+          <li>화·목 야간진료 20:30</li>
+          <li>토요일 오전 진료</li>
+          <li>송파역 2번 출구 도보 3분</li>
+          <li>예약 없이 방문 접수 가능</li>
+        </ul>
+      </div>
+      <div class="hero__visual">
+        <div class="today-card" aria-label="오늘 진료 안내">
+          <div class="today-card__top">
+            <span class="today-card__badge is-closed" id="todayBadge">오늘 진료 안내</span>
+            <span class="today-card__date" id="todayDate">—</span>
+          </div>
+          <p class="today-card__title" id="todayTitle">오늘의 진료 시간을 확인하고 있어요</p>
+          <p class="today-card__desc" id="todayDesc"></p>
+          <div class="today-card__next"><span>다음 진료</span><strong id="nextOpenText">—</strong></div>
+          <div class="today-card__hours">
+            <div><span>평일 (월·수·금)</span><b>09:00 – 18:30</b></div>
+            <div><span>야간 (화·목)</span><b>09:00 – 20:30</b></div>
+            <div><span>토요일</span><b>09:00 – 13:30</b></div>
+            <div><span>점심시간</span><b>13:00 – 14:00</b></div>
+          </div>
+          <a class="today-card__link" href="#booking">예약 가능한 날짜·시간 보기 →</a>
+        </div>
+        <div class="hero__mini">
+          <div class="float-card">
+            <span class="float-card__icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 15l2.2 2.2L15 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>온라인 예약 30초</b>진료과 → 날짜 → 시간 선택</span>
+          </div>
+          <div class="float-card">
+            <span class="float-card__icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <span><b>같은 원장이 계속</b>초진부터 경과 관리까지</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 진료 원칙 3줄 ==================== -->
+  <section class="trust" aria-label="송파바른의원 진료 원칙">
+    <div class="container trust__grid">
+      <div class="trust__item">
+        <span class="trust__num">01</span>
+        <div><h3>설명을 먼저 합니다</h3><p>검사와 치료가 왜 필요한지, 어떤 선택지가 있는지 쉬운 말로 충분히 듣고 함께 결정합니다.</p></div>
+      </div>
+      <div class="trust__item">
+        <span class="trust__num">02</span>
+        <div><h3>꼭 필요한 것만 합니다</h3><p>불필요한 검사와 시술을 권하지 않습니다. 비급여 치료는 설명과 동의를 받은 뒤 진행합니다.</p></div>
+      </div>
+      <div class="trust__item">
+        <span class="trust__num">03</span>
+        <div><h3>같은 의료진이 계속 봅니다</h3><p>초진부터 경과 관리까지 담당 원장이 바뀌지 않고 이어서 진료합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 증상별 진료과 안내 + 모의 문진 ==================== -->
+  <section class="section" id="symptom" aria-labelledby="symptomTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>증상별 진료과 안내 · 모의 문진</p>
+        <h2 class="section-title" id="symptomTitle">어디가 불편하신가요?<br>증상부터 골라 보세요.</h2>
+        <p class="section-lead">증상 태그를 누르면 알맞은 진료과와 예상 진료 흐름, 준비사항을 바로 보여 드립니다. 아래 칸에 증상을 직접 적어 넣으면 간단한 모의 문진으로 안내해 드려요.</p>
+      </div>
+
+      <div class="symptom-chips" id="symptomChips" role="group" aria-label="증상 태그 선택">
+        <button type="button" class="symptom-chip" data-symptom="fatigue" aria-pressed="false"><span class="symptom-chip__dot"></span>만성 피로·소화불량</button>
+        <button type="button" class="symptom-chip" data-symptom="neck" aria-pressed="false"><span class="symptom-chip__dot"></span>목·어깨 결림·통증</button>
+        <button type="button" class="symptom-chip" data-symptom="cold" aria-pressed="false"><span class="symptom-chip__dot"></span>감기·발열·인후통</button>
+        <button type="button" class="symptom-chip" data-symptom="checkup" aria-pressed="false"><span class="symptom-chip__dot"></span>건강검진·국가검진</button>
+        <button type="button" class="symptom-chip" data-symptom="bp" aria-pressed="false"><span class="symptom-chip__dot"></span>고혈압·당뇨·고지혈증</button>
+        <button type="button" class="symptom-chip" data-symptom="back" aria-pressed="false"><span class="symptom-chip__dot"></span>허리·무릎·손목 통증</button>
+        <button type="button" class="symptom-chip" data-symptom="dizzy" aria-pressed="false"><span class="symptom-chip__dot"></span>어지럼·두통</button>
+        <button type="button" class="symptom-chip" data-symptom="vaccine" aria-pressed="false"><span class="symptom-chip__dot"></span>예방접종(독감·대상포진)</button>
+      </div>
+
+      <div class="symptom-placeholder" id="symptomPlaceholder">위 증상 태그를 선택하시면 <strong>권장 진료과 · 예상 진료 흐름 · 준비사항</strong>을 이곳에 바로 보여 드립니다.</div>
+      <div class="symptom-result" id="symptomResult" aria-live="polite" hidden></div>
+
+      <!-- 모의 문진 -->
+      <div class="consult" id="consult">
+        <div class="consult__head">
+          <h3>증상을 직접 적어 보세요 — 모의 문진</h3>
+          <span class="pill pill--amber">시연용</span>
+        </div>
+        <p class="consult__hint">키워드를 알아보고 알맞은 진료과와 준비사항을 안내해 드립니다. 진단이 아닌 진료과 안내 예시입니다.</p>
+        <div class="consult__thread" id="consultThread" aria-live="polite">
+          <div class="consult__empty" id="consultEmpty">예: “3일째 목이 아프고 침 삼키기 힘들어요”처럼 증상을 적어 주세요. 아래 예시 문장을 눌러 바로 체험해 보셔도 좋습니다.</div>
+        </div>
+        <form class="consult__form" id="consultForm" novalidate>
+          <label class="sr-only" for="consultInput">증상 입력</label>
+          <input id="consultInput" type="text" maxlength="120" placeholder="어디가 어떻게 불편한지 적어 주세요" autocomplete="off">
+          <button class="btn btn--primary" type="submit">문진 확인</button>
+        </form>
+        <div class="consult__samples">
+          <span>이렇게 물어보세요</span>
+          <button type="button" class="sample-q" data-q="3일째 목이 아프고 침 삼키기 힘들어요">3일째 목이 아프고 침 삼키기 힘들어요</button>
+          <button type="button" class="sample-q" data-q="허리가 아프고 다리가 저려요">허리가 아프고 다리가 저려요</button>
+          <button type="button" class="sample-q" data-q="식사 후 속이 답답하고 더부룩해요">식사 후 속이 답답하고 더부룩해요</button>
+          <button type="button" class="sample-q" data-q="일어설 때마다 어지럽고 눈이 캄캄해요">일어설 때마다 어지럽고 눈이 캄캄해요</button>
+          <button type="button" class="sample-q" data-q="올해 국가건강검진 아직 안 받았어요">올해 국가건강검진 아직 안 받았어요</button>
+        </div>
+        <p class="consult__disclaimer">※ 모의 문진은 진료가 아닌 시연용 안내입니다. 정확한 진단은 내원 후 의료진의 문진과 검사로 이뤄집니다. 가슴 통증·호흡곤란·의식 저하·한쪽 마비·말 어눌함 같은 응급 증상이 있으면 이 화면에서 예약하지 말고 즉시 가까운 응급실로 내원하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 온라인 예약 시뮬레이터 ==================== -->
+  <section class="section section--mint" id="booking" aria-labelledby="bookingTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>실시간 온라인 예약 체험</p>
+        <h2 class="section-title" id="bookingTitle">진료과 → 날짜 → 시간,<br>30초면 예약 끝.</h2>
+        <p class="section-lead">오늘부터 이번 주까지 예약 가능한 시간을 실시간으로 보여 드립니다. 진료과를 고르고 날짜·시간을 누르면 접수번호가 바로 발급되고, 예약 변경·취소까지 직접 체험해 보실 수 있어요.</p>
+      </div>
+
+      <div class="booking-layout" id="bookingLayout">
+        <div class="booking-card">
+
+          <!-- 내 예약 카드 -->
+          <div class="resv-card" id="myResv" hidden>
+            <div class="resv-card__head">
+              <div>
+                <span class="pill pill--teal" id="resvPill">예약 접수 완료 · 시연용</span>
+                <h3>내 예약</h3>
+              </div>
+              <div class="resv-card__num"><small>접수번호</small><strong id="resvNum">SB-00000000-000</strong></div>
+            </div>
+            <dl class="resv-grid" id="resvGrid"></dl>
+            <p class="resv-card__note" id="resvNote">예약 시간 10분 전까지 2층 접수 데스크로 오세요. 신분증을 지참해 주세요.</p>
+            <div class="resv-card__actions">
+              <button type="button" class="btn btn--outline" id="resvEditBtn">예약 변경</button>
+              <button type="button" class="btn btn--danger-ghost" id="resvCancelBtn">예약 취소</button>
+            </div>
+            <div class="cancel-panel" id="resvCancelPanel" hidden>
+              <p>이 예약을 취소할까요? 취소 후에는 새로 예약해야 합니다.</p>
+              <div>
+                <button type="button" class="btn btn--danger btn--sm" id="resvCancelYes">네, 취소합니다</button>
+                <button type="button" class="btn btn--outline btn--sm" id="resvCancelNo">돌아가기</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 예약 입력 폼 -->
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="edit-banner" id="editBanner" hidden></div>
+            <ol class="steps" id="steps" aria-label="예약 단계">
+              <li class="step" data-step="dept"><span class="step__num">1</span><span class="step__label">진료과</span></li>
+              <li class="step" data-step="date"><span class="step__num">2</span><span class="step__label">날짜</span></li>
+              <li class="step" data-step="time"><span class="step__num">3</span><span class="step__label">시간</span></li>
+              <li class="step" data-step="info"><span class="step__num">4</span><span class="step__label">증상·방문</span></li>
+            </ol>
+
+            <fieldset class="bfield">
+              <legend><span class="bfield__num">1</span>진료과 선택 <small>한 곳을 골라 주세요</small></legend>
+              <div class="dept-grid" id="deptOptions" role="group" aria-label="진료과 선택">
+                <button type="button" class="dept-btn" data-dept="internal" aria-pressed="false">
+                  <span class="dept-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.5 12h2.4l1.2-2.6 2 5 1.2-2.4h2.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="dept-btn__text"><strong>내과</strong><small>만성질환 · 소화기 · 호흡기</small></span>
+                </button>
+                <button type="button" class="dept-btn" data-dept="family" aria-pressed="false">
+                  <span class="dept-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11l8-6.6L20 11v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 16.4s-3-1.9-3-4.1a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 2.2-3 4.1-3 4.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+                  <span class="dept-btn__text"><strong>가정의학과</strong><small>감기 · 피로 · 예방접종</small></span>
+                </button>
+                <button type="button" class="dept-btn" data-dept="pain" aria-pressed="false">
+                  <span class="dept-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4.5c1.8 1 4.2 1 6 0M9 9.3c1.8 1 4.2 1 6 0M9 14.1c1.8 1 4.2 1 6 0M9.8 18.9c1.4.8 3 .8 4.4 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M12 6.8v1M12 11.6v1M12 16.4v1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M18.6 18.2l1.6-2.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+                  <span class="dept-btn__text"><strong>통증클리닉</strong><small>목·어깨 · 허리 · 관절</small></span>
+                </button>
+                <button type="button" class="dept-btn" data-dept="checkup" aria-pressed="false">
+                  <span class="dept-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4.5" width="14" height="16" rx="2.4" stroke="currentColor" stroke-width="1.9"/><path d="M9 4.5V3.6h6v.9M8.6 10.2l2 2 4-4M8.6 15.6h6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="dept-btn__text"><strong>건강검진센터</strong><small>국가검진 · 종합검진</small></span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="bfield">
+              <legend><span class="bfield__num">2</span>날짜 선택 <small>오늘부터 7일 이내 · 일요일 휴진</small></legend>
+              <div class="date-row" id="dateOptions" role="group" aria-label="예약 날짜 선택"></div>
+              <p class="bfield__note" id="dateNote"></p>
+            </fieldset>
+
+            <fieldset class="bfield">
+              <legend><span class="bfield__num">3</span>시간 선택 <small id="slotDateLabel"></small></legend>
+              <div id="slotGroups" class="slot-groups" role="group" aria-label="예약 시간 선택"></div>
+              <p class="bfield__note">회색으로 표시된 시간은 예약이 마감된 시간입니다. 오늘은 현재 시각 20분 전까지만 선택할 수 있습니다.</p>
+            </fieldset>
+
+            <fieldset class="bfield">
+              <legend><span class="bfield__num">4</span>방문 유형 · 증상 메모 <small>선택 입력</small></legend>
+              <div class="visit-toggle" id="visitToggle" role="group" aria-label="방문 유형">
+                <button type="button" data-visit="first" aria-pressed="true">초진</button>
+                <button type="button" data-visit="revisit" aria-pressed="false">재진</button>
+              </div>
+              <div class="input-row">
+                <label for="patientName">성함 <small>(선택 · 미입력 시 ‘환자’로 표시)</small></label>
+                <input id="patientName" type="text" maxlength="20" placeholder="예: 김바른" autocomplete="name">
+              </div>
+              <div class="input-row input-row--memo">
+                <label for="symptomMemo">증상 메모 <small>(선택 · 최대 120자)</small></label>
+                <textarea id="symptomMemo" rows="3" maxlength="120" placeholder="예: 3일째 목이 아프고 침 삼키기 힘들어요"></textarea>
+                <span class="char-count"><span id="memoCount">0</span>/120</span>
+              </div>
+              <div class="memo-quick" id="memoQuick" aria-label="증상 메모 빠른 입력">
+                <button type="button" data-memo="감기 증상: 3일째 목이 아프고 기침이 나요">감기 증상</button>
+                <button type="button" data-memo="목·어깨가 뻐근하고 결려요">목·어깨 통증</button>
+                <button type="button" data-memo="식사 후 속이 더부룩하고 소화가 잘 안 돼요">소화불량</button>
+                <button type="button" data-memo="국가건강검진 예약 문의드립니다">국가검진</button>
+                <button type="button" data-memo="혈압·혈당 수치 확인이 필요해요">혈압·혈당</button>
+              </div>
+              <p class="demo-notice">시연용 예약입니다. 입력하신 내용은 서버로 전송·저장되지 않으며, 화면을 닫으면 사라집니다.</p>
+              <div class="submit-wrap">
+                <button type="submit" class="btn btn--primary btn--lg btn--block" id="submitBtn" disabled>예약 접수하기</button>
+                <button type="button" class="btn btn--outline btn--block" id="editCancelBtn" hidden>변경 취소하고 돌아가기</button>
+                <p class="submit-hint" id="submitHint" aria-live="polite">진료과·날짜·시간을 선택하면 접수할 수 있습니다.</p>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        <!-- 요약 카드 -->
+        <aside class="summary-card" id="summaryCard" aria-label="예약 선택 요약">
+          <h3>예약 내용 확인</h3>
+          <dl>
+            <div><dt>진료과</dt><dd id="sumDept" class="is-empty">선택 전</dd></div>
+            <div><dt>담당</dt><dd id="sumDoctor" class="is-empty">—</dd></div>
+            <div><dt>날짜</dt><dd id="sumDate" class="is-empty">선택 전</dd></div>
+            <div><dt>시간</dt><dd id="sumTime" class="is-empty">선택 전</dd></div>
+            <div><dt>방문 유형</dt><dd id="sumVisit">초진</dd></div>
+          </dl>
+          <div class="summary-card__status" id="sumStatus">진료과·날짜·시간을 차례로 선택해 주세요.</div>
+          <p class="summary-card__tip">접수 완료 후에는 같은 화면에서 예약을 변경하거나 취소해 볼 수 있습니다. 실제 예약·수집은 이뤄지지 않는 시연입니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 진료과 ==================== -->
+  <section class="section" id="depts" aria-labelledby="deptsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>진료과</p>
+        <h2 class="section-title" id="deptsTitle">한 곳에서 이어지는 4개 진료과</h2>
+        <p class="section-lead">내과·가정의학과·통증클리닉·건강검진센터가 서로 연계되어, 한 번의 방문으로 필요한 진료를 이어서 받을 수 있습니다.</p>
+      </div>
+      <div class="depts-grid">
+        <article class="dept-card">
+          <div class="dept-card__top">
+            <span class="dept-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.5 12h2.4l1.2-2.6 2 5 1.2-2.4h2.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h3>내과</h3><p class="dept-card__role">김도윤 대표원장 · 내과 전문의</p></div>
+          </div>
+          <p class="dept-card__desc">만성질환부터 소화기·호흡기까지, 오래 봐야 할 병은 같은 원장이 꾸준히 봅니다. 수치와 증상을 함께 놓고 약과 생활 습관을 조정합니다.</p>
+          <ul class="dept-card__list">
+            <li>고혈압 · 당뇨병 · 고지혈증</li>
+            <li>소화불량 · 역류성 식도염</li>
+            <li>만성 기침 · 호흡기 질환</li>
+            <li>어지럼 · 두통 원인 감별</li>
+          </ul>
+          <div class="dept-card__foot"><span class="dept-card__doc">월~토 진료 · 화·목 야간진료</span><a class="dept-card__book" href="#booking" data-book-dept="internal">내과로 예약하기 →</a></div>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-card__top">
+            <span class="dept-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11l8-6.6L20 11v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 16.4s-3-1.9-3-4.1a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 2.2-3 4.1-3 4.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <div><h3>가정의학과</h3><p class="dept-card__role">박서연 전문의 · 가정의학과 전문의</p></div>
+          </div>
+          <p class="dept-card__desc">감기 같은 작은 불편부터 만성 피로·예방접종까지, 생활 속 주치의 역할을 합니다. 무엇이 언제부터 시작됐는지부터 차분히 듣습니다.</p>
+          <ul class="dept-card__list">
+            <li>감기 · 발열 · 인후통</li>
+            <li>만성 피로 · 수면 상담</li>
+            <li>비만 · 대사증후군</li>
+            <li>예방접종 (독감 · 대상포진 · 폐렴구균)</li>
+          </ul>
+          <div class="dept-card__foot"><span class="dept-card__doc">월~토 진료 · 화·목 야간진료</span><a class="dept-card__book" href="#booking" data-book-dept="family">가정의학과로 예약하기 →</a></div>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-card__top">
+            <span class="dept-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4.5c1.8 1 4.2 1 6 0M9 9.3c1.8 1 4.2 1 6 0M9 14.1c1.8 1 4.2 1 6 0M9.8 18.9c1.4.8 3 .8 4.4 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M12 6.8v1M12 11.6v1M12 16.4v1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M18.6 18.2l1.6-2.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+            <div><h3>통증클리닉</h3><p class="dept-card__role">이현우 전문의 · 마취통증의학과 전문의</p></div>
+          </div>
+          <p class="dept-card__desc">수술보다 먼저, 덜 아프게 오래 쓰는 몸을 목표로 단계적으로 접근합니다. 도수·체외충격파·신경차단술을 진단에 맞춰 조합합니다.</p>
+          <ul class="dept-card__list">
+            <li>목 · 어깨 결림, 거북목</li>
+            <li>허리 디스크 · 척추관 협착</li>
+            <li>무릎 · 손목 · 발목 관절 통증</li>
+            <li>도수치료 · 체외충격파 · 신경차단술</li>
+          </ul>
+          <div class="dept-card__foot"><span class="dept-card__doc">월~토 진료 · 화·목 야간진료</span><a class="dept-card__book" href="#booking" data-book-dept="pain">통증클리닉으로 예약하기 →</a></div>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-card__top">
+            <span class="dept-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4.5" width="14" height="16" rx="2.4" stroke="currentColor" stroke-width="1.9"/><path d="M9 4.5V3.6h6v.9M8.6 10.2l2 2 4-4M8.6 15.6h6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h3>건강검진센터</h3><p class="dept-card__role">김도윤 · 박서연 전문의 공동 진료</p></div>
+          </div>
+          <p class="dept-card__desc">꼭 필요한 검사만 골라 정확하게, 결과는 이해하기 쉽게 설명합니다. 검진 결과가 나오면 사후 관리까지 같은 원장이 이어서 봅니다.</p>
+          <ul class="dept-card__list">
+            <li>국가 일반검진 · 5대 암검진</li>
+            <li>공무원 · 채용 · 운전면허 검진</li>
+            <li>개인 맞춤 종합검진</li>
+            <li>결과 설명 · 사후 관리 상담</li>
+          </ul>
+          <div class="dept-card__foot"><span class="dept-card__doc">예약제 운영 · 토요일 오전 상담</span><a class="dept-card__book" href="#booking" data-book-dept="checkup">건강검진으로 예약하기 →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 의료진 ==================== -->
+  <section class="section section--ivory" id="doctors" aria-labelledby="doctorsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>의료진</p>
+        <h2 class="section-title" id="doctorsTitle">설명을 먼저 하는 의료진</h2>
+        <p class="section-lead">초진부터 경과 관리까지 담당 원장이 끊기지 않고 이어서 진료합니다. 진료실 문을 나설 때 ‘왜 이런 치료를 하는지’를 아실 수 있게 설명합니다.</p>
+        <p class="section-note">※ 아래 의료진 이름·약력은 시안용 가칭 예시입니다.</p>
+      </div>
+      <div class="docs-grid">
+        <article class="doc-card">
+          <div class="doc-card__top">
+            <span class="doc-avatar doc-avatar--a" aria-hidden="true">김</span>
+            <div><h3 class="doc-card__name">김도윤</h3><p class="doc-card__role">대표원장 · 내과 전문의</p></div>
+          </div>
+          <p class="doc-card__quote">“설명을 이해하셔야 치료도 함께 갑니다. 수치와 약을 같이 놓고 천천히 말씀드리겠습니다.”</p>
+          <p class="doc-card__label">약력</p>
+          <ul class="doc-card__career">
+            <li>의과대학 졸업 · 내과 전문의 자격 취득</li>
+            <li>대학병원 내과 전임의 과정 수료</li>
+            <li>대한내과의사회 · 대한소화기학회 정회원</li>
+            <li>전) 지역 종합병원 내과 과장</li>
+          </ul>
+          <div class="doc-card__fields"><span>고혈압·당뇨·고지혈증</span><span>소화불량·역류성 식도염</span><span>어지럼·두통</span><span>만성 기침</span></div>
+        </article>
+
+        <article class="doc-card">
+          <div class="doc-card__top">
+            <span class="doc-avatar doc-avatar--b" aria-hidden="true">박</span>
+            <div><h3 class="doc-card__name">박서연</h3><p class="doc-card__role">가정의학과 전문의</p></div>
+          </div>
+          <p class="doc-card__quote">“작은 불편도 오래 두지 않게. 증상뿐 아니라 생활 습관까지 함께 보겠습니다.”</p>
+          <p class="doc-card__label">약력</p>
+          <ul class="doc-card__career">
+            <li>가정의학과 전문의 자격 취득</li>
+            <li>대한비만학회 인증의</li>
+            <li>전) 가정의학과 의원 진료과장</li>
+            <li>예방접종 · 만성피로 · 대사증후군 진료 다수</li>
+          </ul>
+          <div class="doc-card__fields"><span>감기·발열·인후통</span><span>만성 피로·수면</span><span>비만·대사증후군</span><span>예방접종</span></div>
+        </article>
+
+        <article class="doc-card">
+          <div class="doc-card__top">
+            <span class="doc-avatar doc-avatar--c" aria-hidden="true">이</span>
+            <div><h3 class="doc-card__name">이현우</h3><p class="doc-card__role">통증클리닉 · 마취통증의학과 전문의</p></div>
+          </div>
+          <p class="doc-card__quote">“수술보다 먼저, 덜 아프게 오래 쓰는 몸을 목표로 합니다. 꼭 필요한 치료만 단계적으로 하겠습니다.”</p>
+          <p class="doc-card__label">약력</p>
+          <ul class="doc-card__career">
+            <li>마취통증의학과 전문의 자격 취득</li>
+            <li>신경차단술 · 도수치료 인증 교육 수료</li>
+            <li>대한통증학회 정회원</li>
+            <li>전) 통증클리닉 진료원장</li>
+          </ul>
+          <div class="doc-card__fields"><span>목·어깨 결림</span><span>허리 디스크·협착</span><span>무릎·관절 통증</span><span>신경차단술·체외충격파</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 진료시간 ==================== -->
+  <section class="section" id="hours" aria-labelledby="hoursTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>진료시간</p>
+        <h2 class="section-title" id="hoursTitle">평일·야간·토요일,<br>일정에 맞춰 오세요.</h2>
+        <p class="section-lead">화요일과 목요일은 오후 8시 30분까지 야간진료를 운영합니다. 접수는 진료 종료 30분 전에 마감합니다.</p>
+      </div>
+      <div class="hours-layout">
+        <div class="hours-status">
+          <div class="hours-status__row"><span class="status-dot is-closed" id="hoursDot"></span><strong id="hoursBadge">오늘 진료 안내</strong></div>
+          <p id="hoursDesc">오늘의 진료 상태를 확인하고 있습니다.</p>
+          <span class="hours-status__time" id="hoursNow">기준 시각 —</span>
+          <p class="hours-status__note">공휴일·임시휴진 일정은 카카오톡 채널로 안내드립니다. 응급 상황이면 시간에 관계없이 가까운 응급실로 내원해 주세요.</p>
+        </div>
+        <div class="hours-card" role="table" aria-label="진료시간표">
+          <div class="hours-row" role="row">
+            <div class="hours-row__label" role="cell"><strong>평일 (월·수·금)</strong><small>내과 · 가정의학과 · 통증클리닉</small></div>
+            <div class="hours-row__time" role="cell">09:00 – 18:30<small>접수 마감 18:00</small></div>
+          </div>
+          <div class="hours-row" role="row">
+            <div class="hours-row__label" role="cell"><strong>야간진료 (화·목)</strong><small>내과 · 가정의학과 · 통증클리닉</small></div>
+            <div class="hours-row__time" role="cell">09:00 – 20:30<small>접수 마감 20:00</small></div>
+          </div>
+          <div class="hours-row" role="row">
+            <div class="hours-row__label" role="cell"><strong>토요일</strong><small>점심시간 없이 연속 진료</small></div>
+            <div class="hours-row__time" role="cell">09:00 – 13:30<small>접수 마감 13:00</small></div>
+          </div>
+          <div class="hours-row" role="row">
+            <div class="hours-row__label" role="cell"><strong>점심시간</strong><small>평일만 운영 (토요일 제외)</small></div>
+            <div class="hours-row__time" role="cell">13:00 – 14:00<small>점심시간에는 접수만 가능</small></div>
+          </div>
+          <div class="hours-row is-closed" role="row">
+            <div class="hours-row__label" role="cell"><strong>일요일 · 공휴일</strong><small>다음 진료일 09:00 시작</small></div>
+            <div class="hours-row__time" role="cell">휴진<small>응급 시 응급실 이용</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 오시는 길 ==================== -->
+  <section class="section section--mint" id="location" aria-labelledby="locationTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>오시는 길</p>
+        <h2 class="section-title" id="locationTitle">송파역 2번 출구에서<br>도보 3분</h2>
+        <p class="section-lead">잠실·석촌·송파역에서 걸어올 수 있는 송파대로변 위치입니다. 지하철 출구와 주차장 이용 안내를 함께 확인하세요.</p>
+      </div>
+      <div class="loc-layout">
+        <div class="map-card">
+          <svg viewBox="0 0 400 260" role="img" aria-label="송파바른의원 약도: 8호선 송파역 2번 출구에서 도보 3분, 9호선 석촌역 도보 7분, 2·8호선 잠실역 방면">
+            <rect width="400" height="260" rx="16" fill="#E4F2EE"/>
+            <!-- 블록 -->
+            <rect x="20" y="26" width="96" height="62" rx="9" fill="#FFFFFF" opacity=".85"/>
+            <rect x="228" y="18" width="148" height="66" rx="9" fill="#FFFFFF" opacity=".85"/>
+            <rect x="228" y="146" width="70" height="72" rx="9" fill="#FFFFFF" opacity=".85"/>
+            <rect x="316" y="146" width="62" height="72" rx="9" fill="#FFFFFF" opacity=".85"/>
+            <rect x="20" y="198" width="96" height="44" rx="9" fill="#FFFFFF" opacity=".85"/>
+            <!-- 도로 -->
+            <rect x="148" y="0" width="42" height="260" fill="#FFFFFF"/>
+            <rect x="148" y="0" width="2" height="260" fill="#D3E4DF"/>
+            <rect x="188" y="0" width="2" height="260" fill="#D3E4DF"/>
+            <path d="M169 8v244" stroke="#C7DAD5" stroke-width="2" stroke-dasharray="8 8"/>
+            <rect x="0" y="118" width="400" height="32" fill="#FFFFFF"/>
+            <rect x="0" y="118" width="400" height="2" fill="#D3E4DF"/>
+            <rect x="0" y="148" width="400" height="2" fill="#D3E4DF"/>
+            <path d="M6 134h388" stroke="#C7DAD5" stroke-width="2" stroke-dasharray="8 8"/>
+            <text x="193" y="16" font-size="10.5" font-weight="700" fill="#7C948E" text-anchor="middle">송파대로</text>
+            <text x="388" y="182" font-size="10.5" font-weight="700" fill="#7C948E" text-anchor="end">백제고분로</text>
+            <!-- 약국/편의 표시 -->
+            <rect x="232" y="28" width="56" height="18" rx="6" fill="#E4F2EE"/>
+            <text x="260" y="41" font-size="9" font-weight="700" fill="#5D736D" text-anchor="middle">석촌호수 방면</text>
+            <!-- 지하철 역 -->
+            <circle cx="42" cy="62" r="8" fill="#3A934B"/>
+            <text x="56" y="58" font-size="10.5" font-weight="800" fill="#2C4742">2·8호선 잠실역</text>
+            <text x="56" y="72" font-size="9" fill="#7C948E">4번 출구 도보 12분</text>
+            <circle cx="64" cy="134" r="9" fill="#C9436F"/>
+            <text x="64" y="137.5" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+            <text x="52" y="106" font-size="11" font-weight="800" fill="#2C4742" text-anchor="middle">송파역</text>
+            <text x="52" y="120" font-size="9" fill="#7C948E" text-anchor="middle">2번 출구</text>
+            <circle cx="52" cy="224" r="8" fill="#9C8546"/>
+            <text x="66" y="221" font-size="10.5" font-weight="800" fill="#2C4742">9호선 석촌역</text>
+            <text x="66" y="234" font-size="9" fill="#7C948E">1번 출구 도보 7분</text>
+            <!-- 도보 경로 -->
+            <path d="M80 134H169V84H282" fill="none" stroke="#147168" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+            <rect x="176" y="52" width="88" height="20" rx="10" fill="#FFFFFF" stroke="#BFDCD5"/>
+            <text x="220" y="65.5" font-size="9.5" font-weight="800" fill="#0F5C54" text-anchor="middle">도보 3분 · 약 250m</text>
+            <!-- 병원 마커 -->
+            <g>
+              <circle cx="298" cy="84" r="22" fill="#0F5C54" opacity=".14"/>
+              <circle cx="298" cy="84" r="15" fill="#0F5C54"/>
+              <path d="M298 77v14M291 84h14" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <rect x="236" y="106" width="132" height="38" rx="9" fill="#0F5C54"/>
+              <text x="302" y="122" font-size="11.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">송파바른의원</text>
+              <text x="302" y="136" font-size="8.8" fill="#CBE8E2" text-anchor="middle">송파대로 388 · 2~4층</text>
+            </g>
+            <!-- 나침반 -->
+            <g transform="translate(368 226)">
+              <circle r="14" fill="#FFFFFF" opacity=".9"/>
+              <path d="M0 -8l3.5 7h-7L0 -8Z" fill="#0F5C54"/>
+              <text x="0" y="11" font-size="7.5" font-weight="800" fill="#7C948E" text-anchor="middle">N</text>
+            </g>
+            <text x="18" y="250" font-size="8.2" fill="#7C948E">※ 약도는 이해를 돕기 위한 시안용 그림입니다.</text>
+          </svg>
+        </div>
+        <div class="loc-card">
+          <div class="loc-address">
+            <span class="loc-address__pin" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="2"/></svg></span>
+            <div>
+              <strong>서울특별시 송파구 송파대로 388, 2~4층 (송파동)</strong>
+              <span>가칭 주소 · 송파대로변, 석촌호수 동호 방면</span>
+            </div>
+          </div>
+          <div class="loc-group">
+            <h4>지하철</h4>
+            <ul class="loc-list">
+              <li><span class="loc-badge loc-badge--8">8호선</span><span><b>송파역 2번 출구</b>에서 직진 후 사거리 건너편 · 도보 3분 (약 250m)</span></li>
+              <li><span class="loc-badge loc-badge--9">9호선</span><span><b>석촌역 1번 출구</b>에서 송파대로 방향 · 도보 7분 (약 500m)</span></li>
+              <li><span class="loc-badge loc-badge--2">2·8호선</span><span><b>잠실역 4번 출구</b>에서 송파대로 방향 · 도보 12분 (약 850m), 버스 이용 가능</span></li>
+            </ul>
+          </div>
+          <div class="loc-group">
+            <h4>주차 안내</h4>
+            <ul class="loc-list">
+              <li><span><b>건물 뒤 주차장</b> 이용 · 진료 환자 2시간, 검진 환자 4시간 주차 지원</span></li>
+              <li><span>건물 앞 도로는 주차 금지 구역입니다. 주차 공간이 협소해 대중교통 이용을 권장합니다.</span></li>
+            </ul>
+          </div>
+          <div class="loc-group">
+            <h4>층별 안내</h4>
+            <ul class="floor-list">
+              <li><b>2F</b><span>진료 접수 · 내과 · 가정의학과</span></li>
+              <li><b>3F</b><span>통증클리닉 · 도수치료실 · 체외충격파실</span></li>
+              <li><b>4F</b><span>건강검진센터 · 검사실</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 자주 묻는 질문 ==================== -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>자주 묻는 질문</p>
+        <h2 class="section-title" id="faqTitle">방문 전에 많이 묻는 것들</h2>
+        <p class="section-lead">예약·검진 준비·주차·서류 발급까지, 내원 전에 궁금한 점을 모았습니다. 더 궁금한 점은 카카오톡 채널로 편하게 물어보세요.</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq1" id="faq1-btn"><span class="q-mark">Q</span><span class="faq__text">예약 없이 방문해도 진료받을 수 있나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq1" role="region" aria-labelledby="faq1-btn" hidden>네, 예약 없이 방문해도 진료는 가능합니다. 다만 예약 환자를 우선으로 호출하기 때문에 대기 시간이 20~40분 이상 길어질 수 있어요. 가능하면 화면의 <b>온라인 예약</b>으로 시간을 잡아 두시는 것이 가장 빠릅니다.</div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq2" id="faq2-btn"><span class="q-mark">Q</span><span class="faq__text">온라인 예약은 어떻게 변경하거나 취소하나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq2" role="region" aria-labelledby="faq2-btn" hidden>예약 접수 직후 발급되는 <b>접수번호</b>로 [예약 변경]·[예약 취소]를 바로 처리할 수 있습니다. 이 화면에서도 예약을 접수한 뒤 완료 카드의 <b>[예약 변경]·[예약 취소]</b>로 직접 체험해 보실 수 있어요. 실제 운영에서는 예약 시간 30분 전까지만 변경·취소가 가능하도록 운영하는 것을 권장합니다.</div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq3" id="faq3-btn"><span class="q-mark">Q</span><span class="faq__text">건강검진은 예약이 필요한가요? 무엇을 준비하나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq3" role="region" aria-labelledby="faq3-btn" hidden>네. 국가건강검진도 예약제로 운영해 대기 시간을 줄입니다. 검진 전날 저녁 9시 이후 <b>금식</b>해 주시고(물은 소량 허용), 아침에 복용하는 약은 먼저 문의해 주세요. 6개월 이내에 받은 검사 결과가 있으면 함께 지참해 주세요.</div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq4" id="faq4-btn"><span class="q-mark">Q</span><span class="faq__text">화·목 야간진료는 어느 진료과에서 받을 수 있나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq4" role="region" aria-labelledby="faq4-btn" hidden>화요일과 목요일은 오후 8시 30분까지 야간진료를 운영합니다(접수 마감 오후 8시). 내과·가정의학과·통증클리닉이 운영되며, 야간에는 일부 검사가 제한될 수 있어 <b>예약 후 방문</b>을 권장합니다.</div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq5" id="faq5-btn"><span class="q-mark">Q</span><span class="faq__text">초진 때 준비해야 할 것이 있나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq5" role="region" aria-labelledby="faq5-btn" hidden><b>신분증</b>, 현재 복용 중인 약(약 봉투나 사진 가능), 이전 병원의 진료의뢰서·검사 결과지가 있으면 지참해 주세요. 증상이 언제부터 어떻게 시작됐는지 메모해 오시면 진료에 큰 도움이 됩니다.</div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq6" id="faq6-btn"><span class="q-mark">Q</span><span class="faq__text">진단서·소견서 같은 서류도 발급되나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq6" role="region" aria-labelledby="faq6-btn" hidden>진료 후 발급이 가능합니다. 용도(회사 제출·보험 청구·학교 제출 등)에 따라 서류 양식과 작성 시간이 달라질 수 있어, 방문 전 <b>카카오톡 채널</b>로 미리 문의해 주시면 빠르게 안내해 드립니다.</div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq7" id="faq7-btn"><span class="q-mark">Q</span><span class="faq__text">주차는 어떻게 하나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq7" role="region" aria-labelledby="faq7-btn" hidden>건물 뒤 송파대로 주차장을 이용할 수 있습니다. 진료를 보신 경우 <b>2시간</b>, 검진을 받으신 경우 <b>4시간</b>까지 주차를 지원합니다. 건물 앞 도로는 주차 금지 구역이니 주차장 입구를 확인해 주세요.</div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq8" id="faq8-btn"><span class="q-mark">Q</span><span class="faq__text">도수치료·신경차단술 같은 비급여 치료는 어떻게 진행되나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq8" role="region" aria-labelledby="faq8-btn" hidden>진료 후 치료가 필요하다고 판단되면 <b>치료 방법·횟수·비용을 먼저 설명드리고 동의를 받은 뒤</b> 진행합니다. 비용과 치료 계획은 진료실에서 확인하실 수 있고, 카카오톡 채널로도 문의하실 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 하단 CTA ==================== -->
+  <section class="cta-band" aria-labelledby="ctaTitle">
+    <div class="container cta-band__inner">
+      <div>
+        <h2 id="ctaTitle">오늘의 불편, 내일로 미루지 마세요.</h2>
+        <p>송파바른의원은 환자분께 신뢰와 편안함을 먼저 드리는 동네 주치의가 되겠습니다. 온라인 예약으로 기다림을 줄이고, 궁금한 점은 카카오톡 채널로 편하게 물어보세요.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--primary btn--lg" href="#booking">온라인 예약 체험하기</a>
+        <a class="btn btn--outline btn--lg" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡 상담하기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== 푸터 ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#147168"/><path d="M20 11v18M11 20h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="10" r="4" fill="#E39A3B"/></svg>
+          <span class="brand__text"><span class="brand__name">송파바른의원</span><span class="brand__sub">SONGPA BAREUN CLINIC</span></span>
+        </div>
+        <p class="footer-desc">“환자분께 어떤 신뢰와 편안함을 먼저 전하고 싶으십니까?”라는 질문에서 출발한 송파구 잠실·석촌·송파역 생활권 종합의원입니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="#symptom">증상별 진료과 안내</a></li>
+          <li><a href="#booking">온라인 예약 체험</a></li>
+          <li><a href="#depts">진료과·의료진</a></li>
+          <li><a href="#hours">진료시간</a></li>
+          <li><a href="#location">오시는 길</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>진료 안내</h4>
+        <p>서울특별시 송파구 송파대로 388, 2~4층<br>평일 09:00–18:30 · 화·목 야간 20:30까지<br>토요일 09:00–13:30 · 일요일·공휴일 휴진</p>
+        <a class="btn btn--outline btn--sm" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p><strong>무료 선시안 안내</strong> — 이 페이지는 빌더스튜디오랩이 원장님의 숨고 요청서(서울 송파구 · 병원 홈페이지 신규 제작)를 바탕으로 제작한 <strong>병원 홈페이지 무료 선시안</strong>입니다. ‘송파바른의원’은 가칭이며, 진료과·의료진·진료시간·주소 등은 실제 서비스 구성을 참고한 시안용 샘플입니다.</p>
+      <p>실제 진료·예약·상담 기능이 아니며, 화면에서 입력한 내용은 어디에도 전송·저장되지 않습니다. 모의 문진 응답은 진단이 아닌 진료과 안내 예시입니다. 응급 증상이 있으면 즉시 가까운 응급실로 내원하세요.</p>
+      <p>© 2026 송파바른의원(가칭) · 무료 선시안 by Builder Studio Lab</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 CTA -->
+<div class="mobile-bar" aria-label="빠른 상담·예약">
+  <a class="btn btn--primary" href="#booking">온라인 예약</a>
+  <a class="btn btn--outline" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+</div>
+
+<!-- 토스트 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 예약 완료 모달 -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="doneModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button type="button" class="modal__close" id="modalClose" aria-label="닫기">×</button>
+    <div class="modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="modal__eyebrow" id="modalEyebrow">예약 접수 완료 · 시연용</p>
+    <h3 class="modal__title" id="modalTitle">예약이 접수되었습니다</h3>
+    <div class="receipt">
+      <div class="receipt__num"><small>접수번호</small><strong id="receiptNum">SB-00000000-000</strong></div>
+      <dl id="receiptList"></dl>
+    </div>
+    <p class="modal__notice" id="modalNotice">예약 시간 10분 전까지 2층 접수 데스크로 오세요. 신분증을 지참해 주세요.</p>
+    <div class="modal__actions" id="modalActions">
+      <button type="button" class="btn btn--outline" id="modalEditBtn">예약 변경</button>
+      <button type="button" class="btn btn--danger-ghost" id="modalCancelBtn">예약 취소</button>
+      <button type="button" class="btn btn--primary" id="modalOkBtn">확인</button>
+    </div>
+    <div class="modal__cancel" id="modalCancelPanel" hidden>
+      <p>이 예약을 취소할까요? 취소 후에는 새로 예약해야 합니다.</p>
+      <div>
+        <button type="button" class="btn btn--danger" id="modalCancelYes">네, 취소합니다</button>
+        <button type="button" class="btn btn--outline" id="modalCancelNo">돌아가기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================
+     공통 유틸
+     ===================================================== */
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var WD = ['일','월','화','수','목','금','토'];
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function ymd(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseYMD(s){
+    var p = s.split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function sameYMD(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function fmtHM(mins){ return pad(Math.floor(mins / 60)) + ':' + pad(mins % 60); }
+  function fmtDateKo(s){
+    var d = parseYMD(s);
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+  }
+  function fmtDateShort(s){
+    var d = parseYMD(s);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+  }
+  function hashCode(str){
+    var h = 0;
+    for (var i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) | 0; }
+    return Math.abs(h);
+  }
+  function showToast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('is-show');
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(function(){ t.classList.remove('is-show'); }, 3200);
+  }
+
+  /* =====================================================
+     진료과·진료시간 데이터
+     ===================================================== */
+  var DEPTS = {
+    internal: { name: '내과', doctor: '김도윤 대표원장', short: '만성질환 · 소화기 · 호흡기' },
+    family:   { name: '가정의학과', doctor: '박서연 전문의', short: '감기 · 피로 · 예방접종' },
+    pain:     { name: '통증클리닉', doctor: '이현우 전문의', short: '목·어깨 · 허리 · 관절' },
+    checkup:  { name: '건강검진센터', doctor: '김도윤·박서연 공동', short: '국가검진 · 종합검진' }
+  };
+  function closeMinutes(dow){
+    if (dow === 0) return null;
+    if (dow === 6) return 13 * 60 + 30;
+    if (dow === 2 || dow === 4) return 20 * 60 + 30;
+    return 18 * 60 + 30;
+  }
+  function openMinutes(dow){ return dow === 0 ? null : 9 * 60; }
+
+  /* =====================================================
+     오늘 진료 상태 카드 (실시간 기준)
+     ===================================================== */
+  function nextOpenInfo(now){
+    for (var i = 1; i <= 9; i++){
+      var d = addDays(now, i);
+      if (d.getDay() === 0) continue;
+      var label;
+      if (i === 1) label = '내일(' + WD[d.getDay()] + ') 09:00';
+      else label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WD[d.getDay()] + ') 09:00';
+      return { date: d, label: label };
+    }
+    return { date: null, label: '진료 일정 확인 필요' };
+  }
+
+  function renderTodayCard(){
+    var now = new Date();
+    var dow = now.getDay();
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var om = openMinutes(dow), cm = closeMinutes(dow);
+    var dateEl = $('#todayDate');
+    var badge = $('#todayBadge'), title = $('#todayTitle'), desc = $('#todayDesc');
+    var nextEl = $('#nextOpenText');
+    var hDot = $('#hoursDot'), hBadge = $('#hoursBadge'), hDesc = $('#hoursDesc'), hNow = $('#hoursNow');
+
+    dateEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WD[dow] + '요일 · 지금 ' + fmtHM(mins);
+
+    var state; // 'closed', 'before', 'open', 'after'
+    var badgeText, titleText, descText, nextText;
+    if (dow === 0){
+      state = 'closed';
+      badgeText = '오늘 휴진';
+      titleText = '오늘은 일요일 휴진입니다.';
+    } else if (mins < om){
+      state = 'before';
+      badgeText = '오늘 ' + fmtHM(om) + ' 진료 시작';
+      titleText = '오늘은 ' + fmtHM(cm) + '까지 진료합니다.';
+      descText = '진료 시작 전입니다. 지금 온라인 예약으로 대기 시간을 줄여 보세요.';
+      nextText = '오늘 ' + fmtHM(om) + ' 진료 시작';
+    } else if (mins < cm){
+      state = 'open';
+      badgeText = '지금 진료 중';
+      titleText = '오늘은 ' + fmtHM(cm) + '까지 진료합니다.';
+      descText = '예약 화면에서 오늘 남은 시간을 확인할 수 있어요. 접수 마감은 ' + fmtHM(cm - 30) + '입니다.';
+      nextText = '오늘 ' + fmtHM(cm) + '까지 · 접수 마감 ' + fmtHM(cm - 30);
+    } else {
+      state = 'after';
+      badgeText = '오늘 진료 종료';
+      titleText = '오늘 진료가 ' + fmtHM(cm) + '에 끝났습니다.';
+    }
+
+    if (state === 'closed' || state === 'after'){
+      var nx = nextOpenInfo(now);
+      descText = '다음 진료는 ' + nx.label + '에 시작합니다.';
+      nextText = nx.label;
+    }
+
+    badge.textContent = badgeText;
+    badge.classList.toggle('is-closed', state === 'closed' || state === 'after');
+    badge.classList.toggle('is-open', state === 'open' || state === 'before');
+    title.textContent = titleText;
+    desc.textContent = descText;
+    nextEl.textContent = nextText;
+
+    hBadge.textContent = badgeText;
+    hDesc.textContent = titleText + ' ' + descText;
+    hNow.textContent = '기준 시각 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일(' + WD[dow] + ') ' + fmtHM(mins);
+    hDot.classList.toggle('is-closed', state === 'closed' || state === 'after');
+  }
+
+  /* =====================================================
+     증상별 진료과 안내 데이터
+     ===================================================== */
+  var SYMPTOMS = {
+    fatigue: {
+      label: '만성 피로·소화불량',
+      deptId: 'family', dept: '가정의학과', doctor: '박서연 전문의',
+      summary: '3개월 넘게 이어지는 피로감, 식사 후 더부룩함과 소화불량이 함께 있을 때 먼저 살펴봅니다. 증상만큼 수면·식사·활동 습관도 함께 확인합니다.',
+      looks: ['만성 피로와 수면의 질', '역류성 식도염·기능성 소화불량', '빈혈·갑상선·혈당 등 대사 상태'],
+      flow: ['접수 · 문진표 작성', '혈압·체온 등 기초 활력징후 확인', '박서연 전문의 진료', '필요 시 혈액검사·영상검사', '결과 설명 · 처방 및 생활 상담'],
+      prep: ['검사가 필요한 경우 전날 저녁 9시 이후 금식', '복용 중인 약·영양제 목록 지참', '최근 6개월 검사 결과가 있으면 지참'],
+      duration: '약 20~40분 (검사 포함 시 1시간 내외)'
+    },
+    neck: {
+      label: '목·어깨 결림·통증',
+      deptId: 'pain', dept: '통증클리닉', doctor: '이현우 전문의',
+      summary: '오래 앉아 일하거나 스마트폰을 보며 목·어깨가 자주 뻐근하고, 밤에 아파 잠을 깨는 경우가 이 진료에 해당합니다. 원인을 확인해 단계적으로 접근합니다.',
+      looks: ['거북목·근막통증 증후군', '경추 디스크·신경 압박', '승모근·견갑골 주변 근육 긴장'],
+      flow: ['접수 · 통증 부위와 정도 문진', '이현우 전문의 진료 · 움직임·압통 검사', '필요 시 X-ray 등 영상검사', '치료 계획 설명 (도수·체외충격파·신경차단술 등)', '당일 치료 또는 예약 · 경과 재평가'],
+      prep: ['이전 영상검사(엑스레이·MRI) 결과가 있으면 지참', '통증이 시작된 시기와 아픈 동작을 메모', '편한 복장으로 방문'],
+      duration: '약 30~50분 (시술 시 1시간 내외)'
+    },
+    cold: {
+      label: '감기·발열·인후통',
+      deptId: 'family', dept: '가정의학과', doctor: '박서연 전문의',
+      summary: '갑자기 열이 나고 기침·콧물·목 통증이 생긴 경우, 다른 질환과 구별해 적절한 치료와 휴식을 안내합니다.',
+      looks: ['감기·인플루엔자·코로나19 등 호흡기 감염', '급성 인후염·편도염', '2주 이상 이어지는 기침·가래'],
+      flow: ['접수 · 체온 확인', '의료진 진료 · 목·폐 청진', '필요 시 독감·코로나 등 신속검사', '처방 · 합병증 주의사항 안내'],
+      prep: ['체온과 증상 시작일을 알려 주세요', '복용 중인 해열제·감기약을 알려 주세요', '38.5℃ 이상 고열이 3일 이상 지속되면 미루지 말고 내원'],
+      duration: '약 15~30분'
+    },
+    checkup: {
+      label: '건강검진·국가검진',
+      deptId: 'checkup', dept: '건강검진센터', doctor: '김도윤·박서연 공동 진료',
+      summary: '국가건강검진, 공무원·채용검진, 개인 종합검진을 예약제로 진행합니다. 검진 항목을 함께 확인해 불필요한 검사는 덜어 냅니다.',
+      looks: ['국가 일반·5대 암검진', '공무원·채용·운전면허 검진', '개인 맞춤 종합검진'],
+      flow: ['검진 예약 · 검사 항목 확인', '검진 전날 금식 안내', '문진표 작성 · 신장·체중·혈압', '채혈·영상·내시경 등 항목별 검사', '결과 설명 및 사후 관리'],
+      prep: ['검진 전날 21시 이후 금식 (물은 소량 허용)', '아침 약 복용 여부는 미리 문의', '신분증 지참 · 6개월 내 검사 결과가 있으면 지참'],
+      duration: '기본 검진 약 1시간 · 종합검진 2~3시간'
+    },
+    bp: {
+      label: '고혈압·당뇨·고지혈증',
+      deptId: 'internal', dept: '내과', doctor: '김도윤 대표원장',
+      summary: '꾸준한 약 복용과 수치 관리가 중요한 만성질환입니다. 같은 내과 원장이 검사·약 조정·생활 관리를 이어서 봅니다.',
+      looks: ['고혈압·당뇨병·고지혈증', '대사증후군', '약 복용 후 수치 변동·약 조정'],
+      flow: ['접수 · 혈압·체중 측정', '김도윤 대표원장 진료', '혈액·소변 검사', '수치 확인 후 약 처방·조정', '3~6개월 주기 경과 관리'],
+      prep: ['현재 복용 중인 약을 모두 지참(또는 사진)', '최근 수치 기록이 있으면 지참', '당뇨 검사가 필요하면 공복 방문을 권장'],
+      duration: '약 20~30분'
+    },
+    back: {
+      label: '허리·무릎·손목 통증',
+      deptId: 'pain', dept: '통증클리닉', doctor: '이현우 전문의',
+      summary: '허리·무릎·손목·발목 통증은 원인을 확인해 보존치료부터 단계적으로 접근합니다. 수술이 꼭 필요한 경우에는 큰 병원으로 안내합니다.',
+      looks: ['허리 디스크·척추관 협착', '무릎 골관절염·연골 손상', '손목·발목 염좌·힘줄염'],
+      flow: ['접수 · 통증 부위 문진', '이현우 전문의 진료 · 관절 가동 범위 확인', '필요 시 X-ray·초음파', '도수·체외충격파·신경차단술 등 단계 치료', '경과 재평가 · 생활 지침'],
+      prep: ['이전 영상검사·진단서가 있으면 지참', '아픈 동작과 시작 시점을 메모', '무릎·허리는 편한 복장 권장'],
+      duration: '약 30~50분'
+    },
+    dizzy: {
+      label: '어지럼·두통',
+      deptId: 'internal', dept: '내과', doctor: '김도윤 대표원장',
+      summary: '어지럼과 두통은 혈압·빈혈·이비인후과 질환·신경계 질환 등 원인이 다양해 먼저 가려내는 것이 중요합니다.',
+      looks: ['고혈압·기립성 저혈압', '빈혈·대사 이상', '이석증·신경계 두통 감별'],
+      flow: ['접수 · 혈압·혈당 확인', '김도윤 대표원장 진료 · 신경학적 검사', '필요 시 혈액검사·심전도', '원인별 치료 또는 전문과 의뢰', '증상 일지로 경과 확인'],
+      prep: ['어지럼이 시작된 상황(일어설 때·고개 돌릴 때 등)을 메모', '두통이 심해진 시점과 진통제 복용력을 알려 주세요', '가슴 통증·말 어눌함·한쪽 마비가 동반되면 즉시 응급실로'],
+      duration: '약 20~40분'
+    },
+    vaccine: {
+      label: '예방접종 (독감·대상포진)',
+      deptId: 'family', dept: '가정의학과', doctor: '박서연 전문의',
+      summary: '독감, 대상포진, 폐렴구균, A·B형 간염, 파상풍 예방접종을 예약제로 진행합니다. 접종 전 예진과 금기 확인을 꼭 거칩니다.',
+      looks: ['독감 4가 백신 (성인·어르신)', '대상포진·폐렴구균', 'A·B형 간염·파상풍'],
+      flow: ['접수 · 예진표 작성', '체온 측정 및 접종력 확인', '박서연 전문의 예진', '접종 · 15~20분 관찰', '접종 후 주의사항 안내'],
+      prep: ['오늘 몸 상태(열·기침)를 접수 시 알려 주세요', '이전 접종 기록(예방접종도우미 앱)을 지참하면 좋습니다', '항생제·백신 알레르기가 있으면 미리 알려 주세요'],
+      duration: '약 30분 (관찰 15~20분 포함)'
+    }
+  };
+
+  /* ---------- 증상 태그 렌더 ---------- */
+  var symptomResult = $('#symptomResult');
+  var symptomPlaceholder = $('#symptomPlaceholder');
+  var activeSymptom = null;
+
+  function renderSymptom(key){
+    var s = SYMPTOMS[key];
+    if (!s) return;
+    activeSymptom = key;
+    $$('.symptom-chip').forEach(function(chip){
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-symptom') === key ? 'true' : 'false');
+    });
+    var html = '' +
+      '<div class="sr-head">' +
+        '<span class="pill pill--teal">권장 진료과</span>' +
+        '<h3>' + s.dept + ' <small>· ' + s.doctor + '</small></h3>' +
+      '</div>' +
+      '<p class="sr-summary">' + s.summary + '</p>' +
+      '<div class="sr-grid">' +
+        '<div class="sr-block"><h4>이런 원인을 함께 살펴봅니다</h4><ul>' + s.looks.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="sr-block"><h4>예상 진료 흐름</h4><ol>' + s.flow.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="sr-block"><h4>준비사항</h4><ul>' + s.prep.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="sr-block"><h4>예상 소요 시간</h4><div class="sr-duration"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' + s.duration + '</div></div>' +
+      '</div>' +
+      '<div class="sr-actions">' +
+        '<a class="btn btn--primary btn--sm" href="#booking" data-book-dept="' + s.deptId + '">' + s.dept + '로 예약하기 →</a>' +
+      '</div>';
+    symptomResult.innerHTML = html;
+    symptomResult.hidden = false;
+    symptomPlaceholder.hidden = true;
+    symptomResult.classList.remove('pop');
+    void symptomResult.offsetWidth;
+    symptomResult.classList.add('pop');
+  }
+
+  $$('.symptom-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      renderSymptom(chip.getAttribute('data-symptom'));
+    });
+  });
+
+  /* ---------- 모의 문진 ---------- */
+  var CONSULT_RULES = [
+    ['checkup', /(검진|채용|공무원|국가검진|암검사|운전면허)/],
+    ['vaccine', /(예방접종|독감|백신|대상포진|폐렴구균|접종)/],
+    ['bp', /(혈압|혈당|당뇨|콜레스테롤|고지혈)/],
+    ['dizzy', /(어지|두통|머리.{0,4}(아프|무겁|지끈)|편두통|캄캄)/],
+    ['cold', /(감기|발열|열이|기침|콧물|인후|목감기|몸살|오한|가래|침.{0,3}삼키|목이.{0,4}아프|목.{0,3}아프|목.{0,3}통증)/],
+    ['neck', /(목이.{0,5}(뻣뻣|결리|뻐근)|목.{0,3}어깨|어깨|승모근|거북목|담이|뻐근|결림)/],
+    ['back', /(허리|무릎|손목|발목|팔꿈치|관절|디스크|척추)/],
+    ['fatigue', /(피로|소화|더부룩|속쓰림|속이|위산|설사|변비|복통|배가.{0,4}아프|구토|메스꺼|입맛|불면|잠이|스트레스|체중)/]
+  ];
+  var URGENT_RE = /(가슴.{0,6}(아프|통증|답답|쥐어|뻐근)|흉통|호흡.{0,4}(곤란|힘들)|숨을.{0,4}못|숨쉬기.{0,4}(힘|어려)|쓰러|의식.{0,3}(저하|없)|한쪽.{0,4}(마비|힘)|말.{0,3}어눌|경련)/;
+
+  function answerConsult(text){
+    if (URGENT_RE.test(text)) return { urgent: true };
+    for (var i = 0; i < CONSULT_RULES.length; i++){
+      if (CONSULT_RULES[i][1].test(text)) return SYMPTOMS[CONSULT_RULES[i][0]];
+    }
+    return null;
+  }
+
+  var consultThread = $('#consultThread');
+  var consultForm = $('#consultForm');
+  var consultInput = $('#consultInput');
+  var consultEmpty = $('#consultEmpty');
+
+  function trimThread(){
+    var msgs = $$('.msg', consultThread);
+    while (msgs.length > 6){
+      consultThread.removeChild(msgs.shift());
+    }
+  }
+
+  function pushUserMsg(text){
+    var el = document.createElement('div');
+    el.className = 'msg msg--user';
+    el.textContent = text;
+    consultThread.appendChild(el);
+  }
+
+  function buildBotMsg(res){
+    var el = document.createElement('div');
+    if (res && res.urgent){
+      el.className = 'msg msg--urgent';
+      el.innerHTML = '<p class="msg__kicker">응급 안내</p>' +
+        '<p class="msg__title">지금 바로 응급실로 내원하세요.</p>' +
+        '<p>가슴 통증, 호흡곤란, 의식 저하, 한쪽 마비·말 어눌함은 시간이 생명입니다. 이 화면에서 예약하지 말고 가까운 응급실로 즉시 가세요.</p>' +
+        '<p class="msg__note">※ 이 응답은 시연용 안내이며 진단이 아닙니다.</p>';
+      return el;
+    }
+    if (!res){
+      el.className = 'msg msg--bot';
+      el.innerHTML = '<p class="msg__kicker">모의 문진</p>' +
+        '<p class="msg__title">증상을 조금 더 구체적으로 알려주세요</p>' +
+        '<p>언제부터 · 어디가 · 어떻게 불편한지, 함께 나타나는 증상이 있다면 함께 적어 주세요. 위의 증상 태그를 눌러 진료과를 바로 확인하셔도 좋습니다.</p>' +
+        '<p class="msg__note">※ 이 응답은 시연용 안내이며 진단이 아닙니다.</p>';
+      return el;
+    }
+    el.className = 'msg msg--bot';
+    el.innerHTML = '<p class="msg__kicker">모의 문진 결과</p>' +
+      '<p class="msg__title">' + res.dept + ' <small>· ' + res.doctor + '</small></p>' +
+      '<p>' + res.summary + '</p>' +
+      '<span class="msg__label">함께 확인해 볼 부분</span>' +
+      '<ul class="msg__lines">' + res.looks.slice(0, 2).map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<span class="msg__label">진료 흐름</span>' +
+      '<p class="msg__flow">' + res.flow.join(' → ') + '</p>' +
+      '<span class="msg__label">준비사항</span>' +
+      '<ul class="msg__lines">' + res.prep.slice(0, 2).map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<a class="msg__cta" href="#booking" data-book-dept="' + res.deptId + '">' + res.dept + '로 예약하기 →</a>' +
+      '<p class="msg__note">※ 이 응답은 진료가 아닌 시연용 진료과 안내입니다. 정확한 진단은 내원 후 문진으로 이뤄집니다.</p>';
+    return el;
+  }
+
+  function runConsult(text){
+    var q = (text || '').trim();
+    if (!q){ consultInput.focus(); return; }
+    if (consultEmpty) consultEmpty.hidden = true;
+    pushUserMsg(q);
+    var res = answerConsult(q);
+    consultThread.appendChild(buildBotMsg(res));
+    trimThread();
+    consultInput.value = '';
+    consultThread.scrollTop = consultThread.scrollHeight;
+  }
+
+  consultForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    runConsult(consultInput.value);
+  });
+  $$('.sample-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      runConsult(btn.getAttribute('data-q'));
+    });
+  });
+
+  /* =====================================================
+     온라인 예약 시뮬레이터
+     ===================================================== */
+  var state = {
+    dept: null,
+    date: null,
+    time: null,
+    visitType: 'first',
+    name: '',
+    memo: '',
+    editing: false,
+    reservation: null
+  };
+
+  var bookingForm = $('#bookingForm');
+  var myResv = $('#myResv');
+  var summaryCard = $('#summaryCard');
+  var bookingLayout = $('#bookingLayout');
+  var steps = $$('#steps .step');
+  var submitBtn = $('#submitBtn');
+  var submitHint = $('#submitHint');
+  var editCancelBtn = $('#editCancelBtn');
+  var editBanner = $('#editBanner');
+  var dateOptions = $('#dateOptions');
+  var slotGroups = $('#slotGroups');
+  var slotDateLabel = $('#slotDateLabel');
+  var dateNote = $('#dateNote');
+  var patientName = $('#patientName');
+  var symptomMemo = $('#symptomMemo');
+  var memoCount = $('#memoCount');
+
+  function buildDateList(){
+    var today = new Date();
+    var out = [];
+    for (var i = 0; i < 7; i++){
+      var d = addDays(today, i);
+      var dow = d.getDay();
+      var disabled = false, tag = '진료';
+      if (dow === 0){
+        disabled = true;
+        tag = '휴진';
+      } else if (i === 0){
+        var cm = closeMinutes(dow);
+        var mins = today.getHours() * 60 + today.getMinutes();
+        if (mins >= cm - 30){ disabled = true; tag = '오늘 마감'; }
+        else tag = '오늘';
+      } else if (dow === 6) tag = '토요일';
+      else if (dow === 2 || dow === 4) tag = '야간진료';
+      var topLabel = i === 0 ? '오늘' : (i === 1 ? '내일' : '');
+      out.push({ date: ymd(d), dow: dow, day: d.getDate(), month: d.getMonth() + 1, disabled: disabled, tag: tag, topLabel: topLabel });
+    }
+    return out;
+  }
+
+  function renderDates(){
+    var list = buildDateList();
+    var html = '';
+    list.forEach(function(x){
+      var pressed = state.date === x.date;
+      html += '<button type="button" class="date-btn" data-date="' + x.date + '"' +
+        (pressed ? ' aria-pressed="true"' : ' aria-pressed="false"') +
+        (x.disabled ? ' disabled aria-disabled="true"' : '') + '>' +
+        '<span class="date-btn__top"><span>' + WD[x.dow] + '</span>' + (x.topLabel ? '<em>' + x.topLabel + '</em>' : '') + '</span>' +
+        '<strong class="date-btn__day">' + x.day + '</strong>' +
+        '<span class="date-btn__tag">' + x.tag + '</span>' +
+        '</button>';
+    });
+    dateOptions.innerHTML = html;
+
+    var todayDisabled = list[0].disabled;
+    if (todayDisabled){
+      dateNote.textContent = (list[0].dow === 0)
+        ? '오늘은 일요일 휴진입니다. 내일부터 예약할 수 있습니다.'
+        : '오늘은 접수 마감 시간이 지났습니다. 내일부터 예약할 수 있습니다.';
+    } else {
+      dateNote.textContent = '일요일은 휴진이고, 토요일은 오전만 진료합니다. 화·목요일은 야간진료(20:30)까지 운영합니다.';
+    }
+  }
+
+  function slotsFor(dateStr){
+    var d = parseYMD(dateStr);
+    var dow = d.getDay();
+    var out = [];
+    if (dow === 0) return out;
+    if (dow === 6){
+      for (var t = 9 * 60; t <= 13 * 60; t += 30) out.push({ time: fmtHM(t), mins: t, group: '오전' });
+    } else {
+      for (var t1 = 9 * 60; t1 <= 12 * 60 + 30; t1 += 30) out.push({ time: fmtHM(t1), mins: t1, group: '오전' });
+      for (var t2 = 14 * 60; t2 <= 18 * 60; t2 += 30) out.push({ time: fmtHM(t2), mins: t2, group: '오후' });
+      if (dow === 2 || dow === 4){
+        for (var t3 = 18 * 60 + 30; t3 <= 20 * 60; t3 += 30) out.push({ time: fmtHM(t3), mins: t3, group: '야간' });
+      }
+    }
+    return out;
+  }
+
+  function slotStatus(dateStr, slot, dept){
+    var now = new Date();
+    var d = parseYMD(dateStr);
+    if (sameYMD(d, now)){
+      var mins = now.getHours() * 60 + now.getMinutes();
+      if (slot.mins <= mins + 20) return 'past';
+    }
+    var h = hashCode(dateStr + '|' + slot.time + '|' + dept);
+    if (h % 100 < 20) return 'full';
+    return 'open';
+  }
+
+  function renderSlots(){
+    var s = state;
+    if (!s.dept || !s.date){
+      slotDateLabel.textContent = '';
+      var msg = (!s.dept && !s.date) ? '진료과와 날짜를 차례로 선택하시면 예약 가능한 시간이 표시됩니다.'
+        : (!s.dept ? '진료과를 먼저 선택해 주세요.' : '날짜를 먼저 선택해 주세요.');
+      slotGroups.innerHTML = '<p class="slot-empty">' + msg + '</p>';
+      return;
+    }
+    var dateStr = s.date;
+    var slots = slotsFor(dateStr);
+    var d = parseYMD(dateStr);
+    slotDateLabel.textContent = fmtDateShort(dateStr) + ' · ' + DEPTS[s.dept].name;
+
+    var availableCount = 0;
+    var groups = { '오전': [], '오후': [], '야간': [] };
+    slots.forEach(function(slot){
+      var st = slotStatus(dateStr, slot, s.dept);
+      if (st === 'open') availableCount++;
+      groups[slot.group].push({ time: slot.time, status: st });
+    });
+
+    if (!slots.length){
+      slotGroups.innerHTML = '<p class="slot-empty">선택하신 날짜는 휴진일입니다. 다른 날짜를 선택해 주세요.</p>';
+      return;
+    }
+    var html = '';
+    ['오전', '오후', '야간'].forEach(function(g){
+      if (!groups[g].length) return;
+      var title = g === '야간' ? '야간 진료 (화·목)' : g;
+      html += '<div class="slot-group"><h4 class="slot-group__title">' + title + '</h4><div class="slot-grid">';
+      groups[g].forEach(function(x){
+        var disabled = x.status !== 'open';
+        var pressed = s.time === x.time && !disabled;
+        var sub = x.status === 'full' ? '<small>마감</small>' : (x.status === 'past' ? '<small>지난 시간</small>' : '');
+        html += '<button type="button" class="slot-btn" data-time="' + x.time + '" aria-pressed="' + (pressed ? 'true' : 'false') + '"' +
+          (disabled ? ' disabled aria-disabled="true"' : '') + '>' +
+          '<span>' + x.time + '</span>' + sub + '</button>';
+      });
+      html += '</div></div>';
+    });
+    if (s.dept === 'checkup'){
+      html += '<p class="bfield__note">건강검진센터는 예약 후 검진 상담 10분이 함께 배정되며, 검진 항목에 따라 소요 시간이 달라집니다.</p>';
+    }
+    slotGroups.innerHTML = html;
+  }
+
+  function updateSteps(){
+    var done = { dept: !!state.dept, date: !!state.date, time: !!state.time, info: !!(state.dept && state.date && state.time) };
+    var order = ['dept', 'date', 'time', 'info'];
+    var activeAssigned = false;
+    order.forEach(function(key){
+      var el = steps.filter(function(s){ return s.getAttribute('data-step') === key; })[0];
+      if (!el) return;
+      el.classList.toggle('is-done', done[key]);
+      el.classList.remove('is-active');
+      if (!done[key] && !activeAssigned){
+        el.classList.add('is-active');
+        activeAssigned = true;
+      }
+    });
+    if (!activeAssigned){
+      // all done -> keep last step active
+      steps[steps.length - 1].classList.add('is-active');
+    }
+  }
+
+  function updateSummary(){
+    var sd = $('#sumDept'), sdoc = $('#sumDoctor'), sdate = $('#sumDate'), stime = $('#sumTime'), sv = $('#sumVisit'), sst = $('#sumStatus');
+    if (state.dept){
+      sd.textContent = DEPTS[state.dept].name; sd.classList.remove('is-empty');
+      sdoc.textContent = DEPTS[state.dept].doctor; sdoc.classList.remove('is-empty');
+    } else {
+      sd.textContent = '선택 전'; sd.classList.add('is-empty');
+      sdoc.textContent = '—'; sdoc.classList.add('is-empty');
+    }
+    if (state.date){
+      sdate.textContent = fmtDateShort(state.date); sdate.classList.remove('is-empty');
+    } else {
+      sdate.textContent = '선택 전'; sdate.classList.add('is-empty');
+    }
+    if (state.time){
+      stime.textContent = state.time; stime.classList.remove('is-empty');
+    } else {
+      stime.textContent = '선택 전'; stime.classList.add('is-empty');
+    }
+    sv.textContent = state.visitType === 'first' ? '초진' : '재진';
+
+    var ready = !!(state.dept && state.date && state.time);
+    submitBtn.disabled = !ready;
+    sst.classList.toggle('is-ready', ready);
+
+    if (ready){
+      sst.textContent = state.editing
+        ? '변경할 내용을 확인한 뒤 ‘변경 접수하기’를 눌러 주세요.'
+        : '모든 항목이 준비되었습니다. ‘예약 접수하기’를 눌러 주세요.';
+      submitHint.textContent = state.editing
+        ? '내용을 확인한 뒤 ‘변경 접수하기’를 눌러 주세요.'
+        : '모든 항목이 준비되었습니다. ‘예약 접수하기’를 눌러 주세요.';
+      submitHint.classList.add('is-ready');
+    } else {
+      var missing = [];
+      if (!state.dept) missing.push('진료과');
+      if (!state.date) missing.push('날짜');
+      if (!state.time) missing.push('시간');
+      var txt = missing.join('·') + '을 선택하면 접수할 수 있습니다.';
+      sst.textContent = txt;
+      submitHint.textContent = txt;
+      submitHint.classList.remove('is-ready');
+    }
+    updateSteps();
+  }
+
+  function renderBooking(){
+    $$('#deptOptions .dept-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-dept') === state.dept ? 'true' : 'false');
+    });
+    $$('#visitToggle button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-visit') === state.visitType ? 'true' : 'false');
+    });
+    renderDates();
+    renderSlots();
+    updateSummary();
+  }
+
+  /* 선택 이벤트 */
+  $('#deptOptions').addEventListener('click', function(e){
+    var btn = e.target.closest('.dept-btn');
+    if (!btn) return;
+    var d = btn.getAttribute('data-dept');
+    if (state.dept === d) return;
+    state.dept = d;
+    // 변경 시 선택한 시간이 새 진료과에서 마감이면 해제
+    if (state.date && state.time){
+      var found = slotsFor(state.date).filter(function(x){ return x.time === state.time; })[0];
+      if (!found || slotStatus(state.date, found, state.dept) !== 'open') state.time = null;
+    }
+    renderBooking();
+  });
+  dateOptions.addEventListener('click', function(e){
+    var btn = e.target.closest('.date-btn');
+    if (!btn || btn.disabled) return;
+    var d = btn.getAttribute('data-date');
+    if (state.date === d) return;
+    state.date = d;
+    if (state.time){
+      var found = slotsFor(state.date).filter(function(x){ return x.time === state.time; })[0];
+      if (!found || !state.dept || slotStatus(state.date, found, state.dept) !== 'open') state.time = null;
+    }
+    renderBooking();
+  });
+  slotGroups.addEventListener('click', function(e){
+    var btn = e.target.closest('.slot-btn');
+    if (!btn || btn.disabled) return;
+    state.time = btn.getAttribute('data-time');
+    renderBooking();
+  });
+  $('#visitToggle').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    state.visitType = btn.getAttribute('data-visit');
+    updateSummary();
+    $$('#visitToggle button').forEach(function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+  });
+  patientName.addEventListener('input', function(){ state.name = patientName.value; });
+  symptomMemo.addEventListener('input', function(){
+    state.memo = symptomMemo.value;
+    memoCount.textContent = String(symptomMemo.value.length);
+  });
+  $('#memoQuick').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var v = btn.getAttribute('data-memo');
+    if (v.length > 120) v = v.slice(0, 120);
+    symptomMemo.value = v;
+    state.memo = v;
+    memoCount.textContent = String(v.length);
+    symptomMemo.focus();
+  });
+
+  /* 예약 접수번호 생성 */
+  function makeNum(dateStr){
+    var h = hashCode(dateStr + '|' + state.time + '|' + state.dept);
+    var seq = String(1 + (h % 27)).padStart(3, '0');
+    return 'SB-' + dateStr.replace(/-/g, '') + '-' + seq;
+  }
+
+  function reservationRows(res){
+    return [
+      ['진료과', DEPTS[res.dept].name + ' · ' + DEPTS[res.dept].doctor],
+      ['날짜', fmtDateKo(res.date)],
+      ['시간', res.time],
+      ['방문 유형', res.visitType === 'first' ? '초진' : '재진'],
+      ['성함', res.name ? res.name : '환자'],
+      ['증상 메모', res.memo ? res.memo : '입력 없음']
+    ];
+  }
+
+  function fillDl(el, rows){
+    el.innerHTML = '';
+    rows.forEach(function(r){
+      var wrap = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = r[0];
+      var dd = document.createElement('dd'); dd.textContent = r[1];
+      wrap.appendChild(dt); wrap.appendChild(dd);
+      el.appendChild(wrap);
+    });
+  }
+
+  var lastFocus = null;
+  var modalBackdrop = $('#modalBackdrop');
+  var doneModal = $('#doneModal');
+
+  function openModal(kind){
+    var res = state.reservation;
+    if (!res) return;
+    $('#modalEyebrow').textContent = kind === 'updated' ? '예약 변경 완료 · 시연용' : '예약 접수 완료 · 시연용';
+    $('#modalTitle').textContent = kind === 'updated' ? '예약이 변경되었습니다' : '예약이 접수되었습니다';
+    $('#receiptNum').textContent = res.num;
+    fillDl($('#receiptList'), reservationRows(res));
+    $('#modalNotice').textContent = '예약 시간 ' + res.time + ' 10분 전까지 2층 접수 데스크로 오세요. 신분증을 지참해 주세요.';
+    $('#modalActions').hidden = false;
+    $('#modalCancelPanel').hidden = true;
+    lastFocus = document.activeElement;
+    modalBackdrop.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function(){ doneModal.focus(); }, 30);
+  }
+
+  function closeModal(skipFocus){
+    modalBackdrop.hidden = true;
+    document.body.classList.remove('modal-open');
+    $('#modalCancelPanel').hidden = true;
+    $('#modalActions').hidden = false;
+    if (!skipFocus && lastFocus && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus(); } catch (err) {}
+    }
+  }
+
+  function renderResvCard(){
+    var res = state.reservation;
+    if (!res) return;
+    $('#resvNum').textContent = res.num;
+    fillDl($('#resvGrid'), reservationRows(res));
+    $('#resvNote').textContent = '예약 시간 ' + res.time + ' 10분 전까지 2층 접수 데스크로 오세요. 신분증을 지참해 주세요.';
+  }
+
+  function showResvView(){
+    bookingForm.hidden = true;
+    summaryCard.hidden = true;
+    myResv.hidden = false;
+    bookingLayout.classList.add('is-resv');
+    renderResvCard();
+    $('#resvCancelPanel').hidden = true;
+  }
+
+  function showFormView(){
+    myResv.hidden = true;
+    bookingForm.hidden = false;
+    summaryCard.hidden = false;
+    bookingLayout.classList.remove('is-resv');
+  }
+
+  function resetFormState(){
+    state.dept = null; state.date = null; state.time = null;
+    state.visitType = 'first'; state.name = ''; state.memo = '';
+    state.editing = false;
+    patientName.value = '';
+    symptomMemo.value = '';
+    memoCount.textContent = '0';
+    submitBtn.textContent = '예약 접수하기';
+    editCancelBtn.hidden = true;
+    editBanner.hidden = true;
+  }
+
+  function fillFormFromState(){
+    patientName.value = state.name || '';
+    symptomMemo.value = state.memo || '';
+    memoCount.textContent = String((state.memo || '').length);
+  }
+
+  function startEdit(){
+    var res = state.reservation;
+    if (!res) return;
+    state.editing = true;
+    state.dept = res.dept; state.date = res.date; state.time = res.time;
+    state.visitType = res.visitType; state.name = res.name; state.memo = res.memo;
+    showFormView();
+    editBanner.hidden = false;
+    editBanner.textContent = '접수번호 ' + res.num + ' 예약을 변경하고 있습니다. 아래에서 내용을 고친 뒤 [변경 접수하기]를 눌러 주세요.';
+    submitBtn.textContent = '변경 접수하기';
+    editCancelBtn.hidden = false;
+    fillFormFromState();
+    renderBooking();
+    bookingForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function cancelEdit(){
+    var res = state.reservation;
+    state.editing = false;
+    if (res){
+      state.dept = res.dept; state.date = res.date; state.time = res.time;
+      state.visitType = res.visitType; state.name = res.name; state.memo = res.memo;
+    }
+    submitBtn.textContent = '예약 접수하기';
+    editCancelBtn.hidden = true;
+    editBanner.hidden = true;
+    renderBooking();
+    showResvView();
+  }
+
+  function doCancel(){
+    var num = state.reservation ? state.reservation.num : '';
+    var oldDate = state.reservation ? state.reservation.date : null;
+    state.reservation = null;
+    resetFormState();
+    closeModal(true);
+    showFormView();
+    renderBooking();
+    showToast('예약이 취소되었습니다' + (num ? ' (접수번호 ' + num + ')' : ''));
+    var bookingEl = $('#booking');
+    if (bookingEl) bookingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  bookingForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!(state.dept && state.date && state.time)) return;
+    var payload = {
+      dept: state.dept,
+      date: state.date,
+      time: state.time,
+      visitType: state.visitType,
+      name: state.name.trim(),
+      memo: state.memo.trim()
+    };
+    if (state.editing && state.reservation){
+      state.reservation = Object.assign({}, state.reservation, payload);
+      state.editing = false;
+      editBanner.hidden = true;
+      editCancelBtn.hidden = true;
+      submitBtn.textContent = '예약 접수하기';
+      renderBooking();
+      showResvView();
+      openModal('updated');
+    } else {
+      state.reservation = Object.assign({ num: makeNum(payload.date) }, payload);
+      showResvView();
+      openModal('created');
+    }
+  });
+
+  /* 모달 버튼 */
+  $('#modalClose').addEventListener('click', function(){ closeModal(); });
+  $('#modalOkBtn').addEventListener('click', function(){ closeModal(); });
+  $('#modalEditBtn').addEventListener('click', function(){
+    closeModal(true);
+    startEdit();
+  });
+  $('#modalCancelBtn').addEventListener('click', function(){
+    $('#modalActions').hidden = true;
+    $('#modalCancelPanel').hidden = false;
+  });
+  $('#modalCancelNo').addEventListener('click', function(){
+    $('#modalCancelPanel').hidden = true;
+    $('#modalActions').hidden = false;
+  });
+  $('#modalCancelYes').addEventListener('click', doCancel);
+  modalBackdrop.addEventListener('click', function(e){
+    if (e.target === modalBackdrop) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !modalBackdrop.hidden) closeModal();
+    if (e.key === 'Tab' && !modalBackdrop.hidden){
+      var focusables = $$('button, a[href], input, textarea, [tabindex]', doneModal).filter(function(el){
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* 내 예약 카드 버튼 */
+  $('#resvEditBtn').addEventListener('click', startEdit);
+  $('#resvCancelBtn').addEventListener('click', function(){
+    $('#resvCancelPanel').hidden = false;
+  });
+  $('#resvCancelNo').addEventListener('click', function(){
+    $('#resvCancelPanel').hidden = true;
+  });
+  $('#resvCancelYes').addEventListener('click', doCancel);
+  editCancelBtn.addEventListener('click', cancelEdit);
+
+  /* 외부(증상 안내·문진)에서 진료과로 예약 이동 */
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('[data-book-dept]');
+    if (!link) return;
+    var deptId = link.getAttribute('data-book-dept');
+    if (!DEPTS[deptId]) return;
+    // 이미 접수된 예약이 있으면 내 예약 화면을 보여주고 안내
+    if (state.reservation && !state.editing){
+      e.preventDefault();
+      showResvView();
+      $('#booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('이미 접수된 예약이 있습니다. 예약을 변경하거나 취소한 뒤 다시 선택해 주세요.');
+      return;
+    }
+    state.dept = deptId;
+    if (state.time){
+      var found = state.date ? slotsFor(state.date).filter(function(x){ return x.time === state.time; })[0] : null;
+      if (!found || slotStatus(state.date, found, state.dept) !== 'open') state.time = null;
+    }
+    if (!state.editing) showFormView();
+    renderBooking();
+    // <a href="#booking"> 기본 동작으로 스크롤됨
+  });
+
+  /* =====================================================
+     FAQ 아코디언 · 모바일 메뉴
+     ===================================================== */
+  $$('.faq__q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var item = btn.closest('.faq__item');
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      // 다른 항목 닫기
+      $$('.faq__item.is-open').forEach(function(other){
+        if (other === item) return;
+        other.classList.remove('is-open');
+        $('.faq__q', other).setAttribute('aria-expanded', 'false');
+        $('.faq__a', other).hidden = true;
+      });
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      item.classList.toggle('is-open', !expanded);
+      panel.hidden = expanded;
+    });
+  });
+
+  var menuBtn = $('#menuBtn');
+  var mobileMenu = $('#mobileMenu');
+  function setMenu(open){
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    mobileMenu.hidden = !open;
+  }
+  menuBtn.addEventListener('click', function(){
+    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+  $$('#mobileMenu a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !mobileMenu.hidden) setMenu(false);
+  });
+  window.addEventListener('resize', function(){
+    if (window.innerWidth >= 1040 && !mobileMenu.hidden) setMenu(false);
+  });
+
+  /* =====================================================
+     초기화
+     ===================================================== */
+  renderTodayCard();
+  setInterval(renderTodayCard, 30000);
+  renderBooking();
+  resetFormState();
+  renderBooking();
+})();
+</script>
+</body>
+</html>
