@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>종로다과 鐘路茶菓 — 서촌 수제 약과·전통 다과 선물세트 | 종로구 상세페이지 (무료 선시안)</title>
-<meta name="description" content="서울 종로구 서촌 공방에서 매일 아침 빚는 수제 약과·다식·정과·유과 선물세트. 소담 6구·정담 12구·답례 대량 30구를 실시간 견적으로 계산하고 주문서를 미리 확인해 보세요. (무료 선시안 시연용)">
+<meta name="description" content="서울 종로구 서촌 한옥 공방에서 48시간 저온 숙성한 반죽을 저온 오븐에 구워 내는 수제 약과·다식·정과·유과 선물세트. 소담 6구·정담 12구·답례 대량 30구를 용도별 비교표와 실시간 견적으로 확인해 보세요. (무료 선시안 시연용)">
 <meta name="theme-color" content="#A9382A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23A9382A'/%3E%3Cg fill='%23FBF5E9'%3E%3Ccircle cx='20' cy='12' r='5'/%3E%3Ccircle cx='27' cy='16' r='5'/%3E%3Ccircle cx='27' cy='24' r='5'/%3E%3Ccircle cx='20' cy='28' r='5'/%3E%3Ccircle cx='13' cy='24' r='5'/%3E%3Ccircle cx='13' cy='16' r='5'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='4' fill='%23E2A63B'/%3E%3C/svg%3E">
 <style>
@@ -128,8 +128,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .taste-card__top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .taste-card__badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--red-50);color:var(--red-800);font-size:12px;font-weight:800}
 .taste-card__tag{font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 9px;border-radius:999px;border:1px dashed var(--line);white-space:nowrap}
-.taste-card__art{margin-top:10px;border-radius:16px;overflow:hidden;background:#FBF3E2}
-.taste-card__art svg{width:100%;height:auto}
+.taste-card__art{position:relative;margin-top:10px;border-radius:16px;overflow:hidden;background:#EFE3CC}
+.taste-card__art img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.taste-card__art .photo-tag{left:10px;top:auto;bottom:10px}
 .taste-card__ship{margin-top:12px;padding:11px 12px;border-radius:14px;background:var(--hanji);border:1px solid var(--line-2)}
 .taste-card__ship-title{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--ink)}
 .taste-card__ship-title span{font-size:11px;font-weight:600;color:var(--muted)}
@@ -216,8 +217,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (min-width:880px){ .sets-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch} }
 .set-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-s);min-width:0}
 .set-card--hero{border:2px solid var(--red);box-shadow:0 24px 50px -28px rgba(169,56,42,.55)}
-.set-card__art{background:#FBF3E2;border-bottom:1px solid var(--line-2)}
+.set-card__art{position:relative;background:#EFE3CC;border-bottom:1px solid var(--line-2);overflow:hidden}
 .set-card__art svg{width:100%;height:auto}
+.set-card__art img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.set-card__art--sodam img{object-position:50% 44%}
+.set-card__art--jeongdam img{object-position:50% 54%}
+.set-card__art--darye img{object-position:50% 50%}
+.set-card__art .photo-tag{left:10px;top:10px;padding:5px 10px;font-size:11px}
 .set-card__body{display:flex;flex-direction:column;flex:1;padding:16px 16px 18px;min-width:0}
 .set-card__tags{display:flex;flex-wrap:wrap;gap:6px}
 .set-card__name{margin-top:10px;font-size:22px;font-weight:800;letter-spacing:-.025em;color:var(--pine-900);line-height:1.25}
@@ -413,9 +419,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .footer-legal{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10);font-size:11.5px;line-height:1.68;color:#9A8874}
 .footer-legal strong{color:#C4B099;font-weight:700}
 .footer-legal p + p{margin-top:4px}
-@media (min-width:820px){
-  .footer-top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px}
-  .footer-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:960px){
+  .footer-top{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:32px}
+  .footer-cols{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
 /* ---------- 모바일 하단 CTA 바 ---------- */
@@ -460,6 +466,81 @@ ul,ol{margin:0;padding:0;list-style:none}
   .modal{max-width:480px;border-radius:26px;padding:28px 26px 24px}
   .modal__actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
   .modal__kakao{grid-column:auto}
+}
+
+/* ---------- 1티어 실사 이미지 공용 ---------- */
+.photo-frame{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;background:#EFE3CC;box-shadow:var(--shadow)}
+.photo-frame img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.photo-frame--s{box-shadow:var(--shadow-s);border:1px solid var(--line)}
+.photo-tag{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(34,25,19,.74);color:#FBF5E9;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.photo-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#F2C768;flex:none}
+.photo-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:11px;font-size:12.4px;line-height:1.55;color:var(--muted)}
+.photo-cap b{font-weight:800;color:var(--pine-900)}
+.story-photo{margin-top:18px}
+
+/* ---------- 48시간 저온 숙성·저온 오븐 공정 ---------- */
+.process-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.process-visual{min-width:0}
+.process-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.process-fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px;min-width:0}
+.process-fact b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--red-800);line-height:1.2;font-variant-numeric:tabular-nums}
+.process-fact span{display:block;margin-top:3px;font-size:11.6px;font-weight:600;color:var(--muted);line-height:1.45}
+.process-steps{display:grid;gap:0;min-width:0}
+.process-step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:15px 0;border-top:1px dashed var(--line)}
+.process-step:first-child{border-top:0;padding-top:0}
+.process-step__no{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;background:var(--red-50);color:var(--red-800);font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.process-step h3{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:var(--pine-900);line-height:1.35}
+.process-step h3 em{font-style:normal;display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--gold-50);color:#8A6416;font-size:11px;font-weight:800;vertical-align:2px;white-space:nowrap}
+.process-step p{margin-top:5px;font-size:13.6px;line-height:1.72;color:var(--ink-2)}
+.process-step p b{font-weight:800;color:var(--pine-900)}
+.process-note{margin-top:16px}
+@media (min-width:960px){
+  .process-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:40px}
+  .process-visual{position:sticky;top:86px}
+}
+
+/* ---------- 국내산 원재료 스펙·비교표 공용 표 ---------- */
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow-s)}
+.table-scroll:focus-visible{outline:3px solid rgba(169,56,42,.40);outline-offset:2px}
+.spec-table{width:100%;min-width:600px;border-collapse:collapse;font-size:13.3px;line-height:1.55}
+.spec-table th,.spec-table td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-2)}
+.spec-table thead th{background:var(--hanji);color:var(--pine-900);font-weight:800;white-space:nowrap;border-bottom:1px solid var(--line)}
+.spec-table tbody th{font-weight:800;color:var(--ink);white-space:nowrap;background:#FFFDF8}
+.spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
+.origin{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--pine-50);color:var(--pine-900);font-size:11px;font-weight:800;white-space:nowrap}
+.spec-table .use{color:var(--red-800);font-weight:700;white-space:nowrap}
+.no-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.no-item{display:flex;align-items:flex-start;gap:8px;padding:11px 12px;border-radius:14px;background:var(--gold-50);border:1px solid #EBD6A8;font-size:12.4px;line-height:1.55;color:#6C4E12;min-width:0}
+.no-item b{display:block;font-weight:800;color:#5A3F0A;font-size:13px}
+.no-item__x{flex:none;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid #E3C681;display:grid;place-items:center;color:var(--red-800);font-size:11px;font-weight:800;line-height:1;margin-top:1px}
+.swipe-hint{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11.8px;font-weight:700;color:var(--muted);line-height:1.5}
+@media (min-width:820px){ .no-list{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (min-width:900px){ .swipe-hint{display:none} }
+
+/* ---------- 용도별 세트 비교표 ---------- */
+.compare-table{width:100%;min-width:720px;border-collapse:collapse;font-size:13.3px;line-height:1.55}
+.compare-table th,.compare-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-2)}
+.compare-table thead th{background:var(--hanji);font-weight:800;color:var(--pine-900);border-bottom:1px solid var(--line);white-space:nowrap}
+.compare-table thead th.is-hero{background:var(--red-50);color:var(--red-800)}
+.compare-table tbody th{font-weight:800;color:var(--ink-2);white-space:nowrap;background:#FFFDF8}
+.compare-table td.is-hero{background:#FFF8F5}
+.compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-table .cmp-price{display:block;font-size:18px;font-weight:800;color:var(--red-800);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25}
+.compare-table .cmp-sub{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.cmp-flag{display:inline-flex;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;vertical-align:2px}
+.cmp-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cmp-cta .btn{flex:1 1 200px;min-width:0}
+
+/* ---------- 포장·메시지카드 ---------- */
+.pack-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.pack-options{display:grid;gap:10px;min-width:0}
+.pack-opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:14px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s);min-width:0}
+.pack-opt__no{grid-column:1;grid-row:1 / span 2;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--hanji);color:var(--red-800);font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+.pack-opt h3{grid-column:2;grid-row:1;font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:var(--pine-900);line-height:1.35;min-width:0}
+.pack-opt p{grid-column:2 / span 2;grid-row:2;font-size:12.8px;line-height:1.6;color:var(--muted);min-width:0}
+.pack-opt__price{grid-column:3;grid-row:1;font-size:13.5px;font-weight:800;color:var(--red-800);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (min-width:960px){
+  .pack-grid{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:38px;align-items:center}
 }
 body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
@@ -525,11 +606,12 @@ body.modal-open{overflow:hidden}
       <span class="brand__text"><span class="brand__name">종로다과</span><span class="brand__sub">鐘路茶菓 · 서촌 공방</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#story">브랜드 이야기</a>
-      <a href="#values">세 가지 약속</a>
+      <a href="#story">이야기</a>
+      <a href="#process">48시간 공정</a>
+      <a href="#ingredients">원재료</a>
       <a href="#sets">선물세트</a>
-      <a href="#simulator">견적 계산</a>
-      <a href="#shipping">배송·보관</a>
+      <a href="#compare">비교표</a>
+      <a href="#simulator">견적</a>
       <a href="#reviews">후기</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -542,7 +624,11 @@ body.modal-open{overflow:hidden}
   <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴" hidden>
     <a href="#story">브랜드 이야기</a>
     <a href="#values">세 가지 약속</a>
-    <a href="#sets">선물세트 구성·원재료</a>
+    <a href="#process">48시간 저온 숙성·저온 오븐 공정</a>
+    <a href="#ingredients">국내산 원재료 스펙</a>
+    <a href="#sets">선물세트 구성</a>
+    <a href="#compare">용도별 세트 비교표</a>
+    <a href="#packaging">포장·메시지카드</a>
     <a href="#simulator">실시간 견적 계산</a>
     <a href="#shipping">배송·보관 안내</a>
     <a href="#reviews">고객 후기</a>
@@ -563,7 +649,7 @@ body.modal-open{overflow:hidden}
         <p class="eyebrow"><span class="eyebrow__dot"></span>서울 종로구 · 서촌·인사동·북촌 생활권 수제 한과 공방</p>
         <p class="hero__quote"><span>“사장님은 손님께 어떤 가치를 가장 먼저 전하고 싶으신가요?”</span></p>
         <h1 id="heroTitle">손님께 가장 먼저 전하고 싶은 것,<br><span class="hl">서촌 공방의 정직한 단맛</span>입니다.</h1>
-        <p class="hero__lead">그 질문에서 종로다과는 출발했습니다. 서촌 골목 작은 한옥 공방에서 매일 아침 반죽하고 구워 내는 수제 약과·다식·정과·유과. 튀기지 않고 낮은 온도에서 천천히 구워 단맛은 담백하게, 재료는 국내산으로 정직하게. 받는 분의 마음에 닿는 한 상을 선물세트에 담았습니다.</p>
+        <p class="hero__lead">그 질문에서 종로다과는 출발했습니다. 서촌 골목 작은 한옥 공방에서 매일 아침 반죽을 올려 48시간 저온 숙성하고, 기름에 튀기지 않고 낮은 온도 오븐에서 천천히 구워 내는 수제 약과·다식·정과·유과. 단맛은 담백하게, 재료는 국내산으로 정직하게. 받는 분의 마음에 닿는 한 상을 선물세트에 담았습니다.</p>
         <div class="hero__cta">
           <a class="btn btn--primary btn--lg" href="#simulator">선물세트 견적 내보기
             <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -572,6 +658,7 @@ body.modal-open{overflow:hidden}
         </div>
         <ul class="hero__chips">
           <li>매일 아침 서촌 공방에서 수제</li>
+          <li>48시간 저온 숙성 · 저온 오븐</li>
           <li>방부제·합성착향료 0</li>
           <li>오후 2시 이전 주문 시 당일 접수</li>
           <li>답례 대량 30구 · 전국 배송</li>
@@ -583,43 +670,9 @@ body.modal-open{overflow:hidden}
             <span class="taste-card__badge">종로다과 한 상 미리보기</span>
             <span class="taste-card__tag">가칭 샘플</span>
           </div>
-          <div class="taste-card__art" aria-hidden="true">
-            <svg viewBox="0 0 440 320" role="presentation">
-              <rect width="440" height="320" fill="#FBF3E2"/>
-              <circle cx="352" cy="66" r="70" fill="#F5E4C3" opacity=".85"/>
-              <circle cx="104" cy="84" r="46" fill="#F3E6CC" opacity=".8"/>
-              <!-- 작은 가지 장식 -->
-              <path d="M318 34 q34 -6 58 10" stroke="#7C9463" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <ellipse cx="336" cy="30" rx="11" ry="5" fill="#7C9463" transform="rotate(-24 336 30)"/>
-              <ellipse cx="356" cy="34" rx="11" ry="5" fill="#8FA874" transform="rotate(14 356 34)"/>
-              <ellipse cx="378" cy="42" rx="10" ry="5" fill="#7C9463" transform="rotate(30 378 42)"/>
-              <circle cx="326" cy="44" r="5" fill="#D97A2B"/><circle cx="366" cy="52" r="5" fill="#D97A2B"/>
-              <ellipse cx="220" cy="294" rx="176" ry="13" fill="#E2CFAB" opacity=".7"/>
-              <!-- 선물 트레이 -->
-              <rect x="68" y="126" width="304" height="126" rx="22" fill="#FFFDF7" stroke="#D9C7A6" stroke-width="3"/>
-              <rect x="86" y="144" width="268" height="90" rx="14" fill="#FAF2E1"/>
-              <line x1="88" y1="189" x2="352" y2="189" stroke="#EDE0C8" stroke-width="2" stroke-dasharray="4 7"/>
-              <!-- 1열 -->
-              <use href="#yakgwa" transform="translate(120 167)"/>
-              <use href="#dasik" transform="translate(170 167) rotate(45)" fill="#6E4B2A"/>
-              <use href="#jeonggwa" transform="translate(220 167)"/>
-              <use href="#yugwa" transform="translate(270 167)"/>
-              <use href="#yakgwa" transform="translate(320 167) scale(.94)"/>
-              <!-- 2열 -->
-              <use href="#dasik" transform="translate(120 209) rotate(45)" fill="#7E9B57"/>
-              <use href="#jeonggwa" transform="translate(170 209)"/>
-              <use href="#yakgwa" transform="translate(220 209)"/>
-              <use href="#dasik" transform="translate(270 209) rotate(45)" fill="#6E4B2A"/>
-              <use href="#yugwa" transform="translate(320 209)"/>
-              <!-- 보자기 & 메시지카드 -->
-              <use href="#bojagi" transform="translate(62 268) scale(.92)"/>
-              <g transform="translate(372 262) rotate(-8)">
-                <rect x="-30" y="-20" width="60" height="40" rx="7" fill="#FFFDF7" stroke="#D9C7A6" stroke-width="2.5"/>
-                <path d="M-18 -8 h22 M-18 0 h30 M-18 8 h16" stroke="#D9C7A6" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="19" cy="-11" r="3" fill="#A9382A"/>
-              </g>
-              <circle cx="32" cy="58" r="4" fill="#E2A63B"/><circle cx="408" cy="140" r="4" fill="#E2A63B"/><circle cx="44" cy="170" r="3" fill="#A9382A"/>
-            </svg>
+          <div class="taste-card__art">
+            <img src="./assets/hero-giftset.webp" width="1200" height="800" fetchpriority="high" decoding="async" alt="붉은 보자기와 한지에 싸인 오동나무 선물 상자에 담긴 종로다과 수제 약과·다식·정과·유과 선물세트">
+            <span class="photo-tag">서촌 한옥 공방 · 수제 다과 한 상</span>
           </div>
           <div class="taste-card__ship">
             <p class="taste-card__ship-title">오늘 주문하면 출고일 <span>오후 2시 이전 · 주말·공휴일 제외</span></p>
@@ -660,8 +713,8 @@ body.modal-open{overflow:hidden}
             <span class="v-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
           </div>
           <h3>매일 아침, 손으로 빚습니다</h3>
-          <p>주문을 받은 뒤 그날 아침 반죽을 올립니다. 미리 만들어 쌓아 두지 않아 약과는 겉이 바삭하고 속은 촉촉합니다. 반죽·성형·굽기·포장까지 사람의 손을 거칩니다.</p>
-          <div class="v-tags"><span>주문 후 제조</span><span>당일 아침 반죽</span></div>
+          <p>매일 아침 새 반죽을 올려 48시간 저온 숙성합니다. 주문이 들어오면 숙성된 반죽을 손으로 성형해 그날 구워 냅니다. 미리 만들어 쌓아 두지 않아 약과는 겉은 바삭하고 속은 촉촉합니다.</p>
+          <div class="v-tags"><span>주문 후 제조</span><span>매일 아침 반죽</span><span>48시간 저온 숙성</span></div>
         </article>
         <article class="v-card">
           <div class="v-card__top">
@@ -669,8 +722,8 @@ body.modal-open{overflow:hidden}
             <span class="v-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 19c3-5 7-8 11-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
           </div>
           <h3>재료는 정직하게, 단맛은 담백하게</h3>
-          <p>국내산 쌀가루·통참깨·들깨·대추·조청만 사용하고, 방부제와 합성착향료는 넣지 않습니다. 기름에 튀기지 않고 낮은 온도 오븐에서 천천히 구워 부담이 적습니다.</p>
-          <div class="v-tags"><span>국내산 재료</span><span>방부제·합성착향료 0</span><span>저온 오븐</span></div>
+          <p>국내산 쌀가루·통참깨·들깨·대추·조청만 사용하고, 방부제와 합성착향료는 넣지 않습니다. 기름에 튀기지 않고 130~140℃ 저온 오븐에서 세 번에 나눠 천천히 구워 부담이 적습니다.</p>
+          <div class="v-tags"><span>국내산 재료</span><span>방부제·합성착향료 0</span><span>130~140℃ 저온 오븐</span></div>
         </article>
         <article class="v-card">
           <div class="v-card__top">
@@ -694,36 +747,14 @@ body.modal-open{overflow:hidden}
       </div>
       <div class="story-grid">
         <div class="story-copy">
-          <p><strong>종로다과(鐘路茶菓)</strong>는 종로구 서촌 필운대로 골목 안 작은 한옥 공방에서 2019년 문을 열었습니다(가칭). 시집온 날 할머니께 배운 약과 조청 배합을 그대로 이어받아, 지금도 매일 아침 조청을 졸이고 반죽을 치댑니다.</p>
+          <p><strong>종로다과(鐘路茶菓)</strong>는 종로구 서촌 필운대로 골목 안 작은 한옥 공방에서 2019년 문을 열었습니다(가칭). 시집온 날 할머니께 배운 약과 조청 배합을 그대로 이어받아, 지금도 매일 아침 조청을 졸이고 반죽을 치대 48시간 저온 숙성한 뒤 저온 오븐에 굽습니다.</p>
           <p>인사동·북촌을 오가는 분들이 “한국다운 단맛”을 찾을 때 다시 들러 주시고, 서촌 주민들은 집안 경사에 한 상씩 안고 갑니다. 종로의 시간이 담긴 다과를, 오늘은 전국 어디로든 보내 드립니다.</p>
           <p>요즘 약과는 달기만 한 경우가 많습니다. 종로다과는 조청 양을 줄이고 참깨와 생강의 향을 살려, <strong>“처음 먹는 손님도 한 입에 고개를 끄덕이는 담백함”</strong>을 기준으로 빚습니다. 부모님께는 부담 없이, 외국인 손님께는 ‘한국의 맛’으로 소개할 수 있는 다과입니다.</p>
-          <div class="story-art" aria-hidden="true">
-            <svg viewBox="0 0 400 240" role="presentation">
-              <rect width="400" height="240" fill="#FBF3E2"/>
-              <circle cx="330" cy="52" r="34" fill="#F5E4C3"/>
-              <path d="M12 96 L200 30 L388 96 Z" fill="#2C4A3D"/>
-              <path d="M2 98 Q200 72 398 98 L398 106 Q200 82 2 106 Z" fill="#1F352B"/>
-              <path d="M60 84 L200 36 M120 84 L210 44 M170 84 L230 50 M230 84 L260 56 M290 84 L290 62" stroke="#3E6153" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-              <rect x="58" y="104" width="284" height="110" fill="#FBF3E3" stroke="#D9C49E" stroke-width="2"/>
-              <rect x="64" y="102" width="12" height="112" fill="#8A5A32"/>
-              <rect x="146" y="102" width="12" height="112" fill="#8A5A32"/>
-              <rect x="242" y="102" width="12" height="112" fill="#8A5A32"/>
-              <rect x="324" y="102" width="12" height="112" fill="#8A5A32"/>
-              <rect x="84" y="118" width="54" height="60" rx="2" fill="#FFFDF7" stroke="#7F5A2E" stroke-width="2.5"/>
-              <path d="M102 118v60M120 118v60M84 138h54M84 158h54" stroke="#7F5A2E" stroke-width="1.8"/>
-              <rect x="266" y="118" width="50" height="60" rx="2" fill="#FFFDF7" stroke="#7F5A2E" stroke-width="2.5"/>
-              <path d="M283 118v60M300 118v60M266 138h50M266 158h50" stroke="#7F5A2E" stroke-width="1.8"/>
-              <rect x="170" y="118" width="58" height="96" fill="#F3E2C4" stroke="#7F5A2E" stroke-width="2.5"/>
-              <path d="M170 142h58" stroke="#7F5A2E" stroke-width="2"/>
-              <circle cx="180" cy="168" r="3.5" fill="#7F5A2E"/>
-              <rect x="156" y="104" width="86" height="22" rx="4" fill="#274A3D" stroke="#E2A63B" stroke-width="2"/>
-              <circle cx="176" cy="115" r="4" fill="#F2C768"/><circle cx="192" cy="115" r="4" fill="#F2C768"/><circle cx="208" cy="115" r="4" fill="#F2C768"/><circle cx="224" cy="115" r="4" fill="#F2C768"/>
-              <rect x="38" y="214" width="324" height="10" rx="5" fill="#D9C39C"/>
-              <ellipse cx="200" cy="228" rx="26" ry="6" fill="#C9B088"/><ellipse cx="150" cy="230" rx="14" ry="5" fill="#D5BE99"/><ellipse cx="254" cy="230" rx="14" ry="5" fill="#D5BE99"/>
-              <circle cx="36" cy="160" r="18" fill="#7C9463"/><circle cx="58" cy="150" r="14" fill="#8FA874"/><circle cx="22" cy="144" r="13" fill="#6C8556"/>
-              <circle cx="44" cy="172" r="4" fill="#D97A2B"/>
-            </svg>
-          </div>
+          <figure class="photo-frame photo-frame--s story-photo">
+              <img src="./assets/seochon-workshop.webp" width="1200" height="800" loading="lazy" decoding="async" alt="햇살이 드는 서촌 한옥 공방 작업대 위의 반죽과 다식 틀, 놋그릇과 한지 소품">
+              <span class="photo-tag">서촌 한옥 공방 · 오전 7시</span>
+            </figure>
+            <p class="photo-cap"><b>서촌 필운대로 골목, 한옥 공방 작업대</b><span>창호지 사이로 아침 햇살이 들어오는 시간부터 반죽이 시작됩니다.</span></p>
         </div>
         <div class="story-side">
           <div class="story-card">
@@ -745,31 +776,113 @@ body.modal-open{overflow:hidden}
     </div>
   </section>
 
+  <!-- ==================== 48시간 저온 숙성·저온 오븐 공정 ==================== -->
+  <section class="section section--hanji" id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>48시간 저온 숙성 · 저온 오븐 공정</p>
+        <h2 class="section-title" id="processTitle">겉은 바삭, 속은 촉촉.<br>시간이 만드는 결을 굽습니다</h2>
+        <p class="section-lead">같은 재료라도 반죽을 재우는 시간과 굽는 온도에 따라 맛이 달라집니다. 종로다과는 반죽을 48시간 저온 숙성하고, 기름에 튀기지 않은 채 130~140℃ 저온 오븐에서 세 번에 나눠 천천히 굽습니다.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-visual">
+          <figure class="photo-frame">
+            <img src="./assets/yakgwa-closeup.webp" width="1200" height="800" loading="lazy" decoding="async" alt="꿀과 조청이 촉촉하게 배어든 수제 약과와 반으로 잘린 단면 클로즈업">
+            <span class="photo-tag">겉은 바삭 · 속은 촉촉한 결</span>
+          </figure>
+          <p class="photo-cap"><b>수제 약과 단면 — 결 사이로 스며든 조청</b><span>저온 오븐에서 세 번에 나눠 구워 결을 살립니다.</span></p>
+          <div class="process-facts" aria-label="공정 핵심 숫자">
+            <div class="process-fact"><b>48시간</b><span>저온 숙성으로 반죽 결을 고르게</span></div>
+            <div class="process-fact"><b>130~140℃</b><span>기름에 튀기지 않은 저온 오븐</span></div>
+            <div class="process-fact"><b>3회</b><span>뒤집어 가며 나눠 굽는 방식</span></div>
+            <div class="process-fact"><b>0%</b><span>튀김 기름 · 방부제 · 합성착향료</span></div>
+          </div>
+        </div>
+        <ol class="process-steps" aria-label="제조 공정 6단계">
+          <li class="process-step">
+            <span class="process-step__no" aria-hidden="true">01</span>
+            <div><h3>반죽 치대기 <em>오전 7시</em></h3><p>국내산 쌀가루에 국내산 조청, 통참깨, 생강즙을 넣고 <b>손으로 충분히 치대</b> 반죽을 올립니다. 기계로 한 번에 섞지 않아 결이 살아 있습니다.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-step__no" aria-hidden="true">02</span>
+            <div><h3>48시간 저온 숙성 <em>0~48시간</em></h3><p>반죽을 <b>4℃ 저온실에서 48시간</b> 재웁니다. 수분이 고르게 퍼지며 조청과 참깨 향이 반죽 안에 차분히 스며드는 시간입니다.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-step__no" aria-hidden="true">03</span>
+            <div><h3>손 성형 <em>주문 후</em></h3><p>숙성된 반죽을 꽃 모양 약과 틀과 다식 판에 <b>하나하나 손으로</b> 찍어 냅니다. 주문 수량만큼 그날 성형합니다.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-step__no" aria-hidden="true">04</span>
+            <div><h3>저온 오븐 3회 굽기 <em>130~140℃</em></h3><p>기름에 튀기지 않고 <b>낮은 온도 오븐에서 세 번에 나눠</b> 뒤집어 가며 굽습니다. 겉은 바삭하게, 속은 촉촉하게 익히는 종로다과의 방식입니다.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-step__no" aria-hidden="true">05</span>
+            <div><h3>조청 옷 입히기 <em>당일</em></h3><p>충분히 식힌 약과에 <b>국내산 조청</b>을 졸여 얇게 입힙니다. 표면의 윤기와 은은한 단맛, 참깨 향을 그대로 살립니다.</p></div>
+          </li>
+          <li class="process-step">
+            <span class="process-step__no" aria-hidden="true">06</span>
+            <div><h3>검수 · 포장 · 출고 <em>주문 후 1~3영업일</em></h3><p>한 알씩 모양과 무게를 확인한 뒤 한지·보자기·메시지카드와 함께 <b>파손 방지 3중 포장</b>으로 출고합니다.</p></div>
+          </li>
+        </ol>
+      </div>
+      <p class="section-note process-note">※ 반죽은 매일 아침 새로 올려 48시간 저온 숙성분을 준비해 두고, 주문이 들어오면 숙성된 반죽으로 그날 성형·굽기·포장합니다. 그래서 세트별 제조 기간은 1~3영업일입니다.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 국내산 원재료 스펙 ==================== -->
+  <section class="section section--white" id="ingredients" aria-labelledby="ingTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>국내산 원재료 스펙</p>
+        <h2 class="section-title" id="ingTitle">어디서 왔는지<br>한눈에 보이는 원재료표</h2>
+        <p class="section-lead">종로다과는 열두 가지 주요 원재료의 산지와 쓰임을 숨기지 않고 그대로 적습니다. 표에 없는 첨가물은 넣지 않습니다.</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="국내산 원재료 스펙 표" tabindex="0">
+        <table class="spec-table">
+          <caption class="sr-only">종로다과 원재료별 원산지와 사용 다과</caption>
+          <thead>
+            <tr><th scope="col">원재료</th><th scope="col">원산지</th><th scope="col">쓰이는 다과</th><th scope="col">공방의 기준</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">멥쌀 · 찹쌀</th><td><span class="origin">국내산</span></td><td class="use">약과 · 다식 · 유과</td><td>국내산 쌀을 빻아 쌀가루로 씁니다. 약과 반죽의 중심이 됩니다.</td></tr>
+            <tr><th scope="row">통참깨</th><td><span class="origin">국내산</span></td><td class="use">약과</td><td>볶아서 고소함을 살리고 약과 한 구마다 아낌없이 넣습니다.</td></tr>
+            <tr><th scope="row">들깨</th><td><span class="origin">국내산</span></td><td class="use">다식</td><td>고소한 향과 부드러운 식감을 더합니다.</td></tr>
+            <tr><th scope="row">검은깨</th><td><span class="origin">국내산</span></td><td class="use">다식</td><td>다식의 짙은 색과 고소한 맛을 냅니다.</td></tr>
+            <tr><th scope="row">대추</th><td><span class="origin">국내산</span></td><td class="use">다식</td><td>자연스러운 단맛과 은은한 향을 더합니다.</td></tr>
+            <tr><th scope="row">단호박</th><td><span class="origin">국내산</span></td><td class="use">다식</td><td>노란빛과 달콤한 향을 그대로 담습니다.</td></tr>
+            <tr><th scope="row">쑥</th><td><span class="origin">국내산</span></td><td class="use">다식</td><td>봄 쑥의 향긋함을 살립니다.</td></tr>
+            <tr><th scope="row">연근</th><td><span class="origin">국내산</span></td><td class="use">정과</td><td>조청에 천천히 조려 쫀득한 정과로 만듭니다.</td></tr>
+            <tr><th scope="row">금귤</th><td><span class="origin">국내산</span></td><td class="use">정과</td><td>껍질째 조려 새콤달콤한 향을 냅니다.</td></tr>
+            <tr><th scope="row">생강</th><td><span class="origin">국내산</span></td><td class="use">약과 · 정과</td><td>약과 반죽에 즙을 넣고, 정과는 조청에 조립니다.</td></tr>
+            <tr><th scope="row">콩(대두)</th><td><span class="origin">국내산</span></td><td class="use">유과</td><td>찹쌀 반죽을 부풀려 바삭한 유과로 만듭니다.</td></tr>
+            <tr><th scope="row">조청(쌀엿)</th><td><span class="origin">국내산</span></td><td class="use">약과 · 정과 · 유과</td><td>물엿 대신 국내산 쌀조청만 사용합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="swipe-hint">← 표를 옆으로 넘겨 원산지와 기준을 확인해 보세요 →</p>
+      <div class="no-list" aria-label="넣지 않는 것">
+        <div class="no-item"><span class="no-item__x" aria-hidden="true">✕</span><span><b>방부제 무첨가</b>보관 기한 안에 다 드시도록 당겨서 만듭니다.</span></div>
+        <div class="no-item"><span class="no-item__x" aria-hidden="true">✕</span><span><b>합성착향료 무첨가</b>향은 참깨·생강·대추·쑥에서 냅니다.</span></div>
+        <div class="no-item"><span class="no-item__x" aria-hidden="true">✕</span><span><b>기름에 튀기지 않음</b>130~140℃ 저온 오븐에서 굽습니다.</span></div>
+        <div class="no-item"><span class="no-item__x" aria-hidden="true">✕</span><span><b>물엿 대신 조청</b>국내산 쌀조청으로 은은하게 단맛을 냅니다.</span></div>
+      </div>
+      <p class="allergy"><b>알레르기 안내</b> — 참깨·들깨·대두(콩)를 사용합니다. 같은 공방에서 견과류를 사용하는 제품을 제조합니다. 알레르기가 있으신 분은 주문 전에 카카오톡 채널로 꼭 문의해 주세요.</p>
+    </div>
+  </section>
+
   <!-- ==================== 선물세트 구성·원재료 ==================== -->
   <section class="section section--hanji" id="sets" aria-labelledby="setsTitle">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow"><span class="eyebrow__dot"></span>선물세트 구성 · 원재료</p>
         <h2 class="section-title" id="setsTitle">받는 분과 상황에 맞춘<br>세 가지 선물세트</h2>
-        <p class="section-lead">모든 가격은 VAT 포함입니다. 2개 이상 5% · 5개 이상 10% · 10개 이상 15% 수량 할인이 자동 적용됩니다. 각 세트의 [이 세트로 견적 내기]를 누르면 아래 시뮬레이터에 바로 담깁니다.</p>
+        <p class="section-lead">모든 가격은 VAT 포함입니다. 2개 이상 5% · 5개 이상 10% · 10개 이상 15% 수량 할인이 자동 적용됩니다. 각 세트의 [이 세트로 견적 내기]를 누르면 아래 시뮬레이터에 바로 담깁니다. 세 세트를 나란히 놓고 비교하려면 아래 ‘용도별 세트 비교표’를 봐 주세요.</p>
       </div>
 
       <div class="sets-grid">
         <!-- 소담 6구 -->
         <article class="set-card">
-          <div class="set-card__art" aria-hidden="true">
-            <svg viewBox="0 0 320 150" role="presentation">
-              <rect width="320" height="150" fill="#FBF3E2"/>
-              <rect x="18" y="22" width="284" height="106" rx="18" fill="#FFFDF7" stroke="#D9C7A6" stroke-width="2.5"/>
-              <rect x="32" y="36" width="256" height="78" rx="12" fill="#FAF2E1"/>
-              <use href="#yakgwa" transform="translate(82 58) scale(.86)"/>
-              <use href="#dasik" transform="translate(160 58) rotate(45) scale(.9)" fill="#6E4B2A"/>
-              <use href="#jeonggwa" transform="translate(238 58) scale(.9)"/>
-              <use href="#dasik" transform="translate(82 98) rotate(45) scale(.9)" fill="#7E9B57"/>
-              <use href="#jeonggwa" transform="translate(160 98) scale(.9)"/>
-              <use href="#yakgwa" transform="translate(238 98) scale(.86)"/>
-            </svg>
-          </div>
+          <div class="set-card__art set-card__art--sodam"><img src="./assets/yakgwa-closeup.webp" width="1200" height="800" loading="lazy" decoding="async" alt="꿀과 조청이 촉촉하게 배어든 수제 약과와 반으로 잘린 단면 클로즈업"><span class="photo-tag">소담 6구</span></div>
           <div class="set-card__body">
             <div class="set-card__tags"><span class="pill pill--pine">입문 · 감사 인사</span></div>
             <h3 class="set-card__name">소담 6구</h3>
@@ -787,25 +900,7 @@ body.modal-open{overflow:hidden}
 
         <!-- 정담 12구 -->
         <article class="set-card set-card--hero">
-          <div class="set-card__art" aria-hidden="true">
-            <svg viewBox="0 0 320 150" role="presentation">
-              <rect width="320" height="150" fill="#FBF3E2"/>
-              <rect x="14" y="18" width="292" height="114" rx="18" fill="#FFFDF7" stroke="#D9C7A6" stroke-width="2.5"/>
-              <rect x="26" y="30" width="268" height="90" rx="12" fill="#FAF2E1"/>
-              <use href="#yakgwa" transform="translate(46 54) scale(.66)"/>
-              <use href="#dasik" transform="translate(91 54) rotate(45) scale(.74)" fill="#6E4B2A"/>
-              <use href="#jeonggwa" transform="translate(136 54) scale(.72)"/>
-              <use href="#yugwa" transform="translate(181 54) scale(.7)"/>
-              <use href="#dasik" transform="translate(226 54) rotate(45) scale(.74)" fill="#7E9B57"/>
-              <use href="#yakgwa" transform="translate(271 54) scale(.66)"/>
-              <use href="#jeonggwa" transform="translate(46 96) scale(.72)"/>
-              <use href="#yakgwa" transform="translate(91 96) scale(.66)"/>
-              <use href="#yugwa" transform="translate(136 96) scale(.7)"/>
-              <use href="#dasik" transform="translate(181 96) rotate(45) scale(.74)" fill="#6E4B2A"/>
-              <use href="#yakgwa" transform="translate(226 96) scale(.66)"/>
-              <use href="#jeonggwa" transform="translate(271 96) scale(.72)"/>
-            </svg>
-          </div>
+          <div class="set-card__art set-card__art--jeongdam"><img src="./assets/hero-giftset.webp" width="1200" height="800" loading="lazy" decoding="async" alt="붉은 보자기와 한지에 싸인 오동나무 선물 상자에 담긴 종로다과 선물세트"><span class="photo-tag">정담 12구</span></div>
           <div class="set-card__body">
             <div class="set-card__tags"><span class="pill pill--red">명절 · 부모님 선물</span><span class="pill pill--gold">가장 많이 선택</span></div>
             <h3 class="set-card__name">정담 12구</h3>
@@ -824,24 +919,7 @@ body.modal-open{overflow:hidden}
 
         <!-- 답례 대량 30구 -->
         <article class="set-card">
-          <div class="set-card__art" aria-hidden="true">
-            <svg viewBox="0 0 320 150" role="presentation">
-              <rect width="320" height="150" fill="#FBF3E2"/>
-              <rect x="14" y="18" width="292" height="114" rx="18" fill="#FFFDF7" stroke="#D9C7A6" stroke-width="2.5"/>
-              <rect x="26" y="30" width="268" height="90" rx="12" fill="#FAF2E1"/>
-              <!-- 낱개 개별 포장 10개 미리보기 -->
-              <g transform="translate(53 56)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><circle r="7.5" fill="#C9852B"/><circle r="2.6" fill="#8E5518"/></g>
-              <g transform="translate(106 56)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><rect x="-7" y="-7" width="14" height="14" rx="4" fill="#6E4B2A"/></g>
-              <g transform="translate(160 56)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><circle r="8" fill="#E0A03A"/><circle r="3" fill="#F4DFA8"/></g>
-              <g transform="translate(213 56)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><rect x="-10" y="-4.5" width="20" height="9" rx="4.5" fill="#F3E4C4" stroke="#DCC38F"/></g>
-              <g transform="translate(267 56)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><circle r="7.5" fill="#C9852B"/><circle r="2.6" fill="#8E5518"/></g>
-              <g transform="translate(53 98)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><rect x="-7" y="-7" width="14" height="14" rx="4" fill="#7E9B57"/></g>
-              <g transform="translate(106 98)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><circle r="8" fill="#E0A03A"/><circle r="3" fill="#F4DFA8"/></g>
-              <g transform="translate(160 98)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><circle r="7.5" fill="#C9852B"/><circle r="2.6" fill="#8E5518"/></g>
-              <g transform="translate(213 98)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><rect x="-10" y="-4.5" width="20" height="9" rx="4.5" fill="#F3E4C4" stroke="#DCC38F"/></g>
-              <g transform="translate(267 98)"><rect x="-19" y="-16" width="38" height="32" rx="8" fill="#FFFDF7" stroke="#DCCBA9" stroke-width="2"/><rect x="-7" y="-7" width="14" height="14" rx="4" fill="#6E4B2A"/></g>
-            </svg>
-          </div>
+          <div class="set-card__art set-card__art--darye"><img src="./assets/bojagi-packaging.webp" width="1200" height="800" loading="lazy" decoding="async" alt="색동 보자기 매듭으로 곱게 싸인 선물 상자와 메시지카드, 봉투"><span class="photo-tag">답례 대량 30구</span></div>
           <div class="set-card__body">
             <div class="set-card__tags"><span class="pill pill--pine">결혼 · 돌잔치 · 기업 답례</span></div>
             <h3 class="set-card__name">답례 대량 30구</h3>
@@ -868,6 +946,126 @@ body.modal-open{overflow:hidden}
           <div class="mat-item"><b>유과</b><span>국내산 찹쌀과 콩으로 바삭하게 부풀린 뒤 조청 옷을 입힙니다.</span></div>
         </div>
         <p class="allergy"><b>알레르기 안내</b> — 참깨·들깨·대두(콩)를 사용합니다. 같은 공방에서 견과류를 사용하는 제품을 제조합니다. 알레르기가 있으신 분은 주문 전에 카카오톡 채널로 꼭 문의해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 용도별 세트 비교표 ==================== -->
+  <section class="section section--white" id="compare" aria-labelledby="compareTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>용도별 세트 비교표</p>
+        <h2 class="section-title" id="compareTitle">누구에게, 어떤 자리에 보내시나요?<br>세 세트를 나란히 비교해 보세요</h2>
+        <p class="section-lead">가까운 감사 인사에는 소담 6구, 명절·부모님 선물에는 정담 12구, 결혼·돌잔치·기업 답례에는 답례 대량 30구가 가장 많이 선택됩니다.</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="용도별 세트 비교표" tabindex="0">
+        <table class="compare-table">
+          <caption class="sr-only">소담 6구, 정담 12구, 답례 대량 30구 용도별 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">소담 6구</th>
+              <th scope="col" class="is-hero">정담 12구 <span class="cmp-flag">가장 많이 선택</span></th>
+              <th scope="col">답례 대량 30구</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">가격</th>
+              <td><span class="cmp-price">22,000원</span><span class="cmp-sub">1구당 약 3,667원</span></td>
+              <td class="is-hero"><span class="cmp-price">39,000원</span><span class="cmp-sub">1구당 3,250원</span></td>
+              <td><span class="cmp-price">84,000원</span><span class="cmp-sub">1구당 2,800원</span></td>
+            </tr>
+            <tr>
+              <th scope="row">구성</th>
+              <td>약과 2 · 다식 2 · 정과 2</td>
+              <td class="is-hero">약과 4 · 다식 4 · 정과 2 · 유과 2</td>
+              <td>약과 10 · 다식 8 · 정과 6 · 유과 6</td>
+            </tr>
+            <tr>
+              <th scope="row">추천 인원</th>
+              <td>1~2인 티타임</td>
+              <td class="is-hero">4~6인 가족 티타임</td>
+              <td>하객·거래처·단체 답례</td>
+            </tr>
+            <tr>
+              <th scope="row">추천 상황</th>
+              <td>가벼운 감사 인사 · 스승의 날 · 집들이</td>
+              <td class="is-hero">명절 · 부모님 생신 · 상견례 · 외국인 선물</td>
+              <td>결혼 · 돌잔치 · 기업·단체 답례품</td>
+            </tr>
+            <tr>
+              <th scope="row">포장</th>
+              <td>한 상자 · 보자기 선택</td>
+              <td class="is-hero">한 상자 · 보자기 선택</td>
+              <td>30개 모두 낱개 개별 포장</td>
+            </tr>
+            <tr>
+              <th scope="row">제조·출고</th>
+              <td>제조 1영업일</td>
+              <td class="is-hero">제조 2영업일</td>
+              <td>제조 3영업일</td>
+            </tr>
+            <tr>
+              <th scope="row">수량 할인</th>
+              <td>2개 5% · 5개 10% · 10개 15%</td>
+              <td class="is-hero">2개 5% · 5개 10% · 10개 15%</td>
+              <td>2개 5% · 5개 10% · 10개 15%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="swipe-hint">← 표를 옆으로 넘겨 세 세트를 비교해 보세요 →</p>
+      <div class="cmp-cta" aria-label="세트별 견적 바로 담기">
+        <button type="button" class="btn btn--outline pick-set" data-pick="sodam" id="pickCmpSodam">소담 6구로 견적 내기</button>
+        <button type="button" class="btn btn--primary pick-set" data-pick="jeongdam" id="pickCmpJeongdam">정담 12구로 견적 내기</button>
+        <button type="button" class="btn btn--outline pick-set" data-pick="darye" id="pickCmpDarye">답례 대량 30구로 견적 내기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 포장·메시지카드 ==================== -->
+  <section class="section section--hanji" id="packaging" aria-labelledby="packTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>포장 · 메시지카드</p>
+        <h2 class="section-title" id="packTitle">받는 분이 상자를 여는 순간까지<br>마음을 포장합니다</h2>
+        <p class="section-lead">한지 보자기와 색동 자수 보자기, 손글씨 메시지카드를 더할 수 있습니다. 어떤 옵션을 골라도 가격표와 영수증은 넣지 않습니다.</p>
+      </div>
+      <div class="pack-grid">
+        <div>
+          <figure class="photo-frame">
+            <img src="./assets/bojagi-packaging.webp" width="1200" height="800" loading="lazy" decoding="async" alt="색동 보자기 매듭으로 곱게 싸인 선물 상자와 빈 메시지카드, 봉투가 놓인 포장 디테일">
+            <span class="photo-tag">색동 자수 보자기 · 메시지카드</span>
+          </figure>
+          <p class="photo-cap"><b>색동 보자기 매듭과 메시지카드</b><span>보자기는 선물 후 다시 쓸 수 있는 면 소재입니다.</span></p>
+        </div>
+        <div class="pack-options" aria-label="포장 옵션">
+          <article class="pack-opt">
+            <span class="pack-opt__no" aria-hidden="true">기본</span>
+            <h3>기본 종이 상자</h3>
+            <p>한지 완충재와 함께 견고한 종이 상자에 담아 파손 없이 보냅니다.</p>
+            <span class="pack-opt__price">무료</span>
+          </article>
+          <article class="pack-opt">
+            <span class="pack-opt__no" aria-hidden="true">한지</span>
+            <h3>한지 보자기</h3>
+            <p>전통 한지의 결을 살린 보자기로 상자를 감쌉니다.</p>
+            <span class="pack-opt__price">+2,500원</span>
+          </article>
+          <article class="pack-opt">
+            <span class="pack-opt__no" aria-hidden="true">색동</span>
+            <h3>색동 자수 보자기</h3>
+            <p>오색 색동 보자기를 전통 매듭으로 곱게 매어 특별한 자리의 선물을 완성합니다.</p>
+            <span class="pack-opt__price">+4,500원</span>
+          </article>
+          <article class="pack-opt">
+            <span class="pack-opt__no" aria-hidden="true">카드</span>
+            <h3>메시지카드 · 손글씨 카드</h3>
+            <p>인쇄 카드(+500원) 또는 붓글씨로 직접 쓰는 손글씨 카드(+1,500원) · 문구 40자 이내.</p>
+            <span class="pack-opt__price">+500원~</span>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1000,8 +1198,8 @@ body.modal-open{overflow:hidden}
 
       <ol class="flow" aria-label="제조·출고 과정">
         <li><b>STEP 1</b>주문 접수<span>오후 2시 이전 주문 시 당일 접수(영업일)</span></li>
-        <li><b>STEP 2</b>아침 반죽<span>주문받은 수량만큼 그날 아침 반죽·성형</span></li>
-        <li><b>STEP 3</b>저온 오븐 굽기<span>튀기지 않고 낮은 온도에서 천천히</span></li>
+        <li><b>STEP 2</b>숙성 반죽 성형<span>48시간 저온 숙성한 반죽을 그날 손으로 성형</span></li>
+        <li><b>STEP 3</b>저온 오븐 3회 굽기<span>튀기지 않고 130~140℃에서 세 번에 나눠 천천히</span></li>
         <li><b>STEP 4</b>포장·출고<span>보자기·카드 포장 후 전국 택배 출고</span></li>
       </ol>
 
@@ -1219,6 +1417,14 @@ body.modal-open{overflow:hidden}
           <h3 class="faq-q"><button type="button" class="faq-btn" id="faq9-btn" aria-expanded="false" aria-controls="faq9"><span>선물 포장에 영수증이 같이 들어가나요?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
           <div class="faq-a" id="faq9" hidden><p>아니요. 선물 배송에는 가격이 표기된 영수증이나 거래명세서를 넣지 않습니다. 세금계산서는 별도로 카카오톡 채널로 요청해 주세요.</p></div>
         </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq10-btn" aria-expanded="false" aria-controls="faq10"><span>48시간 저온 숙성과 저온 오븐은 다른 약과와 무엇이 다른가요?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq10" hidden><p>반죽을 4℃ 저온실에서 48시간 재워 결을 고르게 만들고, 기름에 튀기지 않고 130~140℃ 저온 오븐에서 세 번에 나눠 굽습니다. 그래서 기름지지 않고 겉은 바삭하면서 속은 촉촉합니다. 반죽은 매일 아침 새로 올려 48시간 숙성분을 준비해 두고, 주문이 들어오면 숙성된 반죽으로 그날 성형·굽기·포장합니다.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button type="button" class="faq-btn" id="faq11-btn" aria-expanded="false" aria-controls="faq11"><span>카카오톡 채널로 주문하면 어떻게 진행되나요?</span><span class="faq-ic" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq11" hidden><p>카카오톡 채널로 세트·수량·받는 분 주소를 알려 주시면 접수 확인과 입금 안내를 드립니다. 이 페이지의 시뮬레이터는 체험용이라 실제 주문·결제·전송은 이뤄지지 않습니다.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1233,7 +1439,7 @@ body.modal-open{overflow:hidden}
       <div class="notice-box">
         <div>
           <h3>무료 선시안 안내</h3>
-          <p>이 페이지는 빌더스튜디오랩이 숨고 요청서를 바탕으로 제작한 <b>무료 선시안(시연용 상세페이지)</b>입니다. ‘종로다과(鐘路茶菓)’는 <b>가칭 브랜드</b>로 실제로 제조·판매·배송하지 않으며, 가격·구성·일정·후기·원재료 표시는 모두 시연용 샘플입니다. 화면에서 실제 주문·결제·전송이 이뤄지지 않습니다.</p>
+          <p>이 페이지는 빌더스튜디오랩이 숨고 요청서를 바탕으로 제작한 <b>무료 선시안(시연용 상세페이지)</b>입니다. ‘종로다과(鐘路茶菓)’는 <b>가칭 브랜드</b>로 실제로 제조·판매·배송하지 않으며, 가격·구성·일정·후기·원재료 표시와 실사 이미지는 모두 시연용 샘플입니다. 화면에서 실제 주문·결제·전송이 이뤄지지 않습니다.</p>
         </div>
         <div>
           <h3>식품 표시 사항 (시연용 샘플)</h3>
@@ -1253,7 +1459,7 @@ body.modal-open{overflow:hidden}
         </div>
         <div>
           <h3>개인정보·시연 안내</h3>
-          <p>견적 시뮬레이터에서 선택하신 옵션·수량과 카드 문구는 <b>브라우저 메모리에서만 사용</b>되며 어디에도 전송·저장되지 않습니다. 이 페이지는 외부 라이브러리·추적 스크립트 없이 단일 파일로 동작합니다.</p>
+          <p>견적 시뮬레이터에서 선택하신 옵션·수량과 카드 문구는 <b>브라우저 메모리에서만 사용</b>되며 어디에도 전송·저장되지 않습니다. 이 페이지는 외부 라이브러리·추적 스크립트 없이 HTML 한 파일과 자체 제작 실사 이미지 4장으로 동작합니다.</p>
         </div>
         <div class="notice-cta">
           <a class="btn btn--primary" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오톡 채널로 상담하기</a>
@@ -1275,11 +1481,20 @@ body.modal-open{overflow:hidden}
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <h4>바로가기</h4>
+          <h4>브랜드</h4>
           <ul>
             <li><a href="#story">브랜드 이야기</a></li>
             <li><a href="#values">세 가지 약속</a></li>
+            <li><a href="#process">48시간 저온 숙성·저온 오븐</a></li>
+            <li><a href="#ingredients">국내산 원재료 스펙</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>상품</h4>
+          <ul>
             <li><a href="#sets">선물세트</a></li>
+            <li><a href="#compare">용도별 세트 비교표</a></li>
+            <li><a href="#packaging">포장·메시지카드</a></li>
             <li><a href="#simulator">견적 계산</a></li>
           </ul>
         </div>
@@ -1302,7 +1517,7 @@ body.modal-open{overflow:hidden}
       </div>
     </div>
     <div class="footer-legal">
-      <p><strong>무료 선시안 안내</strong> — 이 페이지는 빌더스튜디오랩이 제작한 시연용 상세페이지입니다. ‘종로다과(鐘路茶菓)’는 가칭 브랜드이며 실제 제조·판매·배송하지 않습니다. 가격·일정·후기·원재료 표시는 모두 시연용 샘플이고, 화면에서 실제 주문·결제·전송이 이뤄지지 않습니다.</p>
+      <p><strong>무료 선시안 안내</strong> — 이 페이지는 빌더스튜디오랩이 제작한 시연용 상세페이지입니다. ‘종로다과(鐘路茶菓)’는 가칭 브랜드이며 실제 제조·판매·배송하지 않습니다. 가격·일정·후기·원재료 표시와 실사 이미지는 모두 시연용 샘플이고, 화면에서 실제 주문·결제·전송이 이뤄지지 않습니다.</p>
       <p>© 2026 종로다과(가칭) · 무료 선시안 by Builder Studio Lab</p>
     </div>
   </div>
