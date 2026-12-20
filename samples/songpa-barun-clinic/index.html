@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>송파바른의원 — 송파구 내과·가정의학과·통증클리닉·건강검진 | 온라인 예약</title>
-<meta name="description" content="서울 송파구 잠실·석촌·송파역 생활권 종합의원 송파바른의원. 내과·가정의학과·통증클리닉·건강검진, 화·목 야간진료, 토요일 오전 진료. 증상별 진료과 안내와 온라인 예약 체험을 제공합니다. (무료 선시안 시연용)"> 
+<meta name="description" content="서울 송파구 잠실·석촌·송파역 생활권 종합의원 송파바른의원. 내과·가정의학과·통증클리닉·건강검진센터 4개 진료과, 전문의 3인, 고해상도 초음파·디지털 X-ray·체외충격파 등 최신 장비, 진료과별 검사·치료 프로토콜. 화·목 야간진료, 토요일 오전 진료, 증상별 진료과 안내와 온라인 예약 체험을 제공합니다. (무료 선시안 시연용)"> 
 <meta name="theme-color" content="#0F5C54">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230F5C54'/%3E%3Cpath d='M20 11v18M11 20h18' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='10' r='4' fill='%23E39A3B'/%3E%3C/svg%3E">
 <style>
@@ -544,6 +544,137 @@ ul,ol{margin:0;padding:0;list-style:none}
   .modal{max-width:460px;border-radius:26px;padding:30px 28px 26px}
 }
 body.modal-open{overflow:hidden}
+
+/* ============================================================
+   v2 1티어 리뉴얼 — 실사 비주얼 · 진료과 프로토콜 탭 · 시설/장비
+   ============================================================ */
+@media (min-width:1040px) and (max-width:1360px){
+  .nav a{padding:8px 7px;font-size:13.5px}
+  .header-actions .btn--sm{padding:8px 11px;font-size:13px}
+}
+@media (min-width:1040px) and (max-width:1180px){ .header-kakao{display:none} }
+
+/* ---------- Hero 실사 비주얼 ---------- */
+.hero .hero__grid{padding-bottom:26px}
+.hero-photo{position:relative;margin:0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.65);background:#DCE8E4;aspect-ratio:3/2;isolation:isolate}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.hero-photo__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,36,32,0) 44%,rgba(6,36,32,.76) 100%);pointer-events:none}
+.hero-photo__tag{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.93);color:var(--teal-800);font-size:11.5px;font-weight:800;letter-spacing:.01em;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.hero-photo__tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.hero-photo__caption{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.hero-photo__caption strong{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.hero-photo__caption span{font-size:12px;color:#D7EAE5;line-height:1.55}
+.hero__visual .today-card{margin-top:14px}
+/* 모바일 Hero 순서: 카피 → 헤드라인 → 리드 → 실사 로비 사진 → CTA → 칩 → 오늘 카드 */
+@media (max-width:1039px){
+  .hero__grid{display:flex;flex-direction:column;gap:0}
+  .hero__copy,.hero__visual{display:contents}
+  .hero__copy > .eyebrow{order:1}
+  .hero__copy > .hero__quote{order:2}
+  .hero__copy > h1{order:3}
+  .hero__copy > .hero__lead{order:4}
+  .hero__visual > .hero-photo{order:5;margin-top:20px}
+  .hero__copy > .hero__cta{order:6}
+  .hero__copy > .hero__chips{order:7}
+  .hero__visual > .today-card{order:8;margin-top:18px}
+  .hero__visual > .hero__mini{order:9;margin-top:12px}
+}
+@media (min-width:1040px){
+  .hero__grid{align-items:start;padding:52px 0 62px}
+  .hero__copy{padding-top:6px}
+  .hero-photo{aspect-ratio:16/10}
+  .hero__visual .today-card{margin-top:16px}
+}
+
+/* Hero 지표 밴드 */
+.hero-stats{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-s);margin-bottom:36px}
+.hero-stat{background:#fff;padding:15px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.hero-stat strong{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--teal-800);line-height:1.25}
+.hero-stat span{font-size:11.8px;font-weight:600;color:var(--muted);line-height:1.5}
+@media (min-width:760px){
+  .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:46px}
+  .hero-stat{padding:18px 20px}
+  .hero-stat strong{font-size:23px}
+}
+
+/* ---------- 진료과별 프로토콜 탭 ---------- */
+.dept-tabs-wrap{margin-top:36px;scroll-margin-top:84px}
+.dept-tabs-head{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.dept-tabs-head h3{font-size:clamp(19px,3.4vw,24px);font-weight:800;letter-spacing:-.02em;color:var(--teal-900);line-height:1.3}
+.dept-tabs-head p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.dept-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:3px 0 12px}
+.dept-tab{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-width:0;padding:11px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+@media (min-width:700px){
+  .dept-tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .dept-tab{flex:none;width:auto;padding:10px 16px}
+}
+.dept-tab:hover{border-color:var(--teal-500);color:var(--teal-700)}
+.dept-tab[aria-selected="true"]{background:var(--teal-700);border-color:var(--teal-700);color:#fff;box-shadow:0 10px 22px -12px rgba(15,92,84,.7)}
+.dept-tab__n{font-size:10.5px;font-weight:800;opacity:.62;font-variant-numeric:tabular-nums}
+.dept-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-s);padding:20px;margin-top:2px}
+@media (min-width:760px){ .dept-panel{padding:26px 28px} }
+.dept-panel:focus-visible{outline:3px solid rgba(30,138,126,.45);outline-offset:2px}
+.dept-panel__top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 14px}
+.dept-panel__eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--teal-600);letter-spacing:.02em}
+.dept-panel__title{margin-top:4px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--teal-900);line-height:1.3}
+.dept-panel__title small{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--teal-600)}
+.dept-panel__lead{margin-top:12px;font-size:14.2px;line-height:1.75;color:var(--ink-2);max-width:840px}
+.dept-panel__grid{display:grid;gap:14px;margin-top:16px}
+@media (min-width:820px){ .dept-panel__grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)} }
+.dept-block{background:var(--mint-50);border:1px solid var(--line-2);border-radius:16px;padding:15px 16px;min-width:0}
+.dept-block h4{font-size:12.5px;font-weight:800;color:var(--teal-700);letter-spacing:.01em;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.dept-block h4::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);flex:none}
+.dept-block ul{display:grid;gap:7px}
+.dept-block li{position:relative;padding-left:14px;font-size:13.2px;line-height:1.55;color:var(--ink-2)}
+.dept-block li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:1.5px;background:var(--teal-500);transform:rotate(45deg)}
+.dept-block li b{color:var(--ink);font-weight:800}
+.protocol{display:grid;gap:7px}
+.protocol__step{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:9px 11px}
+.protocol__num{flex:none;display:grid;place-items:center;width:25px;height:25px;border-radius:9px;background:var(--mint-100);color:var(--teal-700);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
+.protocol__step div{min-width:0}
+.protocol__step strong{display:block;font-size:13px;font-weight:800;color:var(--ink);line-height:1.4}
+.protocol__step span{display:block;margin-top:1px;font-size:12px;line-height:1.55;color:var(--muted)}
+.dept-panel__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dept-panel__chips span{padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--teal-800)}
+.dept-panel__prep{margin-top:12px;padding:11px 13px;border-radius:13px;background:var(--amber-50);border:1px solid #F1DCBE;font-size:12.5px;line-height:1.6;color:#6E4A12}
+.dept-panel__prep b{font-weight:800;color:#5C3D0E}
+.dept-panel__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line-2)}
+.dept-panel__foot p{font-size:12.3px;color:var(--muted);line-height:1.55}
+
+/* ---------- 의료진 학회·철학 ---------- */
+.doc-card__societies{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.doc-card__societies span{padding:4px 9px;border-radius:999px;background:var(--amber-50);border:1px solid #F1DCBE;font-size:11.3px;font-weight:700;color:#7A5213;line-height:1.4}
+.doc-card__philosophy{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.7px;line-height:1.7;color:var(--ink-2)}
+.doc-card__philosophy b{display:block;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
+
+/* ---------- 시설 · 최신 장비 ---------- */
+.facility-mosaic{display:grid;gap:12px}
+@media (min-width:760px){ .facility-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px} }
+.facility-card{position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#DCE8E4;box-shadow:var(--shadow-s);display:flex;flex-direction:column;min-width:0}
+.facility-card img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
+.facility-card__tag{position:absolute;left:12px;top:12px;z-index:2;padding:5px 10px;border-radius:999px;background:rgba(10,59,54,.84);color:#fff;font-size:11px;font-weight:800;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.facility-card__body{padding:15px 17px 17px;background:#fff;display:flex;flex-direction:column;gap:5px;flex:1}
+.facility-card__body h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:var(--teal-900);line-height:1.35}
+.facility-card__body p{font-size:13.1px;line-height:1.7;color:var(--ink-2)}
+@media (min-width:760px){
+  .facility-card--wide{grid-column:span 2;flex-direction:row}
+  .facility-card--wide img{width:57%;aspect-ratio:auto;min-height:250px;object-fit:cover}
+  .facility-card--wide .facility-card__body{width:43%;padding:24px 24px;justify-content:center}
+  .facility-card--wide .facility-card__body h3{font-size:21px}
+  .facility-card--wide .facility-card__body p{font-size:13.8px;margin-top:4px}
+}
+.equip-wrap{margin-top:26px}
+.equip-title{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--teal-900);margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.equip-title::before{content:"";width:16px;height:3px;border-radius:2px;background:var(--amber)}
+.equip-list{display:grid;gap:9px}
+@media (min-width:700px){ .equip-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
+.equip-item{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-s);min-width:0}
+.equip-item__ico{flex:none;width:36px;height:36px;border-radius:12px;background:var(--mint-100);color:var(--teal-700);display:grid;place-items:center}
+.equip-item__ico svg{width:19px;height:19px}
+.equip-item strong{display:block;font-size:13.6px;font-weight:800;color:var(--ink);line-height:1.4}
+.equip-item span{display:block;margin-top:2px;font-size:12.2px;line-height:1.55;color:var(--muted)}
+.equip-note{margin-top:12px;font-size:12px;line-height:1.6;color:var(--muted)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
@@ -569,6 +700,7 @@ body.modal-open{overflow:hidden}
       <a href="#symptom">증상 안내</a>
       <a href="#booking">온라인 예약</a>
       <a href="#depts">진료과</a>
+      <a href="#facility">시설·장비</a>
       <a href="#doctors">의료진</a>
       <a href="#hours">진료시간</a>
       <a href="#location">오시는 길</a>
@@ -584,6 +716,7 @@ body.modal-open{overflow:hidden}
     <a href="#symptom">증상별 진료과 안내</a>
     <a href="#booking">온라인 예약 체험</a>
     <a href="#depts">진료과</a>
+    <a href="#facility">시설·장비</a>
     <a href="#doctors">의료진</a>
     <a href="#hours">진료시간</a>
     <a href="#location">오시는 길</a>
@@ -619,6 +752,12 @@ body.modal-open{overflow:hidden}
         </ul>
       </div>
       <div class="hero__visual">
+        <figure class="hero-photo">
+          <img src="./assets/clinic-lobby.webp" width="1200" height="800" alt="따뜻한 우드와 화이트 톤으로 꾸민 송파바른의원 2층 로비와 대기 공간" fetchpriority="high" decoding="async">
+          <span class="hero-photo__tag">2F 로비 · 대기 공간</span>
+          <span class="hero-photo__shade" aria-hidden="true"></span>
+          <figcaption class="hero-photo__caption"><strong>기다리는 시간까지 편안하도록</strong><span>넓은 창가와 따뜻한 우드 톤의 로비에서 차분하게 진료를 기다리실 수 있습니다.</span></figcaption>
+        </figure>
         <div class="today-card" aria-label="오늘 진료 안내">
           <div class="today-card__top">
             <span class="today-card__badge is-closed" id="todayBadge">오늘 진료 안내</span>
@@ -645,6 +784,14 @@ body.modal-open{overflow:hidden}
             <span><b>같은 원장이 계속</b>초진부터 경과 관리까지</span>
           </div>
         </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero-stats" aria-label="송파바른의원 주요 지표">
+        <div class="hero-stat"><strong>전문의 3인</strong><span>내과 · 가정의학과 · 마취통증의학과</span></div>
+        <div class="hero-stat"><strong>4개 진료과</strong><span>내과·가정의학과·통증클리닉·건강검진센터</span></div>
+        <div class="hero-stat"><strong>정밀 장비 6종</strong><span>초음파 · 디지털 X-ray · 체외충격파 등</span></div>
+        <div class="hero-stat"><strong>송파역 도보 3분</strong><span>8호선 2번 출구 · 건물 뒤 주차장</span></div>
       </div>
     </div>
   </section>
@@ -916,6 +1063,168 @@ body.modal-open{overflow:hidden}
           <div class="dept-card__foot"><span class="dept-card__doc">예약제 운영 · 토요일 오전 상담</span><a class="dept-card__book" href="#booking" data-book-dept="checkup">건강검진으로 예약하기 →</a></div>
         </article>
       </div>
+
+      <!-- 진료과별 상세 검사·치료 프로토콜 (탭) -->
+      <div class="dept-tabs-wrap" id="dept-detail">
+        <div class="dept-tabs-head">
+          <h3>진료과별 검사·치료 프로토콜</h3>
+          <p>탭을 눌러 각 진료과에서 실제로 진행하는 검사 순서와 치료 방법, 방문 준비사항을 확인해 보세요.</p>
+        </div>
+        <div class="dept-tabs" role="tablist" aria-label="진료과 상세 선택">
+          <button type="button" class="dept-tab" id="tabbtn-internal" role="tab" aria-selected="true" aria-controls="deptpanel-internal" data-dept-tab="internal"><span class="dept-tab__n">01</span>내과</button>
+          <button type="button" class="dept-tab" id="tabbtn-family" role="tab" aria-selected="false" aria-controls="deptpanel-family" data-dept-tab="family"><span class="dept-tab__n">02</span>가정의학과</button>
+          <button type="button" class="dept-tab" id="tabbtn-pain" role="tab" aria-selected="false" aria-controls="deptpanel-pain" data-dept-tab="pain"><span class="dept-tab__n">03</span>통증클리닉</button>
+          <button type="button" class="dept-tab" id="tabbtn-checkup" role="tab" aria-selected="false" aria-controls="deptpanel-checkup" data-dept-tab="checkup"><span class="dept-tab__n">04</span>건강검진센터</button>
+        </div>
+        <div class="dept-panels">
+        <div class="dept-panel" id="deptpanel-internal" role="tabpanel" aria-labelledby="tabbtn-internal" tabindex="0">
+          <div class="dept-panel__top">
+            <div>
+              <p class="dept-panel__eyebrow">진료과 상세 · 01</p>
+              <h4 class="dept-panel__title">내과<small>김도윤 대표원장 · 내과 전문의</small></h4>
+            </div>
+          </div>
+          <p class="dept-panel__lead">고혈압·당뇨·고지혈증 같은 만성질환부터 소화기·호흡기 증상까지, 수치와 증상을 함께 보며 오래 관리하는 진료입니다.</p>
+          <div class="dept-panel__grid">
+            <div class="dept-block">
+              <h4>주요 검사 · 치료</h4>
+              <ul>
+                    <li><b>만성질환 관리</b> — 혈압·혈당·지질 수치 추적과 약 조정</li>
+                    <li><b>소화기 진료</b> — 역류성 식도염·기능성 소화불량·위염</li>
+                    <li><b>호흡기 진료</b> — 2주 이상 기침·천식·COPD 감별</li>
+                    <li><b>어지럼·두통 감별</b> — 혈압·빈혈·심전도·신경학적 검사</li>
+              </ul>
+            </div>
+            <div class="dept-block">
+              <h4>진행 프로토콜</h4>
+              <div class="protocol">
+                <div class="protocol__step"><span class="protocol__num">01</span><div><strong>문진 · 활력징후</strong><span>내원 시 혈압·체온·체중을 먼저 확인하고 증상 시작 시점을 기록합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">02</span><div><strong>정밀 검사</strong><span>혈액·소변검사, 심전도, 폐기능, 복부 초음파를 증상에 맞게 선택합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">03</span><div><strong>결과 설명</strong><span>수치와 영상을 함께 보며 원인과 치료 선택지를 쉬운 말로 설명합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">04</span><div><strong>처방 · 생활 관리</strong><span>약 복용 계획과 식사·운동·수면 지침을 함께 정합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">05</span><div><strong>경과 추적</strong><span>3~6개월 주기로 수치를 재확인하고 약을 조정합니다.</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dept-panel__chips"><span>만성질환 약 복용 중</span><span>소화불량·속쓰림</span><span>2주 이상 기침</span><span>어지럼·두통</span></div>
+          <p class="dept-panel__prep"><b>방문 준비</b> · 복용 중인 약과 최근 검사 결과지를 지참해 주세요. 당뇨 검사가 필요하면 공복 방문을 권장합니다.</p>
+          <div class="dept-panel__foot">
+            <p>진료 예약은 화면의 온라인 예약에서 30초 만에 접수할 수 있습니다.</p>
+            <a class="btn btn--primary btn--sm" href="#booking" data-book-dept="internal">내과로 예약하기 →</a>
+          </div>
+        </div>
+        <div class="dept-panel" id="deptpanel-family" role="tabpanel" aria-labelledby="tabbtn-family" tabindex="0" hidden>
+          <div class="dept-panel__top">
+            <div>
+              <p class="dept-panel__eyebrow">진료과 상세 · 02</p>
+              <h4 class="dept-panel__title">가정의학과<small>박서연 전문의 · 가정의학과 전문의</small></h4>
+            </div>
+          </div>
+          <p class="dept-panel__lead">감기·발열 같은 급성 증상부터 만성 피로, 비만·대사증후군, 예방접종까지 생활 속 주치의 역할을 합니다.</p>
+          <div class="dept-panel__grid">
+            <div class="dept-block">
+              <h4>주요 검사 · 치료</h4>
+              <ul>
+                    <li><b>급성 호흡기 감염</b> — 독감·코로나19 신속검사, 인후염·편도염</li>
+                    <li><b>만성 피로 클리닉</b> — 빈혈·갑상선·수면·식습관 통합 평가</li>
+                    <li><b>비만·대사증후군</b> — 체성분 분석과 생활 습관 처방</li>
+                    <li><b>예방접종</b> — 독감·대상포진·폐렴구균·A/B형 간염·파상풍</li>
+              </ul>
+            </div>
+            <div class="dept-block">
+              <h4>진행 프로토콜</h4>
+              <div class="protocol">
+                <div class="protocol__step"><span class="protocol__num">01</span><div><strong>문진 · 기초 평가</strong><span>체온·혈압·체성분을 측정하고 증상과 생활 패턴을 확인합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">02</span><div><strong>감별 검사</strong><span>혈액검사·신속항원검사·심전도로 다른 원인을 구별합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">03</span><div><strong>치료 처방</strong><span>증상에 맞는 약과 휴식·수분·수면 지침을 안내합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">04</span><div><strong>예방 · 생활 처방</strong><span>예방접종 일정과 식사·운동 목표를 함께 세웁니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">05</span><div><strong>경과 확인</strong><span>호전되지 않으면 재평가하고 필요 시 전문과로 연결합니다.</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dept-panel__chips"><span>감기·발열·인후통</span><span>3개월 이상 피로</span><span>체중·혈압 관리</span><span>독감·대상포진 접종</span></div>
+          <p class="dept-panel__prep"><b>방문 준비</b> · 증상 시작일과 복용 중인 감기약을 메모해 오시면 진료에 도움이 됩니다. 예방접종 기록을 있으면 함께 지참해 주세요.</p>
+          <div class="dept-panel__foot">
+            <p>진료 예약은 화면의 온라인 예약에서 30초 만에 접수할 수 있습니다.</p>
+            <a class="btn btn--primary btn--sm" href="#booking" data-book-dept="family">가정의학과로 예약하기 →</a>
+          </div>
+        </div>
+        <div class="dept-panel" id="deptpanel-pain" role="tabpanel" aria-labelledby="tabbtn-pain" tabindex="0" hidden>
+          <div class="dept-panel__top">
+            <div>
+              <p class="dept-panel__eyebrow">진료과 상세 · 03</p>
+              <h4 class="dept-panel__title">통증클리닉<small>이현우 전문의 · 마취통증의학과 전문의</small></h4>
+            </div>
+          </div>
+          <p class="dept-panel__lead">수술보다 먼저, 덜 아프게 오래 쓰는 몸을 목표로 진찰 → 영상 평가 → 단계별 비수술 치료를 적용합니다.</p>
+          <div class="dept-panel__grid">
+            <div class="dept-block">
+              <h4>주요 검사 · 시술</h4>
+              <ul>
+                    <li><b>근골격계 초음파</b> — 어깨 회전근개·무릎·손목 힘줄과 인대 실시간 확인</li>
+                    <li><b>디지털 X-ray</b> — 척추 정렬·관절 간격·골절 여부 확인</li>
+                    <li><b>체외충격파(집중형·방사형)</b> — 석회성 건염·족저근막염·테니스엘보</li>
+                    <li><b>초음파 유도 주사 · C-arm 신경차단술</b> — 통증 원인 부위에 정밀 주입</li>
+                    <li><b>1:1 도수 · 운동치료</b> — 원인 근육·관절 균형 회복</li>
+              </ul>
+            </div>
+            <div class="dept-block">
+              <h4>진행 프로토콜</h4>
+              <div class="protocol">
+                <div class="protocol__step"><span class="protocol__num">01</span><div><strong>통증 문진 · 움직임 검사</strong><span>통증 부위·양상·악화 자세와 관절 가동 범위, 신경 증상을 확인합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">02</span><div><strong>영상 평가</strong><span>디지털 X-ray·근골격계 초음파로 통증의 원인을 확인합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">03</span><div><strong>단계별 치료 계획</strong><span>도수·물리치료 → 체외충격파 → 주사·신경차단술 순서로 필요도에 따라 정합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">04</span><div><strong>당일 치료 또는 예약</strong><span>시술 후 주의사항과 일상 복귀 시점을 안내합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">05</span><div><strong>경과 재평가</strong><span>2~4주 간격으로 통증·기능 변화를 확인하고 계획을 조정합니다.</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dept-panel__chips"><span>목·어깨 결림·거북목</span><span>허리 디스크·협착</span><span>무릎·손목·발목 통증</span><span>대상포진 후 통증</span></div>
+          <p class="dept-panel__prep"><b>방문 준비</b> · 이전 X-ray·MRI 영상과 판독지가 있으면 지참해 주세요. 통증이 시작된 시점을 메모하고 편한 복장으로 방문해 주세요.</p>
+          <div class="dept-panel__foot">
+            <p>진료 예약은 화면의 온라인 예약에서 30초 만에 접수할 수 있습니다.</p>
+            <a class="btn btn--primary btn--sm" href="#booking" data-book-dept="pain">통증클리닉으로 예약하기 →</a>
+          </div>
+        </div>
+        <div class="dept-panel" id="deptpanel-checkup" role="tabpanel" aria-labelledby="tabbtn-checkup" tabindex="0" hidden>
+          <div class="dept-panel__top">
+            <div>
+              <p class="dept-panel__eyebrow">진료과 상세 · 04</p>
+              <h4 class="dept-panel__title">건강검진센터<small>김도윤 · 박서연 전문의 공동 진료</small></h4>
+            </div>
+          </div>
+          <p class="dept-panel__lead">국가건강검진부터 5대 암검진, 개인 맞춤 종합검진까지 예약제로 운영하며, 결과 설명과 사후 관리까지 같은 원장이 이어서 봅니다.</p>
+          <div class="dept-panel__grid">
+            <div class="dept-block">
+              <h4>검진 프로그램</h4>
+              <ul>
+                    <li><b>국가 일반검진</b> — 문진·신체계측·시력청력·흉부 X-ray·혈액·소변검사</li>
+                    <li><b>5대 암검진</b> — 위암·대장암·간암·유방암·자궁경부암 (국가 대상별)</li>
+                    <li><b>개인 종합검진</b> — 복부·갑상선·심혈관 초음파, 골밀도, 심전도 맞춤 구성</li>
+                    <li><b>채용·공무원 검진</b> — 결과 당일 발급 가능</li>
+                    <li><b>사후 관리</b> — 이상 소견 시 내과·가정의학과 연계 추적</li>
+              </ul>
+            </div>
+            <div class="dept-block">
+              <h4>진행 프로토콜</h4>
+              <div class="protocol">
+                <div class="protocol__step"><span class="protocol__num">01</span><div><strong>사전 상담</strong><span>검진 종류와 국가검진 대상 여부를 확인하고 항목을 함께 고릅니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">02</span><div><strong>금식 · 방문</strong><span>전날 21시 이후 금식 후 신분증을 지참해 4층 검진센터로 오세요.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">03</span><div><strong>항목별 검사</strong><span>채혈·소변·심전도·영상검사를 같은 층 동선에서 순서대로 진행합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">04</span><div><strong>결과 설명</strong><span>1~2주 후 결과를 수치와 함께 설명하고 생활 관리 방향을 제시합니다.</span></div></div>
+                <div class="protocol__step"><span class="protocol__num">05</span><div><strong>사후 관리</strong><span>필요한 경우 같은 원장이 외래 추적·치료로 연결합니다.</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dept-panel__chips"><span>올해 국가검진 미수검</span><span>5대 암검진 대상</span><span>직장인 종합검진</span><span>채용·공무원 검진</span></div>
+          <p class="dept-panel__prep"><b>방문 준비</b> · 검진 전날 21시 이후 금식(물은 소량 허용)해 주세요. 아침에 복용하는 약은 미리 카카오톡 채널로 문의해 주세요.</p>
+          <div class="dept-panel__foot">
+            <p>진료 예약은 화면의 온라인 예약에서 30초 만에 접수할 수 있습니다.</p>
+            <a class="btn btn--primary btn--sm" href="#booking" data-book-dept="checkup">건강검진으로 예약하기 →</a>
+          </div>
+        </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -943,6 +1252,9 @@ body.modal-open{overflow:hidden}
             <li>전) 지역 종합병원 내과 과장</li>
           </ul>
           <div class="doc-card__fields"><span>고혈압·당뇨·고지혈증</span><span>소화불량·역류성 식도염</span><span>어지럼·두통</span><span>만성 기침</span></div>
+          <p class="doc-card__label">학회 활동</p>
+          <div class="doc-card__societies"><span>대한내과의사회 정회원</span><span>대한소화기학회 정회원</span><span>대한고혈압학회 정회원</span><span>한국지질·동맥경화학회 정회원</span></div>
+          <div class="doc-card__philosophy"><b>진료 철학</b>수치 하나만 보고 약을 늘리지 않습니다. 식사·수면·활동까지 함께 살펴 “왜 이 약이 필요한지”를 이해하실 수 있게 설명하고, 오래 관리할 수 있는 계획을 세웁니다.</div>
         </article>
 
         <article class="doc-card">
@@ -959,6 +1271,9 @@ body.modal-open{overflow:hidden}
             <li>예방접종 · 만성피로 · 대사증후군 진료 다수</li>
           </ul>
           <div class="doc-card__fields"><span>감기·발열·인후통</span><span>만성 피로·수면</span><span>비만·대사증후군</span><span>예방접종</span></div>
+          <p class="doc-card__label">학회 활동</p>
+          <div class="doc-card__societies"><span>대한가정의학회 정회원</span><span>대한비만학회 인증의</span><span>대한노인병학회 정회원</span><span>대한예방접종학회(성인예방접종) 정회원</span></div>
+          <div class="doc-card__philosophy"><b>진료 철학</b>작은 불편도 오래 두지 않게, 증상뿐 아니라 수면·식사·스트레스까지 함께 봅니다. 약이 꼭 필요하지 않다면 휴식과 생활 조절부터 안내합니다.</div>
         </article>
 
         <article class="doc-card">
@@ -975,7 +1290,87 @@ body.modal-open{overflow:hidden}
             <li>전) 통증클리닉 진료원장</li>
           </ul>
           <div class="doc-card__fields"><span>목·어깨 결림</span><span>허리 디스크·협착</span><span>무릎·관절 통증</span><span>신경차단술·체외충격파</span></div>
+          <p class="doc-card__label">학회 활동</p>
+          <div class="doc-card__societies"><span>대한마취통증의학회 정회원</span><span>대한통증학회 정회원</span><span>대한근골격계초음파학회 정회원</span><span>대한충격파치료학회 정회원</span></div>
+          <div class="doc-card__philosophy"><b>진료 철학</b>주사보다 먼저 움직임과 생활 습관을 살피고, 시술이 필요하면 초음파·투시 영상으로 위치를 확인해 정밀하게 진행합니다. 수술이 꼭 필요한 경우에는 큰 병원으로 안내합니다.</div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 시설 및 최신 장비 ==================== -->
+  <section class="section section--mint" id="facility" aria-labelledby="facilityTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>시설 · 최신 의료장비</p>
+        <h2 class="section-title" id="facilityTitle">대학병원급 검사·치료 장비를<br>한 동선에 모았습니다.</h2>
+        <p class="section-lead">2층 접수·진료실, 3층 통증클리닉·도수치료실, 4층 건강검진센터·검사실. 한 번 방문으로 진료부터 검사, 치료까지 이어지도록 층별 동선을 짜 두었습니다.</p>
+      </div>
+
+      <div class="facility-mosaic">
+        <figure class="facility-card facility-card--wide">
+          <img src="./assets/medical-equipment.webp" width="1200" height="800" loading="lazy" decoding="async" alt="고해상도 초음파와 디지털 X-ray, 체외충격파 장비를 갖춘 4층 정밀 검사실">
+          <span class="facility-card__tag">4F 정밀 검사실</span>
+          <figcaption class="facility-card__body">
+            <h3>정밀 검사실 — 초음파 · 디지털 X-ray</h3>
+            <p>고해상도 디지털 초음파로 복부·갑상선·근골격계를 실시간으로 확인하고, 디지털 X-ray(DR)로 척추·관절·흉부를 정밀 촬영합니다. 검사 결과는 영상과 수치를 함께 보며 진료실에서 직접 설명드립니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="facility-card">
+          <img src="./assets/consultation-room.webp" width="1200" height="800" loading="lazy" decoding="async" alt="따뜻한 우드 톤과 차분한 조명의 1:1 진료실·상담 공간">
+          <span class="facility-card__tag">2F 진료실</span>
+          <figcaption class="facility-card__body">
+            <h3>1:1 진료실 · 상담 공간</h3>
+            <p>문을 닫고 충분히 이야기할 수 있는 독립 진료실입니다. 증상이 언제부터 시작됐는지, 어떤 치료 선택지가 있는지 그림과 수치로 설명합니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="facility-card">
+          <img src="./assets/health-checkup.webp" width="1200" height="800" loading="lazy" decoding="async" alt="혈압·체성분 측정 기기와 채혈 공간이 정돈된 4층 건강검진센터">
+          <span class="facility-card__tag">4F 건강검진센터</span>
+          <figcaption class="facility-card__body">
+            <h3>건강검진센터 · 채혈실</h3>
+            <p>국가검진과 종합검진을 예약제로 운영해 대기 시간을 줄였습니다. 혈압·체성분 측정부터 채혈까지 같은 층에서 한 번에 진행됩니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="facility-card">
+          <img src="./assets/treatment-room.webp" width="1200" height="800" loading="lazy" decoding="async" alt="도수·운동치료 베드와 체외충격파 장비가 놓인 3층 통증클리닉 치료실">
+          <span class="facility-card__tag">3F 통증클리닉</span>
+          <figcaption class="facility-card__body">
+            <h3>도수치료실 · 체외충격파실</h3>
+            <p>체외충격파와 초음파 유도 주사 장비를 갖추고, 원인에 맞는 1:1 도수·운동치료와 함께 단계적으로 운영합니다.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="equip-wrap">
+        <h3 class="equip-title">주요 보유 장비 6종</h3>
+        <div class="equip-list">
+          <div class="equip-item">
+            <span class="equip-item__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2.2" stroke="currentColor" stroke-width="1.9"/><path d="M8 20h8M12 16v4M7 11.5c1-2.4 3-2.4 4 0s3 2.4 4 0 2.4-1.6 3-.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><strong>고해상도 디지털 초음파</strong><span>복부·갑상선·근골격계 실시간 영상 · 내과·통증클리닉</span></div>
+          </div>
+          <div class="equip-item">
+            <span class="equip-item__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="2.4" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4M12 6.5v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <div><strong>디지털 X-ray (DR)</strong><span>척추·관절·흉부 저선량 정밀 영상 · 내과·통증클리닉</span></div>
+          </div>
+          <div class="equip-item">
+            <span class="equip-item__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13 3.5 6.5 13h4.6L10 20.5 17.5 11h-4.6L13 3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
+            <div><strong>체외충격파 치료기 (집중형·방사형)</strong><span>어깨 석회성 건염·족저근막염·테니스엘보 · 통증클리닉</span></div>
+          </div>
+          <div class="equip-item">
+            <span class="equip-item__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15l11-11 5 5L9 20l-5.5.5L4 15Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.5 6.5l5 5M7 16.5l1.5 1.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+            <div><strong>초음파 유도 주사 · C-arm 신경차단 장비</strong><span>어깨·무릎·손목·척추 부위 정밀 주사 · 통증클리닉</span></div>
+          </div>
+          <div class="equip-item">
+            <span class="equip-item__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 12h4l2-4.5 3.5 9 2.5-5.5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5c1 .8 1.5 1.7 1.5 2.7a1.8 1.8 0 0 1-3 1.3 1.8 1.8 0 0 1-3-1.3c0-1 .5-1.9 1.5-2.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 2)"/></svg></span>
+            <div><strong>심전도 · 폐기능 검사기</strong><span>부정맥·만성 기침·천식·COPD 감별 · 내과</span></div>
+          </div>
+          <div class="equip-item">
+            <span class="equip-item__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 12h7M12 8.5v7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="8" r="1.1" fill="currentColor"/><circle cx="16" cy="16" r="1.1" fill="currentColor"/></svg></span>
+            <div><strong>체성분 분석기</strong><span>근육량·체지방·내장지방 측정 · 가정의학과·건강검진센터</span></div>
+          </div>
+        </div>
+        <p class="equip-note">※ 보유 장비와 검사 항목은 운영 상황에 따라 일부 조정될 수 있습니다. 검사 가능 여부는 온라인 예약 또는 카카오톡 채널로 확인해 주세요.</p>
       </div>
     </div>
   </section>
@@ -1163,6 +1558,14 @@ body.modal-open{overflow:hidden}
           <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq8" id="faq8-btn"><span class="q-mark">Q</span><span class="faq__text">도수치료·신경차단술 같은 비급여 치료는 어떻게 진행되나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           <div class="faq__a" id="faq8" role="region" aria-labelledby="faq8-btn" hidden>진료 후 치료가 필요하다고 판단되면 <b>치료 방법·횟수·비용을 먼저 설명드리고 동의를 받은 뒤</b> 진행합니다. 비용과 치료 계획은 진료실에서 확인하실 수 있고, 카카오톡 채널로도 문의하실 수 있습니다.</div>
         </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq9" id="faq9-btn"><span class="q-mark">Q</span><span class="faq__text">건강검진은 토요일에도 받을 수 있나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq9" role="region" aria-labelledby="faq9-btn" hidden>토요일 오전(09:00–13:30)에도 국가건강검진과 기본 종합검진을 예약제로 진행합니다. 다만 위·대장 내시경처럼 금식과 회복 시간이 필요한 검사는 평일 오전 예약을 권장하며, 토요일 가능 여부는 <b>카카오톡 채널</b>로 먼저 확인해 주세요.</div>
+        </div>
+        <div class="faq__item">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq10" id="faq10-btn"><span class="q-mark">Q</span><span class="faq__text">도수치료·체외충격파는 예약 없이 받을 수 있나요?</span><svg class="faq__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <div class="faq__a" id="faq10" role="region" aria-labelledby="faq10-btn" hidden>통증클리닉 치료는 초진 진료와 검사 후 치료 계획을 정한 뒤 예약제로 진행합니다. 도수치료·체외충격파는 예약 시간에 맞춰 방문하시면 대기 없이 받을 수 있고, 첫 방문에는 <b>온라인 예약</b>으로 초진 시간을 잡아 주세요.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1199,6 +1602,7 @@ body.modal-open{overflow:hidden}
           <li><a href="#symptom">증상별 진료과 안내</a></li>
           <li><a href="#booking">온라인 예약 체험</a></li>
           <li><a href="#depts">진료과·의료진</a></li>
+          <li><a href="#facility">시설·장비</a></li>
           <li><a href="#hours">진료시간</a></li>
           <li><a href="#location">오시는 길</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
@@ -2123,6 +2527,37 @@ body.modal-open{overflow:hidden}
     renderBooking();
     // <a href="#booking"> 기본 동작으로 스크롤됨
   });
+
+  /* =====================================================
+     진료과 상세 프로토콜 탭
+     ===================================================== */
+  var deptTabs = $$('.dept-tab');
+  var deptPanels = $$('.dept-panel[role="tabpanel"]');
+  function selectDeptTab(id){
+    deptTabs.forEach(function(t){
+      var on = t.getAttribute('data-dept-tab') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    deptPanels.forEach(function(p){
+      p.hidden = p.id !== ('deptpanel-' + id);
+    });
+  }
+  if (deptTabs.length){
+    deptTabs.forEach(function(t, i){
+      t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      t.addEventListener('click', function(){
+        selectDeptTab(t.getAttribute('data-dept-tab'));
+      });
+      t.addEventListener('keydown', function(e){
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var next = (i + (e.key === 'ArrowRight' ? 1 : -1) + deptTabs.length) % deptTabs.length;
+        deptTabs[next].focus();
+        selectDeptTab(deptTabs[next].getAttribute('data-dept-tab'));
+      });
+    });
+  }
 
   /* =====================================================
      FAQ 아코디언 · 모바일 메뉴
