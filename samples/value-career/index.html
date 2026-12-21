@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>가치커리어 · 가치관으로 찾는 커리어</title>
+<meta name="description" content="관심 있는 사회문제와 맞는 조직·공고·프로그램을 탐색하는 가치관 기반 커리어 플랫폼">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23FF4200'/%3E%3Cpath d='M11 27 L18 14 L23 22 L29 12' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='12' r='2.8' fill='%23191F28'/%3E%3C/svg%3E">
+<meta property="og:title" content="가치커리어 · 가치관으로 찾는 커리어">
+<meta property="og:description" content="관심 있는 사회문제와 맞는 조직·공고·프로그램을 탐색하는 가치관 기반 커리어 플랫폼">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://apoco211.github.io/builder-studio-lab/samples/value-career/assets/images/og-cover.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./assets/css/style.css">
+<script src="./assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ==================== 1. 상단 안내 + 헤더 ==================== -->
+<div class="demo-bar" role="note" aria-label="예시 시안 안내">
+  <div class="container demo-bar__in">
+    <strong class="demo-bar__tag">예시 시안(상호·내용 확정 시 즉시 교체)</strong>
+    <span class="demo-bar__desc demo-bar__desc--long">가상의 브랜드명·기관·공고·수치로 구성한 가치관 기반 커리어 매칭 플랫폼 시안입니다.</span>
+    <span class="demo-bar__desc demo-bar__desc--short">가상 데이터로 구성한 예시 시안입니다.</span>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="가치커리어 처음으로">
+      <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="7" fill="#FF4200"/>
+        <path d="M11 27 L18 14 L23 22 L29 12" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="29" cy="12" r="2.8" fill="#191F28"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">가치커리어</span>
+        <span class="brand__sub">VALUE CAREER</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#jobs">커리어</a>
+      <a href="#organizations">조직탐색</a>
+      <a href="#programs">프로그램</a>
+      <a href="#community">커뮤니티</a>
+      <a href="#stories">콘텐츠</a>
+    </nav>
+
+    <div class="header-actions">
+      <form class="header-search" id="headerSearchForm" role="search" aria-label="공고 검색">
+        <label class="sr-only" for="headerQuery">공고 검색어</label>
+        <input id="headerQuery" type="search" placeholder="공고 검색" autocomplete="off">
+        <button type="submit" aria-label="공고 검색 실행">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <button class="btn btn--outline btn--sm header-login js-pending" type="button" data-msg="로그인은 정식 오픈 시 제공됩니다. 지금은 모든 공고를 둘러볼 수 있습니다.">로그인</button>
+      <button class="menu-btn" type="button" id="menuBtn" aria-controls="mobileMenu" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴" hidden>
+    <a href="#jobs">커리어</a>
+    <a href="#organizations">조직탐색</a>
+    <a href="#programs">프로그램</a>
+    <a href="#community">커뮤니티</a>
+    <a href="#stories">콘텐츠</a>
+    <a class="btn btn--primary mobile-menu__cta" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오 채널로 상담하기</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ==================== 2. 브랜드 철학 Hero ==================== -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__tag">가치관 기반 커리어 매칭</p>
+        <h1 id="heroTitle">당신은 어떤 <span class="hero__accent">변화</span>를<br>만들고 싶으신가요?</h1>
+        <p class="hero__lead">관심 있는 사회문제와 일하는 방식을 고르면, 맞는 조직과 기회를 모아 보여 드립니다.</p>
+        <form class="hero-search" id="heroSearchForm" role="search" aria-label="공고 검색">
+          <label class="sr-only" for="heroQuery">공고 검색어</label>
+          <input id="heroQuery" type="search" placeholder="직무·기관명·키워드로 검색" autocomplete="off">
+          <button class="btn btn--primary" type="submit">공고 검색</button>
+        </form>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#themes">내 가치관으로 찾기
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--outline btn--lg" href="#organizations">조직 둘러보기</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <figure class="hero-photo">
+          <img src="./assets/images/hero-team.webp" width="1152" height="864" alt="밝은 사무실에서 프로그램 자료를 함께 검토하는 다양한 연령의 실무자들" fetchpriority="high" decoding="async">
+          <figcaption><span class="tag">연출 이미지</span>프로그램 자료를 함께 검토하는 현장 실무자들</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 신뢰 스트립 ==================== -->
+  <section class="section trust-strip" id="trust" aria-labelledby="trustTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="trustTitle">숫자로 보는 연결의 범위</h2>
+        <p class="section-sub">아래 수치는 시안 확인용 예시 수치입니다. 실제 서비스 오픈 시 확인된 값으로 교체합니다.</p>
+      </div>
+      <dl class="trust-numbers">
+        <div class="trust-num"><dt>누적 공고</dt><dd><strong>214</strong><span>건</span></dd></div>
+        <div class="trust-num"><dt>참여 조직</dt><dd><strong>86</strong><span>곳</span></dd></div>
+        <div class="trust-num"><dt>프로그램</dt><dd><strong>32</strong><span>개</span></dd></div>
+        <div class="trust-num"><dt>관심 분야</dt><dd><strong>12</strong><span>개</span></dd></div>
+      </dl>
+      <div class="trust-orgs">
+        <div>
+          <p class="wordmarks-label">함께하는 조직 (가상 워드마크)</p>
+          <ul class="wordmarks">
+            <li><span class="mono" aria-hidden="true">푸</span>푸른교육</li>
+            <li><span class="mono" aria-hidden="true">한</span>한강환경</li>
+            <li><span class="mono" aria-hidden="true">청</span>청년집</li>
+            <li><span class="mono" aria-hidden="true">가</span>가치상점</li>
+          </ul>
+        </div>
+        <a class="btn btn--outline" href="#organizations">조직 둘러보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 가치관 테마 탐색 ==================== -->
+  <section class="section theme-explorer" id="themes" aria-labelledby="themesTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="themesTitle">당신의 가치관은 어디로 향하나요?</h2>
+        <p class="section-sub">최대 3개까지 골라 보세요. 선택한 테마와 맞는 공고가 아래에서 바로 정렬됩니다.</p>
+      </div>
+      <div class="theme-bar">
+        <p class="theme-count" id="themeCount" aria-live="polite">선택한 테마 0 / 3</p>
+        <button class="btn btn--ghost btn--sm" type="button" id="resetThemes">선택 초기화</button>
+      </div>
+      <p class="theme-notice" id="themeNotice" role="status" aria-live="polite"></p>
+      <div class="theme-grid" id="themeGrid" role="group" aria-label="가치관 테마 선택 (최대 3개)"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 추천 채용 공고 ==================== -->
+  <section class="section job-board" id="jobs" aria-labelledby="jobsTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="jobsTitle">지금 살펴볼 수 있는 기회</h2>
+        <p class="section-sub">테마와 조건을 바꾸면 공고 목록이 즉시 다시 정렬됩니다. 공고 14건은 모두 가상 데이터입니다.</p>
+      </div>
+
+      <form class="job-filters" id="jobFilterForm" role="search" aria-label="공고 조건 필터">
+        <div class="field field--search">
+          <label for="jobQuery">검색어</label>
+          <input id="jobQuery" type="search" placeholder="공고명·기관명·요약 검색" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="jobRole">직무</label>
+          <select id="jobRole">
+            <option value="">전체 직무</option>
+            <option value="프로그램 기획">프로그램 기획</option>
+            <option value="콘텐츠·홍보">콘텐츠·홍보</option>
+            <option value="상담·사례관리">상담·사례관리</option>
+            <option value="디자인">디자인</option>
+            <option value="서비스 운영">서비스 운영</option>
+            <option value="행사 기획">행사 기획</option>
+            <option value="교육 콘텐츠">교육 콘텐츠</option>
+            <option value="데이터 분석">데이터 분석</option>
+            <option value="교육 운영">교육 운영</option>
+            <option value="사업 관리">사업 관리</option>
+            <option value="캠페인 기획">캠페인 기획</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="jobRegion">지역</label>
+          <select id="jobRegion">
+            <option value="">전체 지역</option>
+            <option value="서울">서울</option>
+            <option value="경기">경기</option>
+            <option value="인천">인천</option>
+            <option value="부산">부산</option>
+            <option value="대전">대전</option>
+            <option value="광주">광주</option>
+            <option value="제주">제주</option>
+          </select>
+        </div>
+        <button class="btn btn--outline btn--sm" type="button" id="resetFilters">선택 조건 초기화</button>
+      </form>
+
+      <p class="result-summary" id="resultSummary" aria-live="polite">조건에 맞는 공고 14건</p>
+
+      <div class="job-recs" id="recommendedBlock" hidden>
+        <div class="job-subhead">
+          <h3 id="recTitle">맞춤 추천</h3>
+          <p>선택한 가치관 테마와 가장 많이 겹치는 공고입니다.</p>
+        </div>
+        <div class="job-grid" id="recommendedList"></div>
+      </div>
+
+      <div class="job-list-block" id="jobListBlock">
+        <div class="job-subhead">
+          <h3 id="jobListTitle">전체 공고 14건</h3>
+          <p id="jobListNote">마감이 가까운 순으로 정렬했습니다.</p>
+        </div>
+        <div class="job-grid" id="jobList"></div>
+        <div class="job-more">
+          <button class="btn btn--outline btn--lg" type="button" id="moreJobs">공고 더 보기</button>
+        </div>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-state__title">조건에 맞는 공고가 없습니다.</p>
+        <p class="empty-state__desc">선택 조건을 초기화하거나, 아래 추천 테마로 다시 찾아보세요.</p>
+        <button class="btn btn--primary" type="button" id="emptyReset">선택 초기화</button>
+        <div class="empty-themes">
+          <p class="empty-themes__label">추천 테마</p>
+          <div class="empty-themes__list" id="suggestedThemes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 매칭 3단계 ==================== -->
+  <section class="section match-steps" id="steps" aria-labelledby="stepsTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="stepsTitle">맞는 기회를 찾는 세 단계</h2>
+        <p class="section-sub">복잡한 가입 절차 없이 관심 분야부터 확인할 수 있습니다.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">STEP 01</span>
+          <h3>가치관 선택</h3>
+          <p>관심 있는 사회문제와 일하는 방식을 최대 3개까지 고릅니다.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">STEP 02</span>
+          <h3>조건 비교</h3>
+          <p>직무·지역·마감일을 함께 보며 지금 지원할 수 있는 공고를 추립니다.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">STEP 03</span>
+          <h3>조직과 연결</h3>
+          <p>공고 뒤의 조직 소개와 프로그램을 확인하고 카카오 채널로 상담을 시작합니다.</p>
+        </li>
+      </ol>
+      <div class="section-actions">
+        <a class="btn btn--primary btn--lg" href="#themes">매칭 시작하기
+          <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. 프로그램 · 커뮤니티 ==================== -->
+  <section class="section programs" id="programs" aria-labelledby="programsTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="programsTitle">일하기 전에, 먼저 만나 보세요</h2>
+        <p class="section-sub">교육·멘토링·네트워킹 프로그램과 현장 이야기를 함께 살펴볼 수 있습니다. 아래 프로그램과 게시글은 시안용 가상 데이터입니다.</p>
+      </div>
+      <div class="program-layout">
+        <figure class="program-media">
+          <img src="./assets/images/workshop-table.webp" width="1280" height="800" loading="lazy" decoding="async" alt="워크숍 테이블에 둘러앉아 메모하고 토론하는 참가자들">
+          <figcaption><span class="tag">연출 이미지</span>워크숍에서 메모와 토론을 이어 가는 참가자들</figcaption>
+        </figure>
+        <div class="program-list">
+          <article class="program-card">
+            <div class="program-card__top"><span class="program-tag">교육</span><span class="program-card__schedule">2027.01.12 – 02.04 · 온라인</span></div>
+            <h3>임팩트 커리어 스터디 4주</h3>
+            <p>가치관 정리부터 지원서 쓰기까지, 동료와 함께하는 4주 온라인 스터디 과정입니다.</p>
+          </article>
+          <article class="program-card">
+            <div class="program-card__top"><span class="program-tag">멘토링</span><span class="program-card__schedule">겨울 시즌 · 서울 종로</span></div>
+            <h3>현직자 커피챗 멘토링</h3>
+            <p>비영리·사회적기업 현직자와 30분씩 대화하며 실제 업무를 미리 살펴봅니다.</p>
+          </article>
+          <article class="program-card">
+            <div class="program-card__top"><span class="program-tag">네트워킹</span><span class="program-card__schedule">2027.01.24(일) · 서울 성수</span></div>
+            <h3>조직 오픈 스튜디오</h3>
+            <p>관심 조직의 공간을 직접 방문해 일하는 방식과 팀 분위기를 살펴보는 현장 방문입니다.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="community" id="community">
+        <div class="community__head">
+          <h3>커뮤니티 현장 이야기</h3>
+          <p>아래 게시글은 시안 확인용 가상 데이터입니다.</p>
+        </div>
+        <ul class="community-list">
+          <li class="post">
+            <p class="post__meta">현장 이야기 · 교육 분야 · 2026.12.18</p>
+            <p class="post__title">지역 교실에서 청소년과 첫 프로그램을 열다</p>
+          </li>
+          <li class="post">
+            <p class="post__meta">조직 탐방 · 지역·로컬 분야 · 2026.12.15</p>
+            <p class="post__title">사회적기업의 작업장은 하루가 어떻게 흘러가나요</p>
+          </li>
+          <li class="post">
+            <p class="post__meta">채용 가이드 · 커리어 · 2026.12.11</p>
+            <p class="post__title">가치관 질문에 답하는 지원서, 무엇부터 쓸까요</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section-actions">
+        <a class="btn btn--outline btn--lg" href="#kakao-cta">프로그램 전체 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. 조직·기관 소개 ==================== -->
+  <section class="section organizations" id="organizations" aria-labelledby="orgTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="orgTitle">어떤 조직과 함께 일하게 될까요?</h2>
+        <p class="section-sub">조직의 목적과 일하는 방식을 먼저 확인해 보세요. 아래 조직은 시안용 가상 기관입니다.</p>
+      </div>
+      <div class="org-grid">
+        <article class="org-card">
+          <div class="org-card__media"><img src="./assets/images/education-classroom.webp" width="1280" height="800" loading="lazy" decoding="async" alt="지역 교실에서 청소년과 눈높이를 맞춰 대화하는 강사와 학생들"></div>
+          <div class="org-card__body">
+            <p class="org-card__meta">교육 · 서울 성동구</p>
+            <h3>푸른교육연구소</h3>
+            <p class="org-card__desc">지역 중·고교와 함께 진로 탐색과 배움의 기회를 넓히는 교육 연구 기관입니다.</p>
+            <div class="org-card__foot">
+              <span class="org-status">공고 1건 모집 중</span>
+              <button class="btn btn--ghost btn--sm js-org-jobs" type="button" data-org="푸른교육연구소">공고 보기</button>
+            </div>
+          </div>
+        </article>
+        <article class="org-card">
+          <div class="org-card__media"><img src="./assets/images/environment-river.webp" width="1280" height="800" loading="lazy" decoding="async" alt="강변에서 수질 조사 장비를 확인하는 환경 분야 담당자"></div>
+          <div class="org-card__body">
+            <p class="org-card__meta">환경·에너지 · 서울 마포구</p>
+            <h3>한강환경재단</h3>
+            <p class="org-card__desc">기후행동 캠페인과 시민 참여 프로그램을 운영하는 환경 재단입니다.</p>
+            <div class="org-card__foot">
+              <span class="org-status">공고 1건 모집 중</span>
+              <button class="btn btn--ghost btn--sm js-org-jobs" type="button" data-org="한강환경재단">공고 보기</button>
+            </div>
+          </div>
+        </article>
+        <article class="org-card">
+          <div class="org-card__media"><img src="./assets/images/youth-housing-consult.webp" width="1280" height="800" loading="lazy" decoding="async" alt="상담 테이블에서 주거 자료를 함께 살펴보는 상담사와 청년"></div>
+          <div class="org-card__body">
+            <p class="org-card__meta">청년 · 경기 수원시</p>
+            <h3>청년집연구소</h3>
+            <p class="org-card__desc">청년의 주거와 일자리 상담, 자립 프로그램을 지원하는 연구 기관입니다.</p>
+            <div class="org-card__foot">
+              <span class="org-status">공고 1건 모집 중</span>
+              <button class="btn btn--ghost btn--sm js-org-jobs" type="button" data-org="청년집연구소">공고 보기</button>
+            </div>
+          </div>
+        </article>
+        <article class="org-card">
+          <div class="org-card__media"><img src="./assets/images/social-enterprise-workshop.webp" width="1152" height="864" loading="lazy" decoding="async" alt="작업 공간에서 제품과 포장을 점검하는 사회적기업 직원 두 명"></div>
+          <div class="org-card__body">
+            <p class="org-card__meta">일자리·근로환경 · 서울 종로구</p>
+            <h3>가치상점협동조합</h3>
+            <p class="org-card__desc">사회적기업 제품의 판로와 브랜드를 함께 만드는 협동조합입니다.</p>
+            <div class="org-card__foot">
+              <span class="org-status">공고 1건 모집 중</span>
+              <button class="btn btn--ghost btn--sm js-org-jobs" type="button" data-org="가치상점협동조합">공고 보기</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="section-actions">
+        <a class="btn btn--outline btn--lg" href="#jobs">조직 탐색하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. 인터뷰·후기 ==================== -->
+  <section class="section stories" id="stories" aria-labelledby="storiesTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="storiesTitle">먼저 선택한 사람들의 이야기</h2>
+        <p class="section-sub">아래 내용은 형식 확인용 가상 인터뷰입니다. 실명 대신 역할과 분야만 표시합니다.</p>
+      </div>
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="story-card__media"><img src="./assets/images/interview-portrait.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="창가 책상에 노트와 노트북을 두고 앉아 있는 실무자"></div>
+          <div class="story-card__body">
+            <span class="story__mark" aria-hidden="true">“</span>
+            <blockquote>테마를 먼저 고르고 공고를 보니, 조건만 비교하던 제가 ‘이 조직이 왜 이 일을 하는지’부터 확인하게 됐습니다.</blockquote>
+            <p class="story__role">교육 분야 프로그램 매니저</p>
+          </div>
+        </article>
+        <article class="story-card">
+          <div class="story-card__media"><img src="./assets/images/environment-river.webp" width="1280" height="800" loading="lazy" decoding="async" alt="강변에서 수질 조사 장비를 확인하는 환경 분야 담당자"></div>
+          <div class="story-card__body">
+            <span class="story__mark" aria-hidden="true">“</span>
+            <blockquote>현장의 문제를 함께 다루는 조직을 찾고 싶었는데, 캠페인과 프로그램까지 한눈에 볼 수 있어 좋았습니다.</blockquote>
+            <p class="story__role">환경 단체 캠페인 담당자</p>
+          </div>
+        </article>
+        <article class="story-card">
+          <div class="story-card__media"><img src="./assets/images/youth-housing-consult.webp" width="1280" height="800" loading="lazy" decoding="async" alt="상담 테이블에서 주거 자료를 함께 살펴보는 상담사와 청년"></div>
+          <div class="story-card__body">
+            <span class="story__mark" aria-hidden="true">“</span>
+            <blockquote>상담 사례가 쌓일수록 느끼는 건, 지원금보다 ‘내 일이 어떤 변화를 만드는지’가 오래 버티게 한다는 점입니다.</blockquote>
+            <p class="story__role">청년 주거 상담 코디네이터</p>
+          </div>
+        </article>
+      </div>
+      <div class="section-actions">
+        <a class="btn btn--outline btn--lg" href="#kakao-cta">이야기 더 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. FAQ ==================== -->
+  <section class="section faq" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faqTitle">자주 묻는 질문</h2>
+        <p class="section-sub">서비스 이용 전에 궁금한 내용을 모았습니다.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3 class="faq-q"><button class="faq-btn" type="button" id="faq1btn" aria-expanded="false" aria-controls="faq1">공고 지원은 어떻게 하나요?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq1" role="region" aria-labelledby="faq1btn" hidden><p>관심 있는 공고 카드에서 마감일과 조건을 확인한 뒤, 카카오 채널 상담으로 지원 절차를 안내받을 수 있습니다. 정식 오픈 후에는 지원서 제출과 진행 상태 확인이 플랫폼 안에서 이어집니다.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button class="faq-btn" type="button" id="faq2btn" aria-expanded="false" aria-controls="faq2">조직에서 공고를 등록하려면 어떻게 하나요?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq2" role="region" aria-labelledby="faq2btn" hidden><p>조직 소개와 공고 조건을 정리해 카카오 채널로 보내 주시면 검토 후 등록을 안내합니다. 정식 오픈 후에는 조직 관리 화면에서 직접 공고를 올리고 수정할 수 있습니다.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button class="faq-btn" type="button" id="faq3btn" aria-expanded="false" aria-controls="faq3">관심 조건의 새 공고를 알림으로 받을 수 있나요?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq3" role="region" aria-labelledby="faq3btn" hidden><p>선택한 가치관 테마와 직무·지역을 기준으로 새 공고가 등록될 때 알림을 받을 수 있도록 준비 중입니다. 이메일 알림은 동의한 경우에만 보내 드립니다.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button class="faq-btn" type="button" id="faq4btn" aria-expanded="false" aria-controls="faq4">입력한 정보는 어떻게 관리되나요?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq4" role="region" aria-labelledby="faq4btn" hidden><p>이 시안은 입력한 검색어와 선택 조건을 외부로 전송하거나 저장하지 않습니다. 정식 서비스에서는 이용자가 상담 기록과 알림 설정을 언제든지 확인·삭제할 수 있습니다.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q"><button class="faq-btn" type="button" id="faq5btn" aria-expanded="false" aria-controls="faq5">프로그램은 누구나 신청할 수 있나요?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq5" role="region" aria-labelledby="faq5btn" hidden><p>교육·멘토링·네트워킹 프로그램은 참여 조건을 확인한 뒤 신청할 수 있습니다. 일부 프로그램은 구직자·조직 담당자 등 대상이 정해져 있으며, 신청 전 안내 문구에서 대상을 확인할 수 있습니다.</p></div>
+        </div>
+      </div>
+      <div class="section-actions">
+        <a class="btn btn--outline btn--lg" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 11. 카카오 채널 CTA ==================== -->
+  <section class="kakao-cta" id="kakao-cta" aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta-card">
+        <div>
+          <h2 id="ctaTitle">우리 조직에 맞는 화면이 궁금하신가요?</h2>
+          <p>서비스 방향과 필요한 기능을 카카오 채널에서 편하게 상담해 보세요.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">
+          <svg class="btn__kakao" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5c-3.9 0-7 2.5-7 5.6 0 1.9 1.2 3.6 3 4.7l-.7 2.7 3-2c.6.1 1.1.2 1.7.2 3.9 0 7-2.5 7-5.6S13.9 3.5 10 3.5Z" fill="currentColor"/></svg>
+          카카오 채널로 상담하기
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== 12. 푸터 ==================== -->
+<footer class="site-footer" aria-label="사이트 정보">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#top" aria-label="가치커리어 맨 위로">
+          <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="7" fill="#FF4200"/>
+            <path d="M11 27 L18 14 L23 22 L29 12" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="29" cy="12" r="2.8" fill="#191F28"/>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">가치커리어</span>
+            <span class="brand__sub">VALUE CAREER</span>
+          </span>
+        </a>
+        <p class="footer-desc">가치관과 일이 만나는 지점을 찾는 커리어 플랫폼입니다. 관심 있는 사회문제와 맞는 조직·공고·프로그램을 한 화면에서 살펴보세요.</p>
+      </div>
+      <div>
+        <p class="footer-title">서비스</p>
+        <ul class="footer-links">
+          <li><a href="#jobs">공고 찾기</a></li>
+          <li><a href="#organizations">조직탐색</a></li>
+          <li><a href="#programs">프로그램</a></li>
+          <li><a href="#community">커뮤니티</a></li>
+          <li><a href="#stories">콘텐츠</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">안내</p>
+        <ul class="footer-links">
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#faq">공고 등록 안내</a></li>
+          <li><button type="button" class="footer-link js-pending" data-msg="이용약관은 정식 오픈 시 연결됩니다.">이용약관</button></li>
+          <li><button type="button" class="footer-link js-pending" data-msg="개인정보처리방침은 정식 오픈 시 연결됩니다.">개인정보처리방침</button></li>
+          <li><a href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">카카오 채널 상담</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-notice"><strong>예시 시안(상호·내용 확정 시 즉시 교체)</strong> · 본 화면의 브랜드명·기관명·공고·수치는 모두 가상 데이터이며, 실제 서비스 정보로 교체됩니다.</p>
+      <p>© 가치커리어(가안). 본 페이지는 빌더스튜디오랩이 제작한 무료 선시안이며, 사업자 정보·운영 주체·약관은 정식 오픈 시 반영합니다.</p>
+      <p class="footer-top"><a href="#top">맨 위로 ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
