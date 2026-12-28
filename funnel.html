@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>무료 선시안 신청 | 빌더스튜디오랩</title>
-<meta name="description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 초간단 신청 — 몇 번의 선택으로 무료 선시안 1화면을 신청하면, 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원. 성탄·연말연시 특별가(~12/31)로 3일 입문형 14.9만 원(선착순 5곳)·실속 49만·성장 79만.">
+<title>내 가게 홈페이지 미리보기 무료 신청 | 빌더스튜디오랩</title>
+<meta name="description" content="돈 내기 전에, 내 가게 홈페이지부터 보세요. 이름과 연락처만 남기면 가게 이름이 들어간 홈페이지 첫 화면을 만들어 카톡이나 문자로 보내 드립니다. 비용은 0원입니다. 연말 특별가(~12/31)로 3일 입문형 14.9만 원(정가 19만 원, 선착순 5곳)·실속 49만 원·성장 79만 원.">
 <link rel="canonical" href="https://apoco211.github.io/builder-studio-lab/funnel.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="빌더스튜디오랩">
-<meta property="og:title" content="무료 선시안 신청 | 빌더스튜디오랩">
-<meta property="og:description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 선택으로 무료 선시안 1화면 신청하면 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원. 성탄·연말연시 특별가(~12/31) 3일 입문형 14.9만 원(선착순 5곳)·실속 49만·성장 79만.">
+<meta property="og:title" content="내 가게 홈페이지 미리보기 무료 신청 | 빌더스튜디오랩">
+<meta property="og:description" content="돈 내기 전에, 내 가게 홈페이지부터 보세요. 이름과 연락처만 남기면 가게 이름이 들어간 홈페이지 첫 화면을 만들어 카톡이나 문자로 보내 드립니다. 비용은 0원입니다. 연말 특별가(~12/31)로 3일 입문형 14.9만 원(정가 19만 원, 선착순 5곳)·실속 49만 원·성장 79만 원.">
 <meta property="og:url" content="https://apoco211.github.io/builder-studio-lab/funnel.html">
 <meta property="og:image" content="https://apoco211.github.io/builder-studio-lab/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="빌더스튜디오랩 — 아이디어를, 폰에서 바로 쓰는 앱으로">
+<meta property="og:image:alt" content="빌더스튜디오랩 — 내 가게 홈페이지 미리보기 무료 신청">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="무료 선시안 신청 | 빌더스튜디오랩">
-<meta name="twitter:description" content="결제 전에 내 가게 화면부터 보고 결정하세요. 4단계 선택으로 무료 선시안 1화면 신청하면 상담 당일 평균 1시간 내 실제 동작하는 시연 링크를 보내드립니다. 비용 0원. 성탄·연말연시 특별가(~12/31) 3일 입문형 14.9만 원(선착순 5곳)·실속 49만·성장 79만.">
+<meta name="twitter:title" content="내 가게 홈페이지 미리보기 무료 신청 | 빌더스튜디오랩">
+<meta name="twitter:description" content="돈 내기 전에, 내 가게 홈페이지부터 보세요. 이름과 연락처만 남기면 가게 이름이 들어간 홈페이지 첫 화면을 만들어 카톡이나 문자로 보내 드립니다. 비용은 0원입니다. 연말 특별가(~12/31)로 3일 입문형 14.9만 원(정가 19만 원, 선착순 5곳)·실속 49만 원·성장 79만 원.">
 <meta name="twitter:image" content="https://apoco211.github.io/builder-studio-lab/assets/og-image.png">
 <style>
   * {
@@ -75,10 +75,22 @@
     padding: 6px 12px;
   }
   .layout {
-    display: block;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-col {
+    display: contents;
   }
   .hero {
-    padding: 8px 0 24px;
+    order: 1;
+    padding: 4px 0 14px;
+  }
+  .card {
+    order: 2;
+  }
+  .benefits {
+    order: 3;
+    margin-top: 16px;
   }
   .eyebrow {
     font-size: 14px;
@@ -99,7 +111,7 @@
   .sub {
     font-size: 16px;
     color: #43506b;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     word-break: keep-all;
   }
   /* ── 성탄·연말연시 특별가 배너 ─────────────────────────────── */
@@ -112,7 +124,7 @@
     color: #ffffff;
     border-radius: 14px;
     padding: 12px 15px;
-    margin-bottom: 20px;
+    margin-bottom: 4px;
     font-size: 14px;
     line-height: 1.5;
     word-break: keep-all;
@@ -194,7 +206,7 @@
   }
   .progress-fill {
     height: 100%;
-    width: 25%;
+    width: 50%;
     border-radius: 999px;
     background: #1d6fe0;
     transition: width 0.25s ease;
@@ -721,6 +733,9 @@
       align-items: start;
       padding-top: 12px;
     }
+    .hero-col { display: block; }
+    .card { order: initial; }
+    .benefits { order: initial; margin-top: 0; }
     .hero {
       padding: 18px 0 0;
     }
@@ -749,61 +764,59 @@
 <div class="page">
   <header class="topbar">
     <div class="brand">빌더<span>스튜디오랩</span></div>
-    <div class="badge">무료 선시안</div>
+    <div class="badge">무료 미리보기</div>
   </header>
 
   <main class="layout">
-    <section class="hero">
-      <p class="eyebrow">앱·웹 외주, 결제 전에 확인하세요</p>
-      <h1>결제 전에,<br>내 가게 화면부터<br><span class="point">보고 결정하세요.</span></h1>
-      <p class="sub">
-        상담 당일 평균 1시간 내, 실제 동작하는 1화면 시연 링크를
-        비용 0원으로 보내드립니다. 디자인 테마 3종을 폰과 PC에서
-        눌러보고 고르실 수 있습니다.
-      </p>
-      <p class="event-strip">
-        <b>성탄·연말연시 특별가 ~12/31</b>
-        <span><strong>3일 입문형 14.9만 원</strong>(정가 19만 원) · 연말 선착순 5곳 한정 · <strong>실속 49만 · 성장 79만</strong> 원도 같은 특별가로 진행합니다</span>
-      </p>
-      <ul class="stack">
-        <li>
-          <span class="check">✓</span>
-          <span>무료 선시안 1화면 실제 동작 링크
-            <small>말로 설명한 화면이 아니라, 눌러보는 화면입니다.</small>
-          </span>
-        </li>
-        <li>
-          <span class="check">✓</span>
-          <span>디자인 테마 3종 직접 선택
-            <small>깔끔 블루 · 프리미엄 다크 · 산뜻 민트</small>
-          </span>
-        </li>
-        <li>
-          <span class="check">✓</span>
-          <span>견적 체크리스트 6쪽 PDF 함께 제공
-            <small>「앱·웹 외주 맡기기 전, 견적 손해 안 보는 7가지 체크리스트」</small>
-          </span>
-        </li>
-        <li>
-          <span class="check">✓</span>
-          <span>시안 확인 후 48시간 안에 확정하면 성탄·연말연시 특별가(~12/31) + 혜택
-            <small>3일 입문형 14.9만(선착순 5곳)·실속 49만·성장 79만 · 무상 수정 기간 2배(14일) 연장</small>
-          </span>
-        </li>
-      </ul>
-    </section>
+    <div class="hero-col">
+      <section class="hero">
+        <p class="eyebrow">홈페이지 제작, 돈 내기 전에 먼저 확인하세요</p>
+        <h1>돈 내기 전에,<br>내 가게 홈페이지부터<br><span class="point">보세요.</span></h1>
+        <p class="sub">
+          이름과 연락처만 남기면, 가게 이름이 들어간 홈페이지 첫 화면을 만들어
+          카톡이나 문자로 보내 드립니다. 비용은 0원입니다.
+        </p>
+        <p class="event-strip">
+          <b>연말 특별가 ~12/31</b>
+          <span><strong>3일 입문형 14.9만 원</strong>(정가 19만 원 · 선착순 5곳) · <strong>실속 49만 · 성장 79만 원</strong>도 같은 특별가</span>
+        </p>
+      </section>
 
-    <section class="card" aria-label="무료 선시안 신청">
+      <section class="benefits" aria-label="무료 미리보기 혜택">
+        <ul class="stack">
+          <li>
+            <span class="check">✓</span>
+            <span>눌러보는 홈페이지 1쪽
+              <small>말로 설명하는 대신, 사장님 가게 이름으로 만든 진짜 화면을 보내 드립니다.</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>색감 3가지 중에 고르세요
+              <small>깔끔한 파랑 · 고급스러운 검정 · 산뜻한 민트</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>견적 받을 때 꼭 물어볼 7가지 (6쪽 PDF)도 함께 드립니다.
+              <small>「홈페이지 외주 맡기기 전, 견적 손해 안 보는 7가지 체크리스트」</small>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card" aria-label="무료 미리보기 신청">
       <div id="formArea">
         <div class="progress-row">
           <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
           </div>
-          <div class="progress-label" id="progressLabel">1/4</div>
+          <div class="progress-label" id="progressLabel">1/2</div>
         </div>
 
         <div class="step active" id="step1">
-          <h2 class="question">어떤 앱이 필요하세요?</h2>
+          <h2 class="question">어떤 홈페이지가 필요하세요?</h2>
           <p class="question-sub">가장 가까운 것 하나만 골라 주세요.</p>
           <div class="options" id="options1"></div>
           <div class="actions">
@@ -813,62 +826,16 @@
         </div>
 
         <div class="step" id="step2">
-          <h2 class="question">가장 급한 고민은 무엇인가요?</h2>
-          <p class="question-sub">선시안에서 이 부분부터 보여드리겠습니다.</p>
-          <div class="options" id="options2"></div>
-          <div class="actions">
-            <button type="button" class="btn btn-ghost" id="back2">이전</button>
-            <button type="button" class="btn btn-primary" id="next2" disabled>다음</button>
-          </div>
-          <p class="micro">화면을 보고 마음에 들지 않으면 거기서 끝내셔도 됩니다.</p>
-        </div>
-
-        <div class="step" id="step3">
-          <h2 class="question">원하는 화면을 조금만 더 알려주세요</h2>
-          <p class="question-sub">
-            네 가지 모두 선택 입력입니다. 한 칸도 비워 두시고 바로 ‘다음’을
-            누르셔도 됩니다.
-          </p>
-          <div class="field">
-            <label for="bizInput">가게·서비스 이름 (브랜드명) <span class="opt">(선택)</span></label>
-            <input id="bizInput" type="text" maxlength="40" autocomplete="organization"
-              placeholder="예) ○○네일 / ○○인테리어 / 1인 세무">
-          </div>
-          <div class="field">
-            <label for="whoInput">누가, 어떤 상황에서 쓰나요? <span class="opt">(선택)</span></label>
-            <input id="whoInput" type="text" maxlength="60" autocomplete="off"
-              placeholder="예) 손님이 폰으로 바로 예약 / 직원이 현장에서 체크">
-          </div>
-          <div class="field">
-            <label for="screenInput">가장 먼저 눈앞에서 보고 싶은 첫 화면·핵심 기능 <span class="opt">(선택)</span></label>
-            <textarea id="screenInput" rows="2" maxlength="200"
-              placeholder="예) 첫 화면에 시술 메뉴표랑 날짜 고르는 달력이 바로 보였으면 좋겠어요"></textarea>
-          </div>
-          <div class="field">
-            <label for="refInput">참고하고 싶은 사이트·앱이나 분위기 <span class="opt">(선택)</span></label>
-            <input id="refInput" type="text" maxlength="60" autocomplete="off"
-              placeholder="예) 깔끔한 화이트톤 / ○○ 사이트처럼 단순한 느낌">
-          </div>
-          <div class="actions">
-            <button type="button" class="btn btn-ghost" id="back3">이전</button>
-            <button type="button" class="btn btn-primary" id="next3">다음</button>
-          </div>
-          <p class="micro">
-            모두 선택 입력입니다. 화면부터 보고 정하셔도 됩니다.
-          </p>
-        </div>
-
-        <div class="step" id="step4">
-          <h2 class="question">선시안 링크를 어디로 보내드릴까요?</h2>
-          <p class="question-sub">연락처 또는 이메일 중 하나만 남기셔도 됩니다.</p>
+          <h2 class="question">가게 이름과 연락처를 알려 주세요</h2>
+          <p class="question-sub">가게 이름이 들어간 홈페이지 첫 화면을 만들어 카톡이나 문자로 보내 드립니다.</p>
           <div class="summary" id="summary"></div>
           <div class="field">
-            <label for="nameInput">이름 또는 상호</label>
+            <label for="nameInput">가게 이름 (또는 성함)</label>
             <input id="nameInput" type="text" autocomplete="name" maxlength="40"
-              placeholder="예: 김사장 / 온기카페">
+              placeholder="예: 온기카페 / 김사장">
           </div>
           <div class="field">
-            <label for="contactInput">연락처 또는 이메일</label>
+            <label for="contactInput">연락처(카톡·문자) 또는 이메일</label>
             <input id="contactInput" type="text" autocomplete="tel" maxlength="80"
               inputmode="text" placeholder="예: 010-0000-0000 또는 name@email.com">
           </div>
@@ -876,13 +843,13 @@
             autocomplete="off" aria-hidden="true">
           <p class="error" id="errorText" role="alert"></p>
           <div class="actions">
-            <button type="button" class="btn btn-ghost" id="back4">이전</button>
+            <button type="button" class="btn btn-ghost" id="back2">이전</button>
             <button type="button" class="btn btn-primary" id="submitBtn">
-              무료 선시안 1화면 먼저 받아보기
+              무료 미리보기 신청하기
             </button>
           </div>
           <p class="micro">
-            상담 당일 평균 1시간 내 발송을 목표로 합니다. 비용은 0원입니다.
+            상담 당일 평균 1시간 내 보내 드립니다. 비용은 0원입니다.
           </p>
         </div>
       </div>
@@ -894,56 +861,32 @@
 
         <div class="kakao" id="kakaoBlock">
           <p class="kakao__lead">
-            💬 카카오톡 채널(<strong>빌더스튜디오랩</strong>)로
-            <em id="kakaoMsg">신청했어요</em> 톡 주시면 더 빨리 보내 드립니다
-            <span class="kakao__sub">(톡 주시지 않으면 남겨 주신 이메일로 발송)
-            </span>
+            아래 버튼을 누르면 카톡 대화창이 열립니다. (이메일로 받으셔도 됩니다.)
+            <span class="kakao__sub">카카오톡이 불편하시면 남겨 주신 이메일로 보내 드립니다.</span>
           </p>
           <a class="btn kakao__btn" id="kakaoChatBtn"
             href="https://pf.kakao.com/_NuxbDX/chat" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 4.2c-4.4 0-8 2.9-8 6.4 0 2.2 1.3 4.1 3.3 5.3-.2.7-.7 2-.8 2.3-.1.4.2.5.5.3.4-.2 2-1.3 2.4-1.6.8.2 1.7.3 2.6.3 4.4 0 8-2.9 8-6.4s-3.6-6.6-8-6.6Z" fill="currentColor"/></svg>
-            카카오톡 1:1 채팅으로 보내기
+            카카오톡으로 받기
           </a>
-          <div class="kakao__row">
-            <button type="button" class="btn kakao__copy" id="kakaoCopyBtn">톡 문구 복사</button>
-            <a class="kakao__home" href="https://pf.kakao.com/_NuxbDX" target="_blank" rel="noopener">채널 홈 보기</a>
-          </div>
         </div>
 
         <div class="thanks-block">
-          <h3 class="thanks-h3">선시안 이후, 이렇게 이어집니다</h3>
-          <p class="thanks-lead">세 단계면 끝납니다. 결제는 시안을 보고 마음에 드실 때만 하시면 됩니다.</p>
-          <ol class="flow">
-            <li><span class="num">1</span><span>맞춤 3테마 무료 선시안
-              <small>상담 당일 평균 1시간 내 · 깔끔 블루·프리미엄 다크·산뜻 민트</small>
-            </span></li>
-            <li><span class="num">2</span><span>1회 무료 수정 반영
-              <small>시안을 보시고 고치고 싶은 곳 한 번은 무료로 반영해 드립니다.</small>
-            </span></li>
-            <li><span class="num">3</span><span>48시간 내 확정 시 성탄·연말연시 특별가(~12/31) + 혜택
-              <small>3일 입문형 14.9만·실속 49만·성장 79만 · 무상 수정 기간 2배(14일) 연장</small>
-            </span></li>
-          </ol>
-        </div>
-
-        <div class="thanks-block">
-          <h3 class="thanks-h3">선시안 · 외주 의뢰 진행 순서</h3>
-          <p class="thanks-lead">결제까지 네 단계입니다. 지금은 1단계까지 끝났습니다.</p>
+          <h3 class="thanks-h3">신청 후 진행 순서</h3>
+          <p class="thanks-lead">세 단계면 끝납니다. 결제는 미리보기를 보고 마음에 드실 때만 하시면 됩니다.</p>
           <div class="summary" id="thanksSummary"></div>
-          <ol class="next-steps">
-            <li><span class="num">1</span><span>의뢰 접수 완료
-              <small>지금 이 화면입니다.</small>
+          <ol class="flow">
+            <li><span class="num">1</span><span>신청서 도착</span></li>
+            <li><span class="num">2</span><span>가게 이름 넣은 홈페이지 미리보기 도착
+              <small>상담 당일 평균 1시간 내 · 색감 3가지 포함 · 비용 0원</small>
             </span></li>
-            <li><span class="num">2</span><span>무료 선시안 1화면 도착
-              <small>상담 당일 평균 1시간 내 · 디자인 테마 3종 포함 · 비용 0원</small>
-            </span></li>
-            <li><span class="num">3</span><span>테마 선택 · 기능과 견적 조율
-              <small>시연 링크를 눌러보고, 화면·기능·일정을 함께 정리합니다.</small>
-            </span></li>
-            <li><span class="num">4</span><span>작업계획서 합의 후 결제
-              <small>포함·제외 범위와 일정을 문서로 확인한 다음 결제합니다.</small>
-            </span></li>
+            <li><span class="num">3</span><span>마음에 들면 카톡 상담 · 마음에 안 들면 끝</span></li>
           </ol>
+        </div>
+
+        <div class="thanks-block">
+          <h3 class="thanks-h3">더 알려주실 게 있으면</h3>
+          <p class="thanks-lead">카톡으로 편하게 남겨 주세요. 가게 분위기나 꼭 들어갔으면 하는 메뉴·예약 방식 등을 알려 주시면 미리보기에 반영해 드립니다.</p>
         </div>
 
         <div class="thanks-block">
@@ -957,22 +900,7 @@
         </div>
 
         <div class="thanks-block">
-          <h3 class="thanks-h3">선시안보다 먼저 외주로 진행하시려면</h3>
-          <p class="thanks-lead">
-            상품·가격을 확인하고 바로 의뢰하실 수 있습니다.
-          </p>
-          <p class="price-line">
-            <span><strong>3일 입문형 14.9만 원</strong>(정가 19만 원 · 연말 선착순 5곳)</span> ·
-            <span><strong>실속 스타트형 49만 원</strong>(성탄·연말연시 특별가 ~12/31)</span> ·
-            <span><strong>성장 패키지형 79만 원</strong></span> ·
-            <span><strong>대형·맞춤형 129만 원~</strong></span>
-          </p>
-          <a class="btn btn-primary" id="orderBtn" href="index.html?from=funnel#products">
-            외주 제작 바로 의뢰하기
-          </a>
-          <a class="btn btn-ghost" id="contactBtn" href="index.html?from=funnel#contact">
-            상담 폼에서 직접 문의하기
-          </a>
+          <a class="btn btn-ghost" id="orderBtn" href="index.html#products">가격표 보기</a>
         </div>
 
         <button type="button" class="btn btn-ghost" id="restartBtn">
@@ -994,7 +922,7 @@
       <div>
         <p class="modal__eyebrow">무료 PDF · 6쪽</p>
         <h2 id="checklistTitle">
-          앱·웹 외주 맡기기 전,<br>견적 손해 안 보는 7가지 실전 체크리스트
+          홈페이지 외주 맡기기 전,<br>견적 손해 안 보는 7가지 실전 체크리스트
         </h2>
       </div>
       <button type="button" class="modal__close" id="checklistClose"
@@ -1006,21 +934,21 @@
     </p>
     <ul class="modal__list">
       <li><span class="box"></span><span>견적서 항목이 ‘무엇을 얼마에’로 나뉘어 있는가
-        <small>기획·디자인·개발·QA·유지비가 각각 보이는가</small>
+        <small>기획·디자인·제작·점검·유지비가 각각 보이는가</small>
       </span></li>
-      <li><span class="box"></span><span>코드·저장소·도메인 소유자가 고객으로 적혀 있는가
+      <li><span class="box"></span><span>원본 파일·계정·홈페이지 주소 소유자가 사장님으로 적혀 있는가
         <small>업체 계정에 묶여 있지 않은가</small>
       </span></li>
       <li><span class="box"></span><span>수정 횟수·기간·기준이 숫자로 적혀 있는가
         <small>‘협의’가 아니라 ‘7일, 무제한, 단순 수정’처럼</small>
       </span></li>
-      <li><span class="box"></span><span>호스팅·도메인·API 비용의 주체와 금액이 명시됐는가
+      <li><span class="box"></span><span>서버비·홈페이지 주소·외부 서비스 사용료를 누가 내는지, 금액이 적혀 있는가
         <small>2년 치 합계를 계산해 봤는가</small>
       </span></li>
       <li><span class="box"></span><span>범위 변경·납기 지연 때 처리 규칙이 있는가
         <small>새 기능은 옵션 견적, 일정은 문서로</small>
       </span></li>
-      <li><span class="box"></span><span>결제 전에 실제 화면(시연)을 볼 수 있는가
+      <li><span class="box"></span><span>결제 전에 실제 미리보기 화면을 볼 수 있는가
         <small>말이 아니라 눌러 볼 수 있는 링크인가</small>
       </span></li>
       <li><span class="box"></span><span>납품 후 A/S 기간과 연락 창구가 정해져 있는가
@@ -1037,7 +965,7 @@
       파일로 저장
     </a>
     <p class="micro">
-      이 체크리스트, 저희가 대신 확인해 드립니다. 신청하신 선시안 링크는
+      이 체크리스트, 저희가 대신 확인해 드립니다. 신청하신 미리보기 주소는
       상담 당일 평균 1시간 내 보내드립니다.
     </p>
   </div>
@@ -1055,23 +983,15 @@
 
   var APP_TYPES = [
     "예약·주문",
-    "견적·상담",
-    "매장 안내",
+    "견적·상담 문의",
+    "가게 소개·오시는 길",
     "회원·쿠폰",
-    "업무 자동화",
+    "예약·문의 자동 정리",
     "아직 모르겠어요"
   ];
-  var PAINS = [
-    "전화·수기 관리가 힘들어요",
-    "견적이 적정한지 모르겠어요",
-    "화면이 어떻게 나올지 불안해요",
-    "만든 뒤 코드가 남을지 걱정돼요",
-    "서버비가 계속 나갈까 봐요",
-    "일단 화면부터 보고 싶어요"
-  ];
 
-  /* ── 3단계 4문항: 모두 선택 입력 ──
-     · 업종·가게 이름 / 누가·어떤 상황 / 첫 화면·핵심 기능 / 참고·분위기 */
+  /* ── 2단계: ① 어떤 홈페이지가 필요하세요? 1택 → ② 가게 이름·연락처 입력 후 신청 ──
+     pain(고민) 값은 예전 2단계 질문을 없애면서 빈 값으로 두고, 전송·집계 키는 그대로 유지합니다. */
   var state = { step: 1, appType: "", pain: "", busy: false };
 
   /* ── 방문·이탈 추적(assets/track.js) ─────────────────────────
@@ -1196,18 +1116,18 @@
   function showStep(n) {
     state.step = n;
     track("funnel_step", { step: n });
-    [1, 2, 3, 4].forEach(function (i) {
+    [1, 2].forEach(function (i) {
       document.getElementById("step" + i)
         .classList.toggle("active", i === n);
     });
-    fill.style.width = (n / 4 * 100) + "%";
-    label.textContent = n + "/4";
-    if (n === 4) { updateSummary(); }
+    fill.style.width = (n / 2 * 100) + "%";
+    label.textContent = n + "/2";
+    if (n === 2) { updateSummary(); }
     bringIntoView(document.getElementById("step" + n));
   }
 
   function updateSummary() {
-    fillSummary(summary, "선택하신 내용  ", state.appType + " / " + state.pain);
+    fillSummary(summary, "선택하신 내용  ", state.appType);
   }
 
   function isValidContact(value) {
@@ -1242,7 +1162,7 @@
        예) `[퍼널신청] 매장 안내 / 화면이 어떻게 나올지 불안해요 · 가게·서비스 이름: 동네 1인 네일샵 · 쓰는 사람·상황: 손님이 폰으로 바로 예약 · 첫 화면·핵심 기능: 첫 화면에 메뉴표와 달력 · 참고·분위기: 깔끔한 화이트톤`
        네 칸이 모두 비어 있으면 기존과 똑같이 `[퍼널신청] 업종 / 고민`만 남습니다. */
   function buildPayload(name, contact) {
-    var idea = "[퍼널신청] " + state.appType + " / " + state.pain;
+    var idea = "[퍼널신청] " + state.appType + (state.pain ? " / " + state.pain : "");
     detailLines().forEach(function (line) { idea += " · " + line; });
     if (UTM.content) { idea += " (소재 " + UTM.content + ")"; }
     return {
@@ -1282,7 +1202,7 @@
     var biz = bizInput ? clean(bizInput.value, BIZ_MAX) : "";
     var who = nameInput ? nameInput.value.trim() : "";
     var label = biz || who;
-    return label ? label + " 신청했어요" : "무료 선시안 신청했어요";
+    return label ? label + " 신청했어요" : "무료 미리보기 신청했어요";
   }
 
   function setKakaoMsg() {
@@ -1299,10 +1219,10 @@
     thanks.classList.add("active");
     var contact = contactInput.value.trim();
     document.getElementById("thanksText").textContent =
-      nameInput.value.trim() + "님, 선시안 링크를 상담 당일 평균 1시간 내 " +
+      nameInput.value.trim() + "님, 가게 이름이 들어간 홈페이지 첫 화면 미리보기를 상담 당일 평균 1시간 내 " +
       contact + " 쪽으로 보내드리겠습니다.";
     var ts = document.getElementById("thanksSummary");
-    fillSummary(ts, "신청 내용  ", state.appType + " / " + state.pain);
+    fillSummary(ts, "신청 내용  ", state.appType);
     setKakaoMsg();
     bringIntoView(thanks);
   }
@@ -1310,7 +1230,7 @@
   function fail() {
     state.busy = false;
     submitBtn.disabled = false;
-    submitBtn.textContent = "무료 선시안 1화면 먼저 받아보기";
+    submitBtn.textContent = "무료 미리보기 신청하기";
     showError(
       "접수 전송에 실패했습니다. 잠시 후 다시 시도해 주세요. 계속 안 되면",
       true
@@ -1353,7 +1273,7 @@
     var contact = contactInput.value.trim();
     errorText.classList.remove("show");
     if (!name) {
-      showError("이름 또는 상호를 입력해 주세요.");
+      showError("가게 이름을 입력해 주세요.");
       nameInput.focus();
       return;
     }
@@ -1371,7 +1291,6 @@
   }
 
   renderOptions("options1", APP_TYPES, "appType", "next1");
-  renderOptions("options2", PAINS, "pain", "next2");
 
   /* 1단계는 이미 열려 있으므로 진입으로 한 번 기록합니다. */
   track("funnel_step", { step: 1, entry: 1 });
@@ -1379,20 +1298,8 @@
   document.getElementById("next1").addEventListener("click", function () {
     if (state.appType) { showStep(2); }
   });
-  document.getElementById("next2").addEventListener("click", function () {
-    if (state.pain) { showStep(3); }
-  });
-  document.getElementById("next3").addEventListener("click", function () {
-    showStep(4);
-  });
   document.getElementById("back2").addEventListener("click", function () {
     showStep(1);
-  });
-  document.getElementById("back3").addEventListener("click", function () {
-    showStep(2);
-  });
-  document.getElementById("back4").addEventListener("click", function () {
-    showStep(3);
   });
   submitBtn.addEventListener("click", submit);
   contactInput.addEventListener("keydown", function (e) {
