@@ -63,9 +63,21 @@ function doGet(e) {
     statuses: {}, error: ''
   };
 
+  var requests = targets.map(function (t) { return buildRequest_(t.url); });
+  var responses = null;
+  try {
+    // 4개 주소를 병렬로 한 번에 가져옵니다(응답 순서는 요청 순서와 같음).
+    responses = UrlFetchApp.fetchAll(requests);
+  } catch (err) {
+    responses = null;
+  }
+
   for (var i = 0; i < targets.length; i++) {
     var t = targets[i];
-    var r = fetchOne_(t.url, t.max);
+    var r = null;
+    if (responses && responses[i]) r = readResponse_(responses[i], t.max);
+    // fetchAll이 통째로 실패했거나 해당 응답이 비었으면 하나씩 재시도합니다.
+    if (!r) r = fetchOne_(t.url, t.max);
     out.statuses[t.key] = r.status;
     if (r.text !== null) out[t.key] = r.text;
   }
@@ -82,25 +94,73 @@ function doGet(e) {
 }
 
 /* ── 주소 정리·차단 ─────────────────────────────────────────── */
+/* 참고: Apps Script V8 런타임에는 브라우저의 URL / URLSearchParams 가 없습니다.
+   그래서 http/https 주소를 아래 parseUrl_ 로 직접 풀어 씁니다. */
+
+function parseUrl_(raw) {
+  var s = String(raw || '').trim();
+  if (!s) return null;
+  if (/[\s\\<>"']/.test(s)) return null; // 공백·역슬래시·제어문자 우회 차단
+  var m = s.match(/^(https?):\/\/([^\/?#]+)([^?#]*)(\?[^#]*)?(#.*)?$/i);
+  if (!m) return null;
+  var scheme = m[1].toLowerCase();
+  var authority = m[2];
+  var at = authority.lastIndexOf('@');
+  if (at >= 0) authority = authority.slice(at + 1); // user:pass@ 는 버림
+  var path = m[3] || '/';
+  if (path.charAt(0) !== '/') path = '/' + path;
+  var query = m[4] || '';
+
+  var host = authority;
+  var port = '';
+  var isIpv6 = false;
+  if (authority.charAt(0) === '[') {
+    var close = authority.indexOf(']');
+    if (close < 0) return null;
+    host = authority.slice(1, close);
+    isIpv6 = true;
+    var rest = authority.slice(close + 1);
+    if (rest) {
+      if (rest.charAt(0) !== ':') return null;
+      port = rest.slice(1);
+    }
+  } else {
+    var ci = authority.lastIndexOf(':');
+    if (ci >= 0) {
+      host = authority.slice(0, ci);
+      port = authority.slice(ci + 1);
+    }
+  }
+  host = host.toLowerCase();
+  if (!host) return null;
+  if (port && !/^\d{1,5}$/.test(port)) return null;
+  if (!isIpv6 && !/^[a-z0-9.-]+$/.test(host)) return null; // 영문·숫자·점·하이픈 도메인만
+  return { scheme: scheme, host: host, port: port, path: path, query: query, isIpv6: isIpv6 };
+}
 
 function normalizeUrl_(raw) {
   var s = String(raw || '').trim();
   if (!s) return null;
-  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = 'https://' + s;
-  var u;
-  try { u = new URL(s); } catch (err) { return null; }
-  if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
-  if (!u.hostname) return null;
-  u.hash = '';
-  return u.href;
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return null; // http/https 외 스킴(javascript: 등)은 거부
+    s = 'https://' + s;
+  }
+  var u = parseUrl_(s);
+  if (!u) return null;
+  return u.scheme + '://' + (u.isIpv6 ? '[' + u.host + ']' : u.host) + (u.port ? ':' + u.port : '') + u.path + u.query;
+}
+
+function originOf_(u) {
+  return u.scheme + '://' + (u.isIpv6 ? '[' + u.host + ']' : u.host) + (u.port ? ':' + u.port : '');
 }
 
 function dirOf_(href) {
-  var u = new URL(href);
-  var dir = u.pathname || '/';
+  var u = parseUrl_(href);
+  if (!u) return '';
+  var dir = u.path || '/';
   if (dir.charAt(dir.length - 1) !== '/') dir = dir.replace(/[^/]*$/, '');
   if (!dir) dir = '/';
-  return u.origin + dir;
+  return originOf_(u) + dir;
 }
 
 function isPrivateIPv4_(host) {
@@ -119,9 +179,9 @@ function isPrivateIPv4_(host) {
 }
 
 function checkPublicUrl_(href) {
-  var u = new URL(href);
-  var host = String(u.hostname || '').toLowerCase().replace(/^\[|\]$/g, '');
-  if (!host) return '호스트 이름이 없습니다.';
+  var u = parseUrl_(href);
+  if (!u) return '주소를 읽지 못했습니다. http 또는 https 주소만 점검할 수 있습니다.';
+  var host = u.host;
   if (host === 'localhost' || host.slice(-10) === '.localhost' || host.slice(-6) === '.local' ||
       host.slice(-9) === '.internal' || host.slice(-10) === '.home.arpa') {
     return '내부 주소(localhost 등)는 점검할 수 없습니다.';
@@ -129,39 +189,51 @@ function checkPublicUrl_(href) {
   if (host === 'metadata.google.internal' || host === 'metadata' || host === 'instance-data') {
     return '내부 주소는 점검할 수 없습니다.';
   }
-  if (isPrivateIPv4_(host)) return '내부(사설) IP 주소는 점검할 수 없습니다.';
-  if (host.indexOf(':') >= 0) {
+  if (u.isIpv6) {
     if (host === '::1' || host === '::' || host.indexOf('fe80') === 0 ||
         host.indexOf('fc') === 0 || host.indexOf('fd') === 0 || host.indexOf('::ffff:') === 0) {
       return '내부(사설) IP 주소는 점검할 수 없습니다.';
     }
+  } else if (/^[0-9.]+$/.test(host) || /^0x/i.test(host)) {
+    // 숫자 IP 표기(예: 2130706433, 0x7f.0.0.1)는 허용하지 않습니다.
+    if (!/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.test(host) || isPrivateIPv4_(host)) {
+      return 'IP 주소로는 점검할 수 없습니다. 도메인 주소를 넣어 주세요.';
+    }
   }
-  if (/^\d+$/.test(host)) return 'IP 주소 표기는 허용하지 않습니다.';
   return '';
 }
 
 /* ── 가져오기 ───────────────────────────────────────────────── */
 
+function buildRequest_(url) {
+  return {
+    url: url,
+    method: 'get',
+    followRedirects: true,
+    muteHttpExceptions: true,
+    validateHttpsCertificates: true,
+    headers: {
+      'User-Agent': USER_AGENT,
+      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8,*/*;q=0.5',
+      'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.6'
+    }
+  };
+}
+
+function readResponse_(res, maxChars) {
+  var code = res.getResponseCode();
+  if (code < 200 || code >= 300) {
+    return { status: code, text: null };
+  }
+  var text = res.getContentText() || '';
+  if (text.length > maxChars) text = text.slice(0, maxChars);
+  return { status: code, text: text };
+}
+
 function fetchOne_(url, maxChars) {
   try {
-    var res = UrlFetchApp.fetch(url, {
-      method: 'get',
-      followRedirects: true,
-      muteHttpExceptions: true,
-      validateHttpsCertificates: true,
-      headers: {
-        'User-Agent': USER_AGENT,
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8,*/*;q=0.5',
-        'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.6'
-      }
-    });
-    var code = res.getResponseCode();
-    if (code < 200 || code >= 300) {
-      return { status: code, text: null };
-    }
-    var text = res.getContentText() || '';
-    if (text.length > maxChars) text = text.slice(0, maxChars);
-    return { status: code, text: text };
+    var res = UrlFetchApp.fetch(url, buildRequest_(url));
+    return readResponse_(res, maxChars);
   } catch (err) {
     return { status: 0, text: null, error: String(err) };
   }
