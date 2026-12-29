@@ -1,0 +1,26 @@
+{
+  "name": "AI 노출 무료 진단기",
+  "short_name": "AI 진단기",
+  "description": "홈페이지 주소 하나만 넣으면 AI가 우리 홈페이지를 읽을 수 있는지 6가지를 바로 알려 드리는 무료 진단기입니다. 무료 · 가입 없음 · 저장 없음.",
+  "lang": "ko",
+  "id": "./geo-check.html",
+  "start_url": "./geo-check.html",
+  "scope": "./geo-check.html",
+  "display": "standalone",
+  "background_color": "#f5f6ff",
+  "theme_color": "#4338ca",
+  "icons": [
+    {
+      "src": "./assets/geo-check-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/geo-check-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
