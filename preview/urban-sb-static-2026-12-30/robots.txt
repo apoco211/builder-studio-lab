@@ -1,0 +1,42 @@
+# =====================================================================
+# 어반에스비 안산점 (urban-sb.co.kr) — 미리보기(preview)용 robots.txt
+# ---------------------------------------------------------------------
+# 지금은 미리보기 단계입니다. 검색·AI 크롤러 모두에게 문을 닫습니다.
+# (index.html 에도 <meta name="robots" content="noindex, nofollow"> 가 걸려 있습니다.)
+#
+# [실주소 전환 시]
+#   1) index.html 의 미리보기용 noindex meta 1줄과 그 주석 블록을 삭제
+#   2) 이 파일을 robots.production.txt 내용으로 통째로 교체
+#      (아래 '실전용 규칙' 주석 블록과 같은 내용입니다)
+# =====================================================================
+User-agent: *
+Disallow: /
+
+# ---------------------------------------------------------------------
+# [실전용 · 전환 시 아래 주석을 풀어 이 파일을 교체] robots.production.txt
+# ---------------------------------------------------------------------
+# User-agent: *
+# Allow: /
+#
+# Sitemap: https://urban-sb.co.kr/sitemap.xml
+#
+# User-agent: GPTBot
+# Allow: /
+#
+# User-agent: OAI-SearchBot
+# Allow: /
+#
+# User-agent: ChatGPT-User
+# Allow: /
+#
+# User-agent: PerplexityBot
+# Allow: /
+#
+# User-agent: ClaudeBot
+# Allow: /
+#
+# User-agent: anthropic-ai
+# Allow: /
+#
+# User-agent: Google-Extended
+# Allow: /

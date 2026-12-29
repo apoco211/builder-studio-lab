@@ -1,0 +1,27 @@
+# 어반에스비 안산점 (urban-sb.co.kr) — 실전용 robots.txt
+# 실주소(urban-sb.co.kr) 전환 시 robots.txt 를 이 내용으로 교체하세요.
+User-agent: *
+Allow: /
+
+Sitemap: https://urban-sb.co.kr/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
