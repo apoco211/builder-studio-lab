@@ -1,16 +1,25 @@
-# 어반에스비 안산점 (`urban-sb.co.kr`) — 무료 이전용 정적 패키지 (2026-12-30)
+# 어반에스비 안산점 (`urban-sb.co.kr`) — 무료 이전용 정적 패키지 (2026-12-30 · 원본 외형 복원 v2)
 
 카페24 호스팅(`nayaoooo`, 만료 2027-01-17) 의존 없이 **Cloudflare Pages / GitHub Pages**에 그대로 올려 쓰는 순수 정적 HTML 패키지입니다.
 미리보기 단계에서는 `<meta name="robots" content="noindex, nofollow">`와 `robots.txt`의 `Disallow: /`로 검색·AI 크롤러를 모두 막아 두었습니다.
 
-> **금액 비공개 원칙**: 이 패키지의 본문·FAQ·`llms.txt`·`JSON-LD`·메타·주석 어디에도 금액 숫자를 적지 않습니다. 비용과 입주 조건은 **유선(031-364-8188)·방문 상담**으로 안내합니다.
+> **외형 원칙**: 2026-12-24 라이브 홈페이지 캡처를 기준으로 **원본 외형(검은 헤더 · USB 로고 · 영어 메뉴 7개 · 사무실 사진 캐러셀 · 라이트그레이 텍스처 섹션 · 다크 Office view 섹션 · 패럴랙스 배너 · #1d1d1d 푸터)** 을 그대로 복원했습니다. 이후 문구·디자인 수정은 대표님 쪽에서 이어서 하시면 됩니다.
+>
+> **금액 비공개 원칙**: 이 패키지의 본문·FAQ·`llms.txt`·`JSON-LD`·메타·주석 어디에도 금액 숫자를 적지 않습니다. 비용과 입주 조건은 **유선(031-364-8188)·방문 상담**으로 안내합니다. (원본 캡처 왼쪽 썸네일의 유리문 사진에 있던 금액 표기 사진은 사용하지 않았습니다.)
 
 ## 파일 구성
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 홈페이지 1장 (첫 화면 · 공간 안내 · 제공 서비스 · 입주 절차 · FAQ 1~4 · 공식 채널 · 오시는 길) + 모노톤 빠른 상담 위젯 마크업 + JSON-LD 2종 |
-| `assets/styles.css` | 사이트 스타일 (모노톤 · Pretendard · 반응형) |
+| `index.html` | 홈페이지 1장 — 원본 섹션 흐름 그대로: 헤더(`#top`) → 사진 슬라이더(`#home`) → USB 소개(`#usb`) → Office view(`#office-view`) → 패럴랙스 배너 → Service(`#service`) → Use Guide(`#use-guide`) → Customer FAQ 1~4(`#customer`) → 공식 채널(`#links`) → 위치·연락처(`#location`) → 푸터 + LOGIN 안내 모달 + 빠른 상담 위젯 + JSON-LD 2종 |
+| `assets/styles.css` | 원본 테마(SimpleKey) 외형 복원 스타일 (Nexa Free Bold/Light + Pretendard · 텍스처 배경 · 반응형) |
+| `assets/usb-page.js` | 페이지 스크립트 — 사진 슬라이더(화살표·썸네일 클릭·키보드·터치·자동 넘김) · 스크롤 헤더 축소 · 모바일 메뉴 · Office view 사진 분류 · LOGIN 안내 모달 |
+| `assets/fonts/` | 원본 테마의 `Nexa_Free_Bold-webfont.woff` · `Nexa_Free_Light-webfont.woff` |
+| `assets/img/logo.png` | 원본 흰색 USB 로고(170×58) — `wp-content/uploads/2016/01/logo_170_58_w.png` |
+| `assets/img/gray_jean.png` · `debut_dark.png` · `diamond_upholstery.png` | 원본 테마 텍스처(라이트그레이·다크·USE GUIDE 배경) |
+| `assets/img/slide-1~5.jpg` | 메인 사무실 사진 5장 (원본 슬라이더 사진) — 금액 표기가 있던 유리문 사진은 제외 |
+| `assets/img/office-1~5.jpg` | Office view 사진 그리드용 사무실 사진 5장 |
+| `assets/img/parallax-ansan.jpg` | 패럴랙스 배너 배경 |
 | `assets/usb-consult.css` | 모노톤 상담 위젯 스타일 (라이브 드롭인 CSS 이식) |
 | `assets/usb-consult.js` | 상담 위젯 스크립트 (기존 웹훅 호환 + 양쪽 동시 알림 슬롯 + `ref_source`·`ref_code` payload) |
 | `assets/usb-ref.js` | 유입 구분: `?ref=bsl` 30일 쿠키(`usb_ref`) 저장·조회, 유입 전용 코드 매핑 |
@@ -20,6 +29,7 @@
 | `robots.txt` | **미리보기용** `Disallow: /` + 실전용 규칙 주석 블록 |
 | `robots.production.txt` | **실전용** robots.txt (AI 봇 6종 명시 허용 + Sitemap) — 실주소 전환 시 교체 |
 | `sitemap.xml` | 실주소 `https://urban-sb.co.kr/` 기준 |
+| `README.md` | 이 문서 |
 
 ## 로컬 미리보기
 
@@ -89,8 +99,8 @@ python3 -m http.server 8000
 
 ## AEO·GEO 구성
 
-- **시맨틱 HTML**: `header` · `nav` · `main` · `section` · `article` · `footer`, `h1` 1개, 섹션별 `aria-labelledby`.
-- **내부 링크**: 헤더·본문 CTA·푸터에서 `#spaces` `#services` `#guide` `#faq` `#links` `#location`으로 이동.
+- **시맨틱 HTML**: `header` · `nav` · `main` · `section` · `article` · `footer`, `h1` 1개(`#site-logo`), 섹션별 `aria-labelledby`.
+- **내부 링크**: 헤더 메뉴 7개(`#top` `#usb` `#office-view` `#service` `#use-guide` `#customer` + LOGIN 안내 모달) · 본문 CTA · 푸터 `#links` `#location`.
 - **canonical**: `https://urban-sb.co.kr/`
 - **JSON-LD 2종**
   - `LocalBusiness`: 상호·주소·전화·이용시간·`serviceType`·`hasOfferCatalog`(서비스 8종, 가격 필드 없음)·`sameAs`(공식 블로그)
@@ -99,17 +109,19 @@ python3 -m http.server 8000
 - **`robots.txt`**: 미리보기 `Disallow: /` ↔ 실전용(`robots.production.txt`) AI 봇 6종 명시 허용
 - **`sitemap.xml`**: 실주소 기준
 
-### `geo-check` 6항목 결과 (builder-studio-lab `geo-check.html` 엔진, 2026-12-30)
+### `geo-check` 6항목 결과 (builder-studio-lab `geo-check.html` 엔진, 2026-12-30 v2)
 
 | 항목 | 미리보기 상태 | 실전 모드 가정 (`noindex` 제거 + `robots.production.txt`) |
 |---|---|---|
-| ① AI가 읽을 본문 | ✅ (3,608자 · 문단 106개) | ✅ (동일) |
-| ② 상호·업종·위치 | ✅ (어반에스비 안산점 · LocalBusiness · 경기도 안산시 상록구 양지편로 38 보은타운 6층) | ✅ (동일) |
-| ③ 대표 가격/서비스 | ✅ (서비스 8개) | ✅ (동일) |
-| ④ 자주 묻는 질문(FAQ) | ✅ (FAQPage 4쌍 + 본문 질문 4개) | ✅ (동일) |
-| ⑤ AI 안내서(`llms.txt`) | ✅ (1,882자 · 섹션 7개) | ✅ (동일) |
+| ① AI가 읽을 본문 | ✅ | ✅ |
+| ② 상호·업종·위치 | ✅ (어반에스비 안산점 · LocalBusiness · 경기도 안산시 상록구 양지편로 38 보은타운 6층) | ✅ |
+| ③ 대표 가격/서비스 | ✅ (서비스 8개) | ✅ |
+| ④ 자주 묻는 질문(FAQ) | ✅ (FAQPage 4쌍 + 본문 질문 4개) | ✅ |
+| ⑤ AI 안내서(`llms.txt`) | ✅ | ✅ |
 | ⑥ AI 검색 봇 허용(`robots.txt`) | ❌ (미리보기 `Disallow: /`로 6종 차단) | ✅ (AI 봇 6종 직접 허용) |
 | **합계** | **5 / 6** (의도된 미리보기 차단) | **6 / 6** |
+
+> 실측 수치는 검증 리포트 `work/urban-sb-v2-verify/geo_check_report.json` 참고.
 
 ## FAQ 1~4 출처
 
@@ -119,6 +131,13 @@ python3 -m http.server 8000
 2. 어떤 서비스가 제공되나요?
 3. 사무실 위치가 어딘가요?
 4. 쇼핑몰 업체만 입주할 수 있나요?
+
+## 원본 자산 출처 (2026-12-30)
+
+- 사무실 PC 백업 `C:\Users\pc\Documents\어반에스비_백업\nayaoooo-2026-12-14.tar.gz` 안의
+  `www/wp/wp-content/themes/simplekey/` (테마 CSS·Nexa 폰트·텍스처 이미지) 와
+  `www/wp/wp-content/uploads/` (로고·슬라이더 사진·사무실 사진) 를 읽기 전용으로 추출해 사용했습니다.
+- 슬라이더 사진 6장 중 유리문 사진(`그림6-1.png`)은 유리문에 금액 표기가 찍혀 있어 **슬라이더에서 제외**했습니다. (금액 비공개 원칙)
 
 ## 주의 사항
 

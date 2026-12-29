@@ -16,7 +16,7 @@
   var MAX_AGE_DAYS = 30;
   var MAX_AGE_SEC = MAX_AGE_DAYS * 24 * 60 * 60;
   var REF_CODES = {
-    bsl: 'USB-BSL' // 빌더스튜디오랩 경유 유입 전용 코드
+    bsl: 'USB-BSL' // ?ref=bsl 경유 유입 전용 코드
   };
 
   function normalize(value) {
