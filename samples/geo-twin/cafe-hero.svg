@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="햇살 드는 창가 테이블 위의 라떼 한 잔과 크루아상">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9e7c9"/>
+      <stop offset="1" stop-color="#e9c797"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98d55"/>
+      <stop offset="1" stop-color="#a86a36"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <g>
+    <rect x="470" y="40" width="280" height="250" rx="18" fill="#fff7e8"/>
+    <rect x="470" y="40" width="280" height="250" rx="18" fill="none" stroke="#8a5a2e" stroke-width="12"/>
+    <line x1="610" y1="40" x2="610" y2="290" stroke="#8a5a2e" stroke-width="10"/>
+    <line x1="470" y1="165" x2="750" y2="165" stroke="#8a5a2e" stroke-width="10"/>
+    <circle cx="680" cy="98" r="34" fill="#ffd98a"/>
+  </g>
+  <rect x="0" y="320" width="800" height="100" fill="url(#table)"/>
+  <ellipse cx="270" cy="326" rx="150" ry="24" fill="#f3e2c8"/>
+  <ellipse cx="270" cy="322" rx="120" ry="16" fill="#ffe9c9"/>
+  <path d="M170 210 h200 a20 20 0 0 1 20 20 v40 a70 70 0 0 1 -70 70 h-100 a70 70 0 0 1 -70 -70 v-40 a20 20 0 0 1 20 -20 z" fill="#fffaf2" stroke="#d9b98f" stroke-width="6"/>
+  <path d="M388 232 a44 44 0 0 1 0 86" fill="none" stroke="#d9b98f" stroke-width="16" stroke-linecap="round"/>
+  <ellipse cx="270" cy="222" rx="92" ry="20" fill="#b97a45"/>
+  <ellipse cx="270" cy="220" rx="70" ry="14" fill="#e7c39a"/>
+  <path d="M270 208 c-18 -14 14 -24 0 -42 c-12 -15 12 -22 4 -36" fill="none" stroke="#fff7ea" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+  <path d="M306 204 c-10 -10 8 -18 0 -30" fill="none" stroke="#fff7ea" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="590" cy="350" rx="95" ry="18" fill="#f3e2c8"/>
+  <path d="M520 346 c10 -42 130 -42 140 0 c-12 12 -26 -2 -36 -8 c-10 10 -24 12 -34 0 c-10 8 -24 12 -34 4 c-12 8 -24 10 -36 4 z" fill="#d99a52" stroke="#b97a35" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="88" y="250" width="54" height="72" rx="10" fill="#b5643c"/>
+  <path d="M115 250 c-30 -30 -8 -66 0 -76 c8 10 30 46 0 76 z" fill="#5f8a4e"/>
+  <path d="M115 250 c-34 -12 -40 -44 -40 -44 c20 4 42 22 40 44 z" fill="#79a360"/>
+  <path d="M115 250 c34 -12 40 -44 40 -44 c-20 4 -42 22 -40 44 z" fill="#4f7a42"/>
+</svg>

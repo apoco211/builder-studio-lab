@@ -1,0 +1,220 @@
+/* 모퉁이 커피 — 쌍둥이 Before/After 샘플이 함께 쓰는 디자인 파일
+   (Before는 자바스크립트로, After는 HTML 본문으로 같은 화면을 그립니다.) */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fbf6ee;
+  color: #2b2118;
+  font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 18px 12px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #3a2a1b;
+}
+.logo__dot svg { display: block; }
+.logo__dot {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #9a5b2e;
+  color: #fff8ee;
+  font-size: 15px;
+  font-weight: 800;
+}
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+.site-nav a {
+  color: #7a5a3a;
+  text-decoration: none;
+  font-weight: 600;
+}
+.cafe {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 18px 36px;
+}
+.hero {
+  text-align: center;
+  padding: 10px 0 4px;
+}
+.hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 420;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(120, 80, 40, 0.16);
+  background: #f1dcb8;
+}
+.hero h1 {
+  margin: 18px 0 6px;
+  font-size: clamp(26px, 7.2vw, 40px);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #2b1c0e;
+}
+.hero__sub {
+  margin: 0 auto;
+  max-width: 480px;
+  font-size: 15.5px;
+  color: #6b5a48;
+}
+.hero__meta {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #f1e2cd;
+  color: #7a4a22;
+  font-size: 13px;
+  font-weight: 700;
+}
+.block {
+  margin-top: 30px;
+}
+.block h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  color: #3a2a1b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.block h2::before {
+  content: "";
+  width: 6px;
+  height: 20px;
+  border-radius: 4px;
+  background: #c98d55;
+}
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #fffdf9;
+  border: 1px solid #eadfce;
+  border-radius: 14px;
+}
+.menu strong {
+  display: block;
+  font-size: 16px;
+  color: #2b1c0e;
+}
+.menu span {
+  display: block;
+  font-size: 13px;
+  color: #7a6a58;
+}
+.menu em {
+  flex: none;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 15.5px;
+  color: #7a4a22;
+  white-space: nowrap;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.card {
+  background: #fffdf9;
+  border: 1px solid #eadfce;
+  border-radius: 14px;
+  padding: 14px 15px;
+}
+.card b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15.5px;
+  color: #2b1c0e;
+}
+.card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #6b5a48;
+}
+.faq-item {
+  background: #fffdf9;
+  border: 1px solid #eadfce;
+  border-radius: 14px;
+  padding: 14px 15px;
+  margin-bottom: 8px;
+}
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  color: #2b1c0e;
+}
+.faq-item h3::before {
+  content: "Q. ";
+  color: #9a5b2e;
+}
+.faq-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #5b4b3a;
+  line-height: 1.65;
+}
+.visit {
+  background: #f6ecdd;
+  border-radius: 16px;
+  padding: 16px 17px;
+  font-size: 14.5px;
+  color: #4a3a2a;
+}
+.visit p {
+  margin: 5px 0;
+}
+.visit strong {
+  display: inline-block;
+  min-width: 84px;
+  color: #7a4a22;
+  font-size: 13px;
+}
+.site-foot {
+  text-align: center;
+  padding: 24px 16px 32px;
+  color: #8a7a68;
+  font-size: 12.5px;
+}
+@media (min-width: 600px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
