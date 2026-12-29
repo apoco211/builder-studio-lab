@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<link rel="stylesheet" href="twin.css">
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Before(미적용) 예시 — 화면은 사람 눈에 After와 똑같이 예쁘게 보이지만,
+   가게 정보는 전부 이 자바스크립트 안에만 있어서 HTML 소스에는 글자로 남지 않습니다.
+   (이미지·SVG·JS 렌더링 · 빈 메타 · JSON-LD 0개 · llms.txt 없음 · AI 봇 차단) */
+(function () {
+  var PAGE = "<header class=\"site-head\">\n  <div class=\"logo\"><span class=\"logo__dot\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z\"/><path d=\"M16 11h2a2.5 2.5 0 0 1 0 5h-2\"/><path d=\"M8 3c0 1.5-1 1.5-1 3M12 3c0 1.5-1 1.5-1 3\"/></svg></span><span>모퉁이 커피</span></div>\n  <nav class=\"site-nav\" aria-label=\"메뉴\">\n    <a href=\"#menu\">메뉴</a>\n    <a href=\"#story\">이야기</a>\n    <a href=\"#faq\">자주 묻는 질문</a>\n    <a href=\"#visit\">오시는 길</a>\n  </nav>\n</header>\n<main class=\"cafe\">\n  <section class=\"hero\">\n    <img class=\"hero__img\" src=\"cafe-hero.svg\" alt=\"햇살 드는 창가 테이블 위의 라떼 한 잔과 크루아상\" width=\"800\" height=\"420\">\n    <h1>연남동 골목 끝, 모퉁이 커피</h1>\n    <p class=\"hero__sub\">천천히 내려 마시는 한 잔과, 매일 아침 구운 크루아상.</p>\n    <p class=\"hero__meta\">매일 09:00–21:00 · 서울 마포구 연남동 123-4</p>\n  </section>\n  <section class=\"block\" id=\"menu\">\n    <h2>오늘의 메뉴</h2>\n    <ul class=\"menu\">\n      <li><div><strong>아메리카노</strong><span>산미가 적고 고소한 하우스 원두</span></div><em>4,500원</em></li>\n      <li><div><strong>카페라떼</strong><span>부드러운 우유 거품을 올린 기본 라떼</span></div><em>5,000원</em></li>\n      <li><div><strong>바닐라라떼</strong><span>직접 만든 바닐라 시럽을 넣어 달지 않게</span></div><em>5,500원</em></li>\n      <li><div><strong>수제 딸기라떼</strong><span>제철 딸기로 매일 아침 만드는 한정 음료</span></div><em>6,000원</em></li>\n      <li><div><strong>버터 크루아상</strong><span>겉은 바삭하고 속은 결이 살아 있는</span></div><em>4,000원</em></li>\n    </ul>\n  </section>\n  <section class=\"block\" id=\"story\">\n    <h2>이런 점이 좋아요</h2>\n    <div class=\"cards\">\n      <div class=\"card\"><b>직접 볶는 하우스 원두</b><p>매주 화요일과 금요일에 작은 로스터로 10kg씩만 볶아요.</p></div>\n      <div class=\"card\"><b>반려동물과 함께하는 창가 자리</b><p>마당이 보이는 창가 자리는 반려동물과 함께 앉을 수 있어요.</p></div>\n      <div class=\"card\"><b>원두 포장 판매</b><p>매장에서 마시는 그 원두를 200g 12,000원에 담아 드려요.</p></div>\n    </div>\n  </section>\n  <section class=\"block\" id=\"faq\">\n    <h2>자주 묻는 질문</h2>\n    <div class=\"faq-item\"><h3>주차가 되나요?</h3><p>가게 앞 주차는 없어요. 연남동 공영주차장을 이용해 주시면 도보 3분 거리입니다.</p></div>\n    <div class=\"faq-item\"><h3>단체 예약이 되나요?</h3><p>6명 이상은 하루 전에 미리 말씀해 주시면 창가 긴 테이블을 잡아 둬요.</p></div>\n    <div class=\"faq-item\"><h3>원두를 집에서도 마실 수 있나요?</h3><p>네, 직접 볶은 원두를 200g 12,000원에 포장 판매해요. 분쇄 여부는 주문하실 때 말씀해 주세요.</p></div>\n    <div class=\"faq-item\"><h3>반려동물과 함께 가도 되나요?</h3><p>네, 마당이 있는 창가 자리는 반려동물과 함께 앉으실 수 있어요. 목줄은 꼭 부탁드려요.</p></div>\n  </section>\n  <section class=\"block\" id=\"visit\">\n    <h2>오시는 길</h2>\n    <div class=\"visit\">\n      <p><strong>주소</strong> 서울 마포구 연남동 123-4</p>\n      <p><strong>영업시간</strong> 매일 09:00–21:00</p>\n      <p><strong>찾아오시는 길</strong> 2호선 홍대입구역 3번 출구에서 도보 5분</p>\n    </div>\n  </section>\n</main>\n<footer class=\"site-foot\">© 2026 모퉁이 커피 · 서울 마포구 연남동 123-4 · 매일 09:00–21:00</footer>";
+  document.getElementById('app').innerHTML = PAGE;
+})();
+</script>
+</body>
+</html>
