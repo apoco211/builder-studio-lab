@@ -219,32 +219,6 @@
     font-weight: 700;
     color: var(--bad);
   }
-  .examples {
-    margin-top: 2px;
-  }
-  .examples__label {
-    display: block;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .examples__row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chipbtn {
-    font-family: inherit;
-    cursor: pointer;
-    border: 1.5px solid #cfd8e9;
-    background: #fff;
-    color: #334155;
-    font-size: 13px;
-    font-weight: 800;
-    padding: 9px 13px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .chipbtn--before { border-color: #f2aca5; color: #a12a20; background: #fff6f4; }
-  .chipbtn--after { border-color: #8fdcb0; color: #08653a; background: #f1fbf5; }
-  .chipbtn:disabled { opacity: .55; cursor: default; }
   .field__hint {
     margin: 10px 0 0;
     font-size: 12.5px;
@@ -612,14 +586,6 @@
         <button type="submit" class="btn btn--go" id="startBtn">진단하기</button>
       </div>
       <p class="field__error" id="urlError" role="alert"></p>
-      <div class="examples">
-        <span class="examples__label">예시로 바로 보기</span>
-        <div class="examples__row">
-          <button type="button" class="chipbtn chipbtn--before" id="exBefore" data-example="before">Before (미적용)</button>
-          <button type="button" class="chipbtn chipbtn--after" id="exAfter" data-example="after">After (적용)</button>
-          <button type="button" class="chipbtn" id="exBsl" data-example="bsl">빌더스튜디오랩</button>
-        </div>
-      </div>
       <p class="field__hint">무료 · 가입 없음 · 입력한 주소는 어디에도 저장하지 않아요</p>
     </form>
   </section>
@@ -2070,9 +2036,6 @@
     running = on;
     $('startBtn').disabled = on;
     $('startBtn').textContent = on ? '진단 중…' : '진단하기';
-    $('exBefore').disabled = on;
-    $('exAfter').disabled = on;
-    $('exBsl').disabled = on;
     $('pasteBtn').disabled = on;
   }
 
@@ -2161,13 +2124,6 @@
   }
 
   /* ── 이벤트 연결 ──────────────────────────────────────────── */
-  function exampleUrl(kind) {
-    var base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
-    if (kind === 'before') return base + 'samples/geo-twin/before.html';
-    if (kind === 'after') return base + 'samples/geo-twin/after.html';
-    return CONFIG.BSL_URL;
-  }
-
   function init() {
     var params = new URLSearchParams(location.search);
     if (params.get('url')) {
@@ -2178,9 +2134,6 @@
       e.preventDefault();
       runCheck($('urlInput').value);
     });
-    $('exBefore').addEventListener('click', function () { runCheck(exampleUrl('before')); });
-    $('exAfter').addEventListener('click', function () { runCheck(exampleUrl('after')); });
-    $('exBsl').addEventListener('click', function () { runCheck(CONFIG.BSL_URL); });
     $('pasteBtn').addEventListener('click', runPasteCheck);
     $('retryBtn').addEventListener('click', function () {
       clearResult();
