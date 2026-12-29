@@ -509,6 +509,63 @@
     color: var(--ink);
   }
   .paste__error { min-height: 18px; margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--bad); }
+  .paste__guide {
+    margin: 0 0 12px;
+    padding: 11px 13px;
+    background: #f2f7ff;
+    border: 1px solid #cfdef5;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #334155;
+  }
+  .paste__guide b { display: block; margin-bottom: 3px; font-size: 13px; font-weight: 900; color: #1d4ed8; }
+  .paste__guide p { margin: 0; }
+  .paste__guide small { color: var(--muted); font-weight: 600; }
+  .paste__guide kbd {
+    display: inline-block;
+    padding: 0 5px;
+    border: 1px solid #bccde6;
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: #fff;
+    font: 700 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #1e3a8a;
+  }
+
+  .blocked {
+    margin: 14px 0 0;
+    padding: 13px 15px;
+    background: #fff7ed;
+    border: 1.5px solid #fdba74;
+    border-radius: 16px;
+  }
+  .blocked__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #c2410c;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .blocked__text { margin: 9px 0 0; font-size: 13.5px; line-height: 1.6; font-weight: 700; color: #7c2d12; }
+  .blocked__sub { margin: 3px 0 0; font-size: 13px; line-height: 1.6; color: #9a3412; }
+
+  .result__note {
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    background: #eef6ff;
+    border: 1px solid #c7defa;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 600;
+    color: #1e3a5f;
+  }
 
   .site-foot {
     padding: 6px 16px 36px;
@@ -572,6 +629,12 @@
     <span id="statusTitle">가져오는 중…</span>
   </div>
 
+  <div class="blocked" id="blockedBox" hidden role="alert">
+    <span class="blocked__badge">🚧 AI 봇 접근 차단 의심</span>
+    <p class="blocked__text" id="blockedText"></p>
+    <p class="blocked__sub" id="blockedSub"></p>
+  </div>
+
   <section class="result" id="resultBox" hidden aria-label="진단 결과">
     <div class="verdict" id="verdict">
       <p class="verdict__kicker">진단 결과</p>
@@ -579,6 +642,8 @@
       <p class="verdict__line" id="verdictLine"></p>
       <p class="verdict__url" id="verdictUrl"></p>
     </div>
+
+    <p class="result__note" id="resultNote" hidden>💡 이 결과는 방화벽만 열렸을 때의 속 구조 점검입니다. 실제로 방화벽을 뚫고 인용하는지는 ChatGPT·Perplexity에 상호를 1번 검색해 확인해 보세요.</p>
 
     <ul class="lights" id="lights" aria-label="6가지 신호등"></ul>
 
@@ -624,6 +689,11 @@
     <summary>주소로 안 열려요? 화면 소스 직접 붙여넣기</summary>
     <div class="paste__body">
       <p class="paste__lead" id="pasteLead">외부 접근을 막는 사이트는 화면 소스를 직접 붙여넣으면 똑같이 진단할 수 있어요.</p>
+      <div class="paste__guide" aria-label="소스 복사하는 법">
+        <b>소스 복사하는 법 (10초면 돼요)</b>
+        <p>💻 <strong>PC (크롬·엣지)</strong> 사이트 열기 → <kbd>Ctrl</kbd> + <kbd>U</kbd> (맥 <kbd>⌘</kbd> + <kbd>Option</kbd> + <kbd>U</kbd>) → <kbd>Ctrl</kbd> + <kbd>A</kbd> (전체 선택) → <kbd>Ctrl</kbd> + <kbd>C</kbd> (복사) → 아래 ①번 칸에 붙여넣기</p>
+        <p>📱 <strong>스마트폰</strong> 주소 맨 앞에 <kbd>view-source:</kbd> 를 붙여 열기 → 길게 눌러 전체 선택·복사 <small>(큰 사이트는 PC 추천)</small></p>
+      </div>
       <ol class="paste__how">
         <li>진단할 페이지에서 오른쪽 버튼 → <strong>페이지 소스 보기</strong> (휴대폰은 주소 앞에 <strong>view-source:</strong>를 붙이기)</li>
         <li>전체 선택 → 복사 → 아래 ①번 칸에 붙여넣기</li>
@@ -666,7 +736,8 @@
      - PROXIES: 직접 조회가 막힌 외부 사이트를 위해 무료 우회로를 동시에 시도합니다.
      ====================================================================== */
   var CONFIG = {
-    APPS_SCRIPT_ENDPOINT: '',
+    // 2026-12-29 1회 배포한 geo-check.gs 웹 앱 (실행: 나 / 액세스: 모든 사용자)
+    APPS_SCRIPT_ENDPOINT: 'https://script.google.com/macros/s/AKfycbzhpegDCqkMy6DYTWqAs1NVhyjRyh5sQf01HFjPvRfs7WkPXTaK3yQ1NSrYqZsgZkE2/exec',
     BSL_URL: 'https://apoco211.github.io/builder-studio-lab/',
     DIRECT_TIMEOUT: 6000,
     PROXY_TIMEOUT: 8000,
@@ -1555,11 +1626,48 @@
       fetch(endpoint + join + 'url=' + encodeURIComponent(targetUrl), opts).then(function (res) {
         if (!res.ok) { finish(null); return; }
         return res.json().then(function (data) {
-          if (!data || data.ok === false) { finish(data && data.busy ? data : null); return; }
-          finish(data);
+          // ok:false 여도 그대로 돌려줍니다 — 상태 코드(403 등)를 보고 방화벽 차단인지 판단해야 하기 때문이에요.
+          finish(data || null);
         });
       }).catch(function () { finish(null); });
     });
+  }
+
+  /* ── 방화벽·차단 페이지 감지 ─────────────────────────────── */
+  // geo-check.gs(진단 서버)가 페이지를 받았을 때 돌아온 상태 코드/HTML을 보고
+  // "AI 봇 접근 차단 의심"인지 판단합니다. CORS로 브라우저가 못 받은 것과는 구분합니다.
+  var BLOCK_STATUSES = { 401: 1, 403: 1, 406: 1, 429: 1, 503: 1 };
+  var BLOCK_MARKERS = [
+    'just a moment...', 'checking your browser', 'cf-browser-verification', 'challenge-platform',
+    'cf-chl', '__cf_chl', 'attention required! | cloudflare', 'error 1020', 'error 1015',
+    'request unsuccessful. incapsula', 'incapsula incident', '_incapsula_resource',
+    'sucuri website firewall', 'captcha-delivery.com', 'px-captcha', 'please verify you are a human',
+    'verify you are human', 'our systems have detected unusual traffic',
+    'access denied', 'request blocked', 'too many requests', '403 forbidden',
+    'bot verification', 'are you a robot', '자동화된 요청', '비정상적인 접근'
+  ];
+
+  function looksBlockedHtml(html) {
+    if (typeof html !== 'string' || html.length < 20) return false;
+    var titleM = html.match(/<title[^>]*>([\s\S]{0,200}?)<\/title>/i);
+    var title = titleM ? titleM[1].toLowerCase() : '';
+    // 큰 정상 페이지 본문에 우연히 'access denied' 같은 단어가 있어도 오탐하지 않도록,
+    // 짧은 페이지는 전체를, 큰 페이지는 앞부분(head)과 제목만 봅니다.
+    var scope = (html.length <= 8000 ? html : html.slice(0, 4000)).toLowerCase();
+    for (var i = 0; i < BLOCK_MARKERS.length; i++) {
+      if (scope.indexOf(BLOCK_MARKERS[i]) >= 0 || title.indexOf(BLOCK_MARKERS[i]) >= 0) return true;
+    }
+    return false;
+  }
+
+  function endpointBlockInfo(data, homeCode, html) {
+    if (homeCode && BLOCK_STATUSES[homeCode]) {
+      return { status: homeCode, why: 'HTTP ' + homeCode };
+    }
+    if (homeCode >= 200 && homeCode < 300 && looksBlockedHtml(html)) {
+      return { status: homeCode, why: '방화벽 확인 페이지' };
+    }
+    return null;
   }
 
   function pickEndpoint(text, code, forceExists) {
@@ -1597,6 +1705,14 @@
         if (!data) { log('백엔드 응답 없음 → 브라우저에서 직접 가져와요'); return browserFetch().then(function () { return out; }); }
         if (data.busy) { log(data.error || '지금 진단 요청이 많아요'); return browserFetch().then(function () { return out; }); }
         var st = data.statuses || {};
+        var homeCode = Number(st.homeHtml) || 0;
+        var homeText = typeof data.homeHtml === 'string' ? data.homeHtml : '';
+        var block = endpointBlockInfo(data, homeCode, homeText);
+        if (block) {
+          // 서버(Apps Script)는 연결됐고, 사이트 방화벽이 진단 서버를 막은 경우 — CORS 실패와 구분합니다.
+          out.blocked = block;
+          return out;
+        }
         out.html = pickEndpoint(data.homeHtml, st.homeHtml, true);
         out.robots = pickEndpoint(data.robotsTxt, st.robotsTxt, false);
         out.llms = pickEndpoint(data.llmsTxt, st.llmsTxt, false);
@@ -1661,6 +1777,17 @@
     box.open = true;
     box.classList.toggle('is-attention', !!attention);
     if (scroll) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showBlocked(info) {
+    var code = info && info.status ? ' (HTTP ' + info.status + (info.why && info.why.indexOf('HTTP') < 0 ? ' · ' + info.why : '') + ')' : '';
+    $('blockedBox').hidden = false;
+    $('blockedText').textContent = '이 사이트는 외부 서버·AI 봇의 접근을 막는 방화벽(예: Cloudflare) 뒤에 있을 수 있어요. 진단 서버가 페이지를 받지 못했어요' + code + '.';
+    $('blockedSub').textContent = '아래 「화면 소스 직접 붙여넣기」에 페이지 소스를 넣으면 똑같이 진단할 수 있어요.';
+  }
+
+  function hideBlocked() {
+    $('blockedBox').hidden = true;
   }
 
   function setView(view) {
@@ -1900,8 +2027,10 @@
   }
 
   /* ── 결과 전체 그리기 ─────────────────────────────────────── */
-  function renderResult(result, html, baseHref) {
+  function renderResult(result, html, baseHref, via) {
     $('resultBox').hidden = false;
+    // 직접 붙여넣기로 진단한 결과에는 "속 구조 점검" 안내를 함께 보여 줍니다.
+    $('resultNote').hidden = via !== 'paste';
     var ok = result.okCount;
     var verdict = $('verdict');
     verdict.className = 'verdict ' + (ok === 6 ? 'is-great' : (ok >= 3 ? 'is-mixed' : 'is-bad'));
@@ -1925,6 +2054,8 @@
 
   function clearResult() {
     $('resultBox').hidden = true;
+    $('resultNote').hidden = true;
+    hideBlocked();
     $('lights').textContent = '';
     $('moreBody').textContent = '';
     $('aiView').textContent = '';
@@ -1969,6 +2100,12 @@
     var t0 = nowMs();
 
     collectResources(target, endpoint, logStep).then(function (res) {
+      if (res && res.blocked) {
+        showBlocked(res.blocked);
+        setStatus('진단 서버가 페이지를 받지 못했어요 — 방화벽이 막은 것 같아요. 아래에 소스를 붙여넣어 이어서 진단해 주세요', false, true);
+        openPaste(true, true);
+        return;
+      }
       var htmlOk = res.html && res.html.available !== false && res.html.exists && String(res.html.text || '').trim().length > 0;
       if (!htmlOk) {
         setStatus('페이지를 가져오지 못했어요 — 아래 "화면 소스 직접 붙여넣기"로 이어서 해 보세요', false, true);
@@ -1992,6 +2129,7 @@
     if (running) return;
     var html = $('pasteHtml').value.trim();
     $('pasteError').textContent = '';
+    hideBlocked();
     if (!html) {
       $('pasteError').textContent = '① HTML 소스를 붙여넣어 주세요. (페이지에서 "페이지 소스 보기"로 연 전체)';
       $('pasteHtml').focus();
@@ -2015,7 +2153,7 @@
     try {
       var result = analyze(input);
       setStatus('붙여넣은 내용으로 진단했어요', false, false);
-      renderResult(result, html, baseHref);
+      renderResult(result, html, baseHref, 'paste');
     } catch (err) {
       $('pasteError').textContent = '진단 중 문제가 생겼어요: ' + String((err && err.message) || err);
     }
@@ -2074,7 +2212,9 @@
       normalizeUrl: normalizeUrl,
       resolveTarget: resolveTarget,
       splitBase: splitBase,
-      buildSrcdoc: buildSrcdoc
+      buildSrcdoc: buildSrcdoc,
+      looksBlockedHtml: looksBlockedHtml,
+      endpointBlockInfo: endpointBlockInfo
     };
   }
 })();
