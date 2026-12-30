@@ -1,0 +1,27 @@
+# 어반에스비 안산점 (urban-sb.co.kr) — 실전(운영)용 robots.txt
+# 검색엔진과 AI 검색 봇 모두에게 열어 둡니다. Cloudflare Pages 실전 배포용.
+User-agent: *
+Allow: /
+
+Sitemap: https://urban-sb.co.kr/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
